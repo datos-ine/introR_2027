@@ -1,0 +1,49 @@
+# Introducción {#sec-intro .unnumbered}
+
+```{r}
+#| echo: false
+source("_comun.R")
+```
+
+La ciencia de datos es una disciplina que permite importar datos epidemiológicos brutos, explorarlos, depurarlos, transformarlos y extraerles la información necesaria para responder nuestras preguntas de vigilancia e investigación epidemiológica.
+
+## Cómo esta organizado el libro
+
+## El software
+
+### R
+
+Para descargar R, visite CRAN, <https://cloud.r-project.org>. Una nueva versión principal de R se publica una vez al año, y hay entre dos y tres versiones menores anuales. Es recomendable actualizar con regularidad. Actualizar puede ser un poco complicado, especialmente para las versiones principales que requieren reinstalar todos los paquetes, pero posponerlo solo empeora las cosas. Recomendamos R 4.6 o posterior para este libro.
+
+### RStudio
+
+RStudio es un entorno de desarrollo integrado (IDE) para usar el lenguaje R (también se puede usar otros lenguajes como python, julia, javascript, etc), que se descarga de <https://docs.posit.co/ide/user/download.html>. RStudio se actualiza un par de veces al año y te notificará automáticamente cuando haya una nueva versión disponible, así que no es necesario que estés pendiente. Es recomendable actualizar periódicamente para aprovechar las últimas funciones. Para este libro, asegúrate de tener al menos RStudio 2026.11.1 
+
+### {tiyverse}
+
+`{tidyverse}` es un paquete de paquetes. Un paquete de R es una conjunto de funciones, datos y documentación que amplía las capacidades de R base. El uso de paquetes es fundamental para utilizar R con éxito. Muchos de los paquetes que aprenderás en este curso forman parte del llamado tidyverse. Todos los paquetes del tidyverse comparten una filosofía común de datos y programación en R, y están diseñados para funcionar conjuntamente.
+
+## Ejecutando código R
+
+El código de este libro aparecerá como:
+
+```{r}
+#| eval: true
+2 * 2
+```
+
+Si ejecutamos ese código en consola veremos:
+
+```         
+> 2 * 2
+[1] 4
+```
+
+En la consola, siempre se escribe luego del símbolo `>`, que se llama **prompt**. Este símbolo no aparece en el código dado en este libro y en todo caso se comenta con `#>`. Esta diferencia permite que, se pueda copiar fácilmente el código y pegarlo en la consola. 
+
+Algunas convenciones del lenguaje que encontremos en las unidades son:
+
+- Todas las funciones van seguidas de paréntesis, como `mean()`. 
+- Otros elementos de R (como datos o argumentos de funciones) se muestran sin paréntesis, como  `x`. A veces, para indicar claramente a qué paquete pertenece un objeto, usamos el nombre del paquete seguido de dos puntos, como `dplyr::filter()`.
+- Los paquetes son mencionados encerrados entre llaves {}, como `{dplyr}`.
+

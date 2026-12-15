@@ -1,0 +1,8 @@
+# Bienvenidxs! {.unnumbered}
+
+Este es el sitio web del libro digital hecho con Quarto e incluye el contenido teórico y de consulta del curso **Introducción al lenguaje R para epidemiología - 2027**.
+
+En este libro encontrarán un conjunto práctico de habilidades para la gestión de datos epidemiológicos con lenguaje R dentro del ecosistema {tidyverse}. 
+
+El sitio web es gratuito, bajo la licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es).
+

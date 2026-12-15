@@ -1,0 +1,328 @@
+# Gestión de datos en epidemiología e investigación
+
+```{r}
+#| echo: false
+source("_comun.R")
+```
+
+## Introducción a la gestión de datos
+
+La **gestión de datos** en el ámbito de la investigación científica y la vigilancia epidemiológica comprende el conjunto de procesos organizados de planificación, recopilación, almacenamiento, preservación, documentación y difusión de la información antes, durante y después de la etapa de análisis estadístico final.
+
+Los datos de investigación exceden la noción simplificada de planillas digitales o tablas de datos. Abarcan la totalidad de los materiales generados o recolectados durante el ciclo de vida del proyecto:
+
+- Archivos digitales y conjuntos de datos (*datasets*).  
+- Documentación técnica y protocolos.  
+- Formulario de recolección y cuestionarios físicos.  
+- Grabaciones, notas de campo y registros de seguimiento.
+
+Una gestión de datos eficiente comienza en las fases iniciales de **planificación del protocolo** y se extiende hasta la **preservación a largo plazo y la publicación abierta** de los productos de investigación.
+
+
+## Ciencia abierta y los principios FAIR
+
+### Ciencia abierta
+
+El movimiento de **Ciencia Abierta** (*Open Science*) busca garantizar que la producción y difusión científica sean accesibles, transparentes, colaborativas y reproducibles. Compartir datos adecuadamente curados y documentados ofrece múltiples beneficios:
+
+- **Incentiva la confianza e impacto:** Constituye un indicador directo de rigor metodológico y transparencia.  
+- **Permite la validación y replicabilidad:** Facilita que otros investigadores verifiquen los hallazgos y detecten errores potenciales antes de la toma de decisiones sanitarias.  
+- **Fomenta la colaboración:** Permite la reutilización secundaria de datos sin ambigüedades.
+
+El **Center for Open Science (COS)** promueve estos principios a través de plataformas integrales como el *Open Science Framework (OSF)*, cubriendo todo el ciclo de vida de la investigación.
+
+### Principios FAIR
+
+Publicados en 2016 (*Wilkinson et al.*), los principios **FAIR** establecen las pautas fundamentales para la gestión de datos digitales, enfatizando la capacidad de procesamiento tanto por humanos como por sistemas informáticos:
+
+1. **Findable (Localizable):** Los datos y metadatos deben incluir identificadores únicos y persistentes (ej. DOI), acompañados de una descripción detallada que facilite su búsqueda en repositorios.  
+2. **Accessible (Accesible):** Los datos deben ser recuperables mediante protocolos de comunicación abiertos e interoperables. Si los datos crudos requieren restricciones legales o éticas, los metadatos deben permanecer accesibles públicamente.  
+3. **Interoperable:** Los datos deben utilizar vocabularios estandarizados y formatos abiertos y no propietarios (ej. CSV, TXT) que permitan su lectura en múltiples herramientas de software.  
+4. **Reusable (Reutilizable):** Se debe proporcionar abundante información contextual sobre la procedencia de los datos, licencias claras de uso y guías para su citación adecuada.
+
+
+## Naturaleza y construcción de los datos en epidemiología
+
+En epidemiología, un dato **no es el fenómeno real en sí**, sino una **representación parcial, operacionalizada y situada** del proceso salud-enfermedad-atención.
+
+Cualquier conjunto o base de datos es el resultado de una secuencia continua de **decisiones conceptuales, metodológicas, técnicas e institucionales**, que puede representarse esquemáticamente como:
+
+```{r, echo=F,  fig.align='center'}
+knitr::include_graphics("images/00/proceso_dato.png")
+```
+
+Esta perspectiva permite distinguir entre dato, información y conocimiento. El dato es un registro de una observación o medición, la información surge cuando esos datos son organizados y relacionados con una pregunta o problema y el conocimiento implica interpretar esa información dentro de un marco conceptual y metodológico. En consecuencia, disponer de grandes cantidades de datos no garantiza, por sí mismo, producir conocimiento epidemiológico. La calidad del análisis depende también de la pertinencia de las preguntas, de las definiciones utilizadas, de la calidad de las mediciones y de los supuestos que orientan su interpretación.
+
+La propia estructura de una base de datos expresa parte de esas decisiones. Cuando una tabla organiza filas como unidades de análisis y columnas como variables, estamos adoptando una determinada representación de la realidad. Las unidades de análisis podrían ser personas, consultas, nacimientos, defunciones, muestras ambientales o establecimientos de salud, y una misma realidad puede requerir más de una tabla para ser adecuadamente representada. La estructura de esos datos puede estar anidada, repetida, pertenecer a un seguimiento o tener cierta jerarquía, por lo que antes de analizarlos será necesario preguntarse qué representa cada fila, qué representa cada variable y cuál es la relación entre las unidades registradas.
+
+Esta consideración es particularmente importante al trabajar con fuentes secundarias y sistemas de información sanitaria. Un registro de vigilancia epidemiológica, una historia clínica, una encuesta poblacional o una base administrativa no son equivalentes: fueron producidos con objetivos, poblaciones, procedimientos de medición y criterios de registro diferentes. La ausencia de un evento en una base tampoco necesariamente significa ausencia del fenómeno en la población. Puede reflejar, entre otras posibilidades, diferencias en el acceso a los servicios, criterios de notificación, cobertura del sistema o prácticas institucionales de registro.
+
+Desde esta perspectiva, el análisis epidemiológico es un diálogo entre ideas y datos. Las preguntas y los conceptos orientan qué datos se producen, seleccionan y analizan; a su vez, los datos pueden cuestionar, modificar o refinar las ideas iniciales. Esta relación evita concebir el análisis estadístico como una operación puramente técnica en la que un método aplicado a una base produce automáticamente una conclusión. La elección de variables, la definición de poblaciones, la categorización de exposiciones y desenlaces, la selección de modelos y la interpretación de sus resultados forman parte del razonamiento epidemiológico.
+
+### Ejemplo de cadena de decisiones simple
+
+Estudiar la prevalencia de diabetes en una población requiere definir:
+
+- Criterios diagnósticos específicos (ej. glucemia en ayunas vs. HbA1c).  
+- Selección de la población objetivo e instrumento de recolección.  
+- Codificación final de la variable en la matriz de datos (`1/0`, `TRUE/FALSE` o `Sí/No`).
+
+Por ello, el aprendizaje de lenguajes como **R** no se limita al dominio sintáctico de funciones o algoritmos, sino al desarrollo de capacidades para explorar, transformar y analizar representaciones de fenómenos de salud con plena conciencia de sus supuestos y limitaciones.
+
+## Conceptos técnicos de un conjunto de datos
+
+Un dato, técnicamente, contiene la mínima unidad de información y desde la óptica informática es una representación simbólica (numérica, alfabética, etc) de un atributo o característica de una entidad. Para nosotros el dato siempre representa el valor / medida (variables cuantitativas) o modalidad / categoría (variables cualitativas) de una variable.
+
+Dentro de la investigación cuantitativa, generalmente trabajamos con datos digitales en forma de un conjunto de datos, una colección estructurada de datos.
+
+Un conjunto de datos mínimo está organizado en un formato rectangular que permite que la información sea legible por la computadora. Los conjuntos de datos rectangulares, también llamados tabulares, se componen de columnas y filas y se asocian a una unidad de investigación u observación.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+
+library(tidyverse)
+
+read_csv2("datos/datos.csv") |> 
+  head() |> 
+  knitr::kable()
+```
+
+### Columnas
+
+Las columnas del conjunto de datos representan las variables o atributos y pueden ser:
+
+**Variables recopiladas**
+
+Son variables recogidas de un instrumento (cuestionario estructurado, historia clínica, etc) en fuentes primarias o fuente secundarias (externa).
+
+**Variables creadas**
+
+Estos pueden ser variables construidas o pueden ser variables derivadas o indicadores con fines de resumen (llamada también información agregada), como medias, proporciones, tasas, etc.
+
+**Variables de identificación**
+
+También debe incluir valores que identifiquen de forma univoca a los sujetos en sus datos (por ejemplo, el DNI o número de historia clínica u otro identificador ad hoc si se desea preservar la identidad).
+
+**Atributos de columna**
+
+Las columnas o variables de su conjunto de datos también tienen los siguientes atributos:
+
+**Nombres de variables**
+
+Un nombre de variable es la representación corta de la información contenida en una columna.
+
+Los nombres de las variables deben ser únicos. Ningún nombre de variable en un conjunto de datos puede repetirse.
+
+**Tipos de variables**
+
+El tipo de una variable determina los valores permitidos para una variable, las operaciones que se pueden realizar en la variable y cómo se almacenan los valores.
+
+Algunos ejemplos de tipos son numéricos, de caracteres (también llamados texto o string), de fecha o lógicos (valores `True` y `False`). Los tipos también se pueden definir de forma más específica según sea necesario (por ejemplo, continuos o categóricos).
+
+**Valores variables**
+
+Los valores de las variables hacen referencia a la información contenida en cada columna. En cada variable se puede configurar los valores permitidos predeterminados en forma de validación a la carga de datos.
+
+Algunos ejemplos de configuración de valores permitidos para diferentes tipos de variables incluyen:
+
+`Variable de caracter categórico:` “sí” \| “no”
+
+`Variable numérica entera:` 1 a 100
+
+`Fecha variable:` 01/10/2024 a 31/12/2024
+
+`Variable de carácter de texto libre:` se permite cualquier valor
+
+Cualquier cosa fuera de los valores o rangos esperados se considera un error.
+
+**Etiquetas variables**
+
+Una etiqueta de variable es la descripción legible por humanos de lo que representa una variable.
+
+Esta puede ser una etiqueta con la definición de la variable o directamente la pregunta que vincula la variable con el cuestionario de origen.
+
+### Filas
+
+Las filas del conjunto de datos representan a los sujetos (también llamados registros u observaciones) de sus datos. Los sujetos de su conjunto de datos pueden ser personas, hogares, ubicaciones como países o provincias, etc.
+
+### Celdas
+
+A la intersección entre una columna y una fila la llamamos celda. En cada una de ellas puede haber solo un valor del tipo definido en la columna y que representa al sujeto de la fila.
+
+## Bases de datos relacionales
+
+Hasta ahora hemos estado hablando de un conjunto de datos independiente. Sin embargo, es más probable que el proyecto de investigación esté compuesto por varios conjuntos de datos, dependiendo del diseño de estudio y de las diferentes dimensiones de abordaje (por ejemplo, cuestionarios clínicos y de laboratorio). En algún momento, lo más probable es que necesitemos vincular esos conjuntos de datos.
+
+Para pensar en cómo vincular datos, necesitamos discutir dos cosas: el diseño de la base de datos y la estructura de los datos.
+
+::: {.callout-note appearance="simple" icon="false"}
+Una base de datos relacional es “una colección organizada de datos almacenados como múltiples conjuntos de datos”
+:::
+
+En la terminología de bases de datos, cada conjunto de datos que tenemos se considera una *"tabla"*. Cada tabla incluye una o más variables que definen de forma única las filas de sus datos (es decir, una clave principal). Las tablas también pueden contener variables asociadas con valores únicos en otra tabla (es decir, claves foránea). Este juego de claves principal-foránea sirve para "conectar" las tablas de forma horizontal sin perder integridad.
+
+::: {.callout-warning appearance="simple" icon="false"}
+Es importante tener en cuenta que si no hay identificadores únicos comunes en todas las tablas, como en el caso de los datos anónimos, no podremos unir datos horizontalmente.
+:::
+
+Existe otra forma de unión de tablas que llamaremos **uniones verticales** y sucede cuando debemos anexar o apilar datos de un conjunto con otro que siempre deberá tener la misma estructura, es decir los mismo nombres de variables y tipo de datos.
+
+
+
+## Fuentes de datos: Primarias y secundarias
+
+| Tipo de fuente | Definición | Ventajas | Desafíos | Ejemplos en epidemiología |
+| :---- | :---- | :---- | :---- | :---- |
+| **Primaria** | Datos recolectados de primera mano por el propio equipo de investigación para responder un objetivo específico. | Control total sobre las definiciones, instrumentos y control de calidad. | Requiere mayor inversión de tiempo, recursos y procesos rigurosos de depuración inicial. | Encuestas de campo, ensayos clínicos, estudios de cohorte propios. |
+| **Secundaria** | Información previamente recopilada y registrada por terceros con propósitos independientes. | Disponibilidad inmediata, bajo costo y cobertura a gran escala. | Definiciones fijadas por terceros, presencia de inconsistencias y necesidad de validación previa. | Encuesta Nacional de Factores de Riesgo (ENFR \- INDEC), registros de sistemas de vigilancia (SNVS/SISA). |
+
+## Consideraciones éticas y sensibilidad de la información
+
+La clasificación del nivel de sensibilidad determina los protocolos de almacenamiento, transferencia y permisos de acceso para mitigar riesgos de vulneración de la confidencialidad.
+
+- **Sensibilidad baja:** Datos totalmente anónimos o agregados donde el riesgo de identificación es nulo o despreciable. Su divulgación no genera perjuicios (ej. tasas de mortalidad provinciales agregadas).  
+- **Sensibilidad moderada:** Información que contiene identificadores indirectos que podrían permitir la reidentificación mediante el cruce con fuentes externas. Requieren acuerdos de confidencialidad y almacenamiento protegido.  
+- **Alta sensibilidad:** Registros que contienen datos personales identificables (DNI, nombres, dirección) o información médica confidencial (historias clínicas, diagnósticos sensibles). Exigen encriptación, restricciones estrictas de acceso y máxima seguridad física y digital.
+
+## El Plan de Gestión de Datos (PGD)
+
+```{r, echo=F,  fig.align='center', out.width = "80%"}
+knitr::include_graphics("images/00/gestion.PNG")
+```
+
+Un **Plan de Gestión de Datos** (*Data Management Plan \- DMP*) es un documento formal que acompaña al protocolo de investigación y detalla la estrategia de tratamiento de los productos de datos a lo largo del proyecto.
+
+### Los 9 componentes esenciales de un PGD:
+
+1. **Descripción de los datos a compartir:** Fuentes, niveles de agregación (microdatos vs. datos resumidos) y estado del dato (crudo vs. depurado).  
+2. **Formatos de archivo:** Priorización de formatos abiertos y legibles por máquina (ej. CSV, TXT) junto con formatos de trabajo (ej. XLSX).  
+3. **Documentación y metadatos:** Especificación del diccionario de datos, libro de códigos (*codebook*) y guías metodológicas.  
+4. **Normas y estándares:** Uso de estándares internacionales de metadatos y nomenclaturas de variables.  
+5. **Conservación e infraestructura:** Repositorios internos (servidores institucionales) y externos (repositorios públicos con DOI como Zenodo o Figshare).  
+6. **Políticas de acceso y reutilización:** Definición de licencias (ej. Creative Commons) y restricciones ético-legales de acceso.  
+7. **Protección de privacidad y confidencialidad:** Gestión del consentimiento informado y procedimientos de anonimización/seudonimización.  
+8. **Seguridad e integridad de la información:** Copias de seguridad (*backups*), esquemas de encriptación y control de versiones.  
+9. **Roles y responsabilidades:** Asignación explícita del personal encargado de la custodia, validación y preservación de los datos.
+
+
+## Planificación del flujo de depuración de datos
+
+La reproducibilidad requiere estandarizar el proceso de limpieza antes de iniciar la recolección. Un flujo de trabajo secuencial recomendado incluye:
+
+1. Importación del archivo de datos crudos (*raw data*).  
+2. Exploración y verificación inicial de dimensiones (filas y columnas).  
+3. Identificación y eliminación de registros duplicados (totales o por clave primaria).  
+4. Anonimización mediante la remoción de identificadores directos.  
+5. Renombrado estandarizado de variables según el diccionario de datos.  
+6. Diagnóstico de tipos de datos e inconsistencias léxicas/numéricas.  
+7. Depuración de valores anómalos o fuera de rango.  
+8. Detección y tratamiento explícito de valores faltantes (*missing values*).  
+9. Generación de variables derivadas (categorizaciones, agrupamientos, tasas).  
+10. Exportación del dataset depurado en formato abierto y no propietario.
+
+## Guía de estilo y buenas prácticas de organización
+
+### Estructura de directorios de proyecto
+
+Una estructura clara de carpetas evita la pérdida de archivos y facilita la colaboración. Se recomienda utilizar prefijos numéricos para mantener el orden lógico de las fases:
+
+```
+nombre_proyecto/
+├── 01_planificacion/
+│   ├── proyecto/
+│   └── reuniones/
+├── 02_documentacion/
+│   ├── formularios/
+│   ├── diccionarios_datos/
+│   └── protocolo/
+├── 03_recoleccion_datos/
+├── 04_seguimiento/
+├── 05_datos/
+│   ├── datos_crudos/
+│   ├── datos_limpios/
+│   └── datos_analiticos/
+└── 06_scripts/
+```
+
+**Reglas para nombres de carpetas/directorios:**
+
+- Utilizar nombres descriptivos e interpretables.  
+- Evitar espacios en blanco; utilizar guión bajo (`_`) o guión medio (`-`).  
+- Excluir acentos, eñes y caracteres especiales.  
+- Anteponer ceros a la izquierda en la numeración (`01_`, `02_`).
+
+### Convención de nomenclatura para archivos
+
+El nombre de un archivo debe ser suficiente para comprender su contenido y versión sin necesidad de abrirlo.
+
+**Buenas prácticas:**
+
+- **Descriptivos y consistentes:** `01_depuracion-datos_v01.R`, `tabla_poblacion_indec_2024.csv`.  
+- **Sin datos personales:** Nunca incluir nombres de participantes en los archivos.  
+- **Formato de fechas estándar ISO 8601:** `AAAA-MM-DD` o `AAAAMMDD` (ej. `2024-09-11`).  
+- **Versionado explícito:** Incorporar indicación de versión (`v01`, `v02`) o fecha ISO.  
+- **Metadatos redundantes:** Incluir términos clave como `raw` o `clean` en el nombre del archivo, independientemente de la carpeta que lo contenga.
+
+
+## Fases del dato y criterios de calidad
+
+### Las tres fases del conjunto de datos
+
+1. **Datos crudos (*Raw Data*):** Archivos originales e inalterados provenientes de la captura o sistema de fuente. No se modifican ni se comparten públicamente si contienen datos sensibles.  
+2. **Datos depurados del estudio (*Curated Data*):** Dataset limpio, estandarizado y anonimizado que abarca la muestra completa del estudio. Apto para compartir en repositorios institucionales.  
+3. **Datos analíticos (*Analytical Data*):** Dataset transformado específicamente para responder a las hipótesis del análisis (incluye imputaciones, filtros de muestra y variables construidas). Se adjunta a la publicación científica para garantizar la replicabilidad.
+
+### Los 7 criterios de calidad de datos
+
+- **Completo:** Coincidencia exacta entre los registros capturados y los formularios procesados, con documentación clara de cualquier exclusión.  
+- **Válido:** Cumplimiento estricto de los rangos, tipos de datos y reglas de omisión definidos en el diccionario.  
+- **Preciso:** Ausencia de errores de tipeo o valores biológicamente/lógicamente imposibles.  
+- **Coherente:** Estandarización de formatos de fecha, categorías y nombres de variables a lo largo de todas las recolecciones.  
+- **Anonimizado:** Supresión de identificadores directos e indirectos que pongan en riesgo la privacidad.  
+- **Interpretable:** Inclusión de metadatos, etiquetas de variables y diccionarios accesibles.  
+- **Analizable:** Estructura rectangular ordenada (*Tidy Data*: filas = observaciones, columnas = variables).
+
+## Formatos de archivos
+
+Si el proyecto de datos esta vinculado a la recolección propia, es decir a una fuente primaria de información, es recomendable que el/los archivo/s sea alguno de los formatos abiertos de texto plano con separadores. Estos archivos son universales, conocidos como valores separados por coma (csv), que utilizan separadores clásicos como (,) coma, (;) punto y coma, (tab) tabulaciones u otro símbolo a elección (por ejemplo, los archivos de la ENFR tienen la (\|) barra vertical como separador de columnas).
+
+Las extensiones de estos archivos generalmente son `.csv` o `.txt`, o alguna otra pero el contenido siempre es texto plano que puede leerse desde cualquier *block de notas*.
+
+En el caso que los datos provengan de una fuente secundaria es posible que el formato de los archivos sea de de un tipo específico que tendrá relación con el software donde se hizo la carga de datos o bien en el formato que los responsables de la recolección eligieron para compartir la información.
+
+Habitualmente los archivos `.xls` / `.xlsx` (Microsoft Excel), `.dbf` (database), `.accdb` (Microsoft Access) son usados en archivos creados dentro de proyectos sencillos donde las planillas de calculo o programa de bases de datos se pueden correr en computadoras personales.
+
+Si los datos fueron procesados previamente por algun software estadístico puede que los archivos compartidos tengan formato `.sas7bdat` (SAS), `.sav` (SPSS), `dta` (Stata) o `.RData` (R).
+
+También podemos encontrar archivos `.json` (acrónimo de [JavaScript Object Notation](https://es.wikipedia.org/wiki/JSON), 'notación de objeto de JavaScript') que es un formato abierto de texto sencillo o `.xml`(del inglés [e**X**tensible **M**arkup **L**anguage](https://es.wikipedia.org/wiki/Extensible_Markup_Language), traducido como 'Lenguaje de Marcas Extensible').
+
+
+## Software y herramientas de análisis estadístico
+
+Los entornos de software para análisis de datos epidemiológicos se dividen según su arquitectura de interfaz:
+
+```
+                  ┌─────────────────────────────────────────┐
+                  │ Softwares y paquetes de análisis        │
+                  └────────────────────┬────────────────────┘
+                                       │
+            ┌──────────────────────────┴──────────────────────────┐
+            ▼                                                     ▼
+┌───────────────────────┐                             ┌───────────────────────┐
+│ Interfaz Gráfica(GUI) │                             │ Línea de Comando(CLI) │
+├───────────────────────┤                             ├───────────────────────┤
+│ • Excel               │                             │ • Lenguaje R          │
+│ • SPSS                │                             │ • Lenguaje Python     │
+│ • EpiInfo / EpiDat    │                             │ • Stata               │
+│ • Statgraphics        │                             │ • SAS                 │
+└───────────────────────┘                             │ • Lenguaje Julia      │
+                                                      └───────────────────────┘
+```
+
+### Comparativa técnica:
+
+- **Entornos GUI (Gráficos):** Presentan una curva de aprendizaje rápida basada en menús y ventanas, pero son propensos a errores no auditables y limitan la automatización y reproducibilidad.  
+- **Entornos CLI (Lenguajes de programación):** Requieren el aprendizaje de código estructurado, pero garantizan **reproducibilidad absoluta**, flexibilidad ilimitada para análisis complejos y automatización eficiente mediante scripts reutilizables.

@@ -1,0 +1,13 @@
+# Lectoescritura de datos
+
+```{r}
+#| echo: false
+source("_comun.R")
+```
+
+hacer de nuevo 
+
+basarse en texto INER / residentes
+
+agregar parquet arrow y ver si algo mas
+

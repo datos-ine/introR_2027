@@ -1,0 +1,917 @@
+# Introducción al lenguaje R
+
+```{r}
+#| echo: false
+source("_comun.R")
+```
+
+## ¿Qué es el lenguaje R?
+
+De acuerdo con el sitio oficial ( https://www.r-project.org/ ), **R es un entorno de software libre orientado al cálculo estadístico y a la generación de gráficos**, capaz de ejecutarse en múltiples plataformas como Linux, Windows y macOS.
+
+Desde una perspectiva técnica, se define como un **lenguaje de programación interpretado, orientado a objetos, multiplataforma y de código abierto (*open source*)**, enfocado principalmente en el procesamiento y análisis estadístico de datos.
+
+### Características principales:
+
+- **Orientación a objetos:** Implementa los principios de la programación orientada a objetos, otorgando flexibilidad en la manipulación de datos. En R, todo elemento con el que se trabaja es un objeto (variables, funciones, estructuras de datos o resultados).
+- **Lenguaje interpretado:** No requiere una fase previa de compilación para generar un archivo ejecutable. Los comandos, llamados funciones, se procesan directamente mediante un intérprete que retorna resultados de forma inmediata.
+- **Multiplataforma:** Es compatible con los sistemas operativos más utilizados, como Linux, Windows y macOS.
+- **Código abierto y Licencia GNU GPL:** Se distribuye de manera gratuita bajo la Licencia Pública General de GNU, lo que garantiza la libertad de usar, estudiar, compartir y modificar el software.
+
+## Reseña histórica
+
+El desarrollo de R se basa en el lenguaje **S**, concebido originalmente en los laboratorios Bell de AT&T durante la década de 1970. Más adelante, el lenguaje S fue comercializado como un producto privado bajo el nombre de *S-Plus*.
+
+En **1995**, Ross Ihaka y Robert Gentleman, profesores de la Universidad de Auckland (Nueva Zelanda), iniciaron el "Proyecto R" con el objetivo de crear una alternativa pública y gratuita inspirada en S. La denominación del lenguaje responde a las iniciales de sus creadores.
+
+El núcleo de R está desarrollado en **C++** (con algunas rutinas adicionales en **Fortran**). Actualmente, su mantenimiento y actualización constante están a cargo de una comunidad internacional de desarrolladores conocida como el **R Core Development Team**.
+
+## Scripts y documentación de código
+
+Un **script** es un archivo de texto plano que contiene una secuencia ordenada de comandos e instrucciones en R para ser procesados por el intérprete. Estos archivos son editables, reutilizables y adaptables a distintas necesidades analíticas.
+
+Técnicamente, se puede escribir el código R directamente en la consola de RStudio u otro editor y ejecutarlo desde allí. Sin embargo, esto sería extremadamente difícil, y lo que buscamos es un código reproducible que se pueda ejecutar, modificar y compartir, por lo que lo guardamos en scripts. Existen varios tipos de scripts, incluidos los archivos `.R` (solo código R y comentarios), así como los archivos Quarto (`.qmd`), que pueden contener código, texto, gráficos, tablas y datos. Abordaremos estos temas con más detalle en la última unidad.
+
+### Documentación mediante comentarios:
+
+La documentación del código resulta fundamental para garantizar la mantenibilidad, claridad y reutilización del trabajo en el tiempo. En R, la documentación se realiza mediante **comentarios**:
+
+- Cualquier línea o texto que comience con el símbolo `#` es interpretado como un comentario.
+- El intérprete omite todo el contenido posterior a este símbolo durante la ejecución.
+
+``` r
+# Esto es un comentario y no será ejecutado por el intérprete
+```
+
+### Características de los nombres
+
+Los nombres de los objetos deben comenzar con una letra y solo pueden contener letras, números, guiones bajos (_) y puntos (.). Para que los nombres de los objetos sean descriptivos, es necesario adoptar una convención para las palabras compuestas. Recomendamos evitar los espacios y usar el formato *snake_case*, donde las palabras en minúscula se separan con guiones bajos (_).
+
+``` r
+yo_uso_snake_case 
+```
+
+## Funciones, sintaxis y gestión de mensajes
+
+Los comandos fundamentales en R reciben el nombre de **funciones**. Estas pueden formar parte del núcleo del lenguaje (conocido como **R base**) o provenir de paquetes externos opcionales.
+
+- **Sintaxis básica:** Una función posee un nombre seguido de paréntesis `()`, dentro de los cuales se especifican sus argumentos separados por comas. Incluso las funciones sin argumentos requieren el uso de paréntesis para ser reconocidas como tales.
+- **Sensibilidad a mayúsculas (*case-sensitive*):** El intérprete distingue de forma estricta entre mayúsculas y minúsculas (por ejemplo, `a` no es equivalente a `A`).
+
+``` r
+nombre_funcion(argumento1 = valor1, argumento2 = valor2)
+```
+
+Como el interprete de R no permite errores en la sintaxis de las expresiones, debemos atender a los siguientes puntos a la hora de escribirlas:
+
+- Los títulos de los argumentos pueden escribirse y mediante un igual agregar el valor correspondiente. También se puede omitir el título del argumento y escribir directamente el valor, pero en este caso, hay que respetar el orden definido por la función.
+
+``` r
+funcion(arg1 = 32, arg2 = 5, arg3 = 65,...)
+```
+
+es igual a hacer:
+
+``` r
+funcion(32, 5, 65,...)
+```
+
+siempre que se respete el mismo orden.
+
+- Con los argumentos se deben cumplir las mismas reglas que en todo el lenguaje. Los valores numéricos, lógicos, especiales y objetos van escritos en forma directa y cuando escribimos caracteres (texto) van necesariamente encerrados entre comillas.
+
+``` r
+funcion(arg1 = 3, arg2 = NA, arg3 = TRUE, arg4 = "Si", arg5 = x,...)
+```
+
+### Tipos de mensajes del intérprete:
+
+1.  **Errores:** Ocurren por fallas de sintaxis (paréntesis o comillas mal cerradas) o por referencia a objetos no encontrados. **El error interrumpe la ejecución del código de forma inmediata**.
+2.  **Advertencias (*warnings*):** Indican que el código se ha ejecutado, pero señala situaciones anómalas que podrían afectar la validez de los resultados obtenidos.
+
+Se dice que hay un error de sintaxis, cuando ejecutamos una línea de código que el motor de R no puede interpretar debido a que algo está mal escrito.
+
+Habitualmente los errores de sintaxis se deben a que falta o sobra algún elemento necesario en la estructura de una función (comas, parentesis, llaves, corchetes, comillas, etc.)
+
+Por ejemplo la función `rep()` repite valores una cantidad de veces. Tiene dos argumentos, `x` donde se coloca el valor a repetir y `times` donde se define la cantidad de veces.
+
+```{r}
+rep(x = 3, times = 4) #repetimos 4 veces 3 con rep()
+```
+
+Si nos olvidamos de cerrar el paréntesis...
+
+```{r, eval=FALSE}
+rep(x = 3, times = 4
+    
+Error: Incomplete expression: rep(x = 3, times = 4
+```
+
+Si nos olvidamos de separar los argumentos con la coma
+
+```{r, eval=FALSE}
+rep(x = 3 times = 4)
+
+Error: unexpected symbol in "rep(x =3 times"
+```
+
+Si en lugar de escribir x como primer argumento y escribimos otra letra...
+
+```{r, eval=FALSE}
+rep(y =3, times = 4)
+
+Error in rep(y = 3, times = 4) : 
+  attempt to replicate an object of type 'symbol'
+```
+
+Si escribimos mal la función...
+
+```{r, eval=FALSE}
+REP(x =3, times = 4)
+
+Error en REP(x = 3, times = 4) : no se pudo encontrar la función "REP"
+```
+
+Esta última posibilidad es similar a un "objeto no encontrado" por **error de sintaxis**.
+
+Los mensajes de error en general y sobre todo al principio pueden parecer extraños y difíciles de entender, pero con un poco de práctica podemos inferir donde está el problema.
+
+Los errores de **objetos no encontrados** pueden tener una de varias causas:
+
+- el nombre no se escribió correctamente (p.ej.: sintaxis, mayúsculas / minúsculas)
+- el paquete o archivo que contiene el objeto no ha sido cargado
+- olvidamos poner comillas en un lugar que corresponde
+- otros motivos posibles
+
+Volvamos al ejemplo anterior, ahora repitiendo un valor tipo character
+
+```{r}
+rep(x = "A", times = 4) #repetimos 4 veces 3 con rep()
+```
+
+Si olvidamos las comillas...
+
+```{r, eval=FALSE}
+rep(x = A, times = 4) #repetimos 4 veces 3 con rep()
+
+Error: objeto 'A' no encontrado
+```
+
+**Advertencias**
+
+Una advertencia no es algo tan serio, como un error, o al menos no lo parece, ya que esta permite que la función se ejecute igual. Pero puede ocurrir que ignorar una advertencia llegue a ser algo muy serio, si esto implica que la salida de la función es equivocada.
+
+Por lo tanto, es una buena política entender los mensajes de advertencia para ver si indican problemas para preocuparnos o no.
+
+Resumiendo:
+
+```{r, echo=F,  fig.align='center', out.width = "60%"}
+knitr::include_graphics("images/01/errores_advertencias.PNG")
+```
+
+## Creación de objetos y estructuras de datos
+
+Para crear y almacenar objetos en la memoria de trabajo se utiliza el **operador de asignación `<-`**.
+
+``` r
+nombre_objeto <- valor
+```
+
+### Tipos de datos atómicos
+
+Los objetos atómicos son los elementos contenedores más simples en R y pertenecen a **cinco clases principales**:
+
+- `integer` (números enteros)
+- `numeric` / `double` (números reales)
+- `complex` (números complejos)
+- `character` (cadenas de texto, delimitadas entre comillas)
+- `logical` (valores lógicos o booleanos: `TRUE` / `FALSE`)
+
+```{r,echo=F,  fig.align='center'}
+knitr::include_graphics("images/01/tipo_datos.JPG")
+```
+
+### Estructuras de datos principales:
+
+**Vector**
+
+Es la estructura operacional básica en R. Consiste en una **colección ordenada de elementos del mismo tipo de dato**. Posee dos atributos intrínsecos fundamentales: **tipo** y **longitud** (cantidad de elementos, consultable con `length()`). Para concatenar elementos en un vector se utiliza la función `c()` de concatenar.
+
+```{r}
+# Vector numérico de longitud 3
+vec_num <- c(1, 5, 2)  # asignación de valores
+length(vec_num) # longitud de tres elementos
+class(vec_num)  # clase numerica
+
+# Vector de texto de longitud 1
+vec_char <- "Hola"
+
+vec_char  # visualizamos contenido
+```
+
+**Dataframe**
+
+Es la estructura bidimensional estándar para almacenar conjuntos de datos en tablas de filas (observaciones) y columnas (variables). Internamente, un dataframe se compone de una serie de **vectores de igual longitud colocados verticalmente lado a lado**, donde cada columna puede almacenar un tipo de dato diferente.
+
+```{r}
+HC <- c("F324", "G21", "G34", "F231")
+edad <- c(34, 32, 34, 54)
+sexo <- c("M", "H", "H", "M")
+
+df1 <- data.frame(HC, edad, sexo)
+
+df1
+```
+
+Existen otras estructuras adicionales en R, tales como **matrices**, **arrays**, **factores** y **listas**.
+
+## Operadores, aritmética y valores especiales
+
+### Operadores aritméticos y aritmética vectorial
+
+R permite realizar operaciones matemáticas directamente. Al operar sobre vectores, aplica **aritmética vectorial**, ejecutando la operación elemento a elemento.
+
+- **Operadores básicos:** Suma (`+`), Resta (`-`), Multiplicación (`*`), División (`/`), Potenciación (`^`), Módulo/Resto (`%%`), División entera (`%/%`).
+- **Funciones matemáticas integradas:** `sqrt()` (raíz cuadrada), `abs()` (valor absoluto), `sum()` (sumatoria) y `round()` (redondeo).
+- **Secuencias y repeticiones:** Operador de rango `:` para secuencias enteras, `seq()` para secuencias regulares y función `rep()` para repetir valores.
+
+```{r}
+# Aritmética vectorial
+a <- c(1, 2, 3)
+a * 3  # aritmética vectorial
+
+# Redondeo a 2 decimales
+round(23.76859, digits = 2) 
+```
+
+**Nota**: observarán que el interprete del lenguaje al devolvernos un valor en consola lo muestra con una notación inicial de un 1 encerrado entre corchetes \[1\]. Este número es el índice del vector que nos está mostrando R y que siempre comienza con 1. Si la cantidad de elementos de un vector mostrados por la consola superase el ancho de la pantalla, entonces el listado seguiría debajo y al comienzo de la nueva línea veríamos otro número entre corchetes que sería el indice de ese primer valor. Sirve para numerar los elementos del vector y así poder ubicar su posición mediante el indice.
+
+### Secuencias regulares y repeticiones
+
+Otra forma de concatenar elementos además de la función `c()` es a partir de un operador de rango. Produce un intervalo secuencial de enteros que puede ser ascendente o descendente. El operador es `:` y se usa de la siguiente forma:
+
+```{r}
+# ascendente
+1:10
+
+# descendente
+10:1
+```
+
+La función `seq()` genera secuencias regulares y tiene como argumentos principales *from*, *to* y *by*
+
+```{r}
+# secuencia de 1 a 20 cada 2
+seq(from = 1, to = 20, by = 2)
+```
+
+Algunos otros ejemplos de la misma función pueden ser:
+
+```{r}
+# secuencia de 0.1 a 0.9 cada 0.1
+seq(from = 0.1, to = 0.9, by = 0.1)
+
+# secuencia de -5 a 5 cada 1
+seq(from = -5, to = 5, by = 1)
+
+# secuencis de 300 a 0 cada 50 (se escribe -50 porque es descendente)
+seq(from = 300, to = 0, by = -50)
+```
+
+Para repeticiones de valores podemos usar la función `rep()`. Su forma más sencilla es `rep(x, times = Nº)` que coloca un Nº de repeticiones de x, una tras otra.
+
+Algunos ejemplos de la función:
+
+```{r}
+# repetimos 5 veces el número 2
+rep(x = 2, times = 5)
+
+# combinada con el operador de rango
+rep(1:4, 5)  
+
+# combinada con la función de concatenación
+rep(c(4.5,6.8,7.2), 2) 
+```
+
+### Valores especiales en R:
+
+- `NA` (*Not Available*): Representa la ausencia de valor o dato faltante.
+- `NaN` (*Not a Number*): Resultado de operaciones matemáticas no definidas.
+- `Inf` / `-Inf`: Representa valores infinitos.
+- `NULL`: Representa un objeto nulo o vacío.
+
+## Entorno de desarrollo RStudio
+
+**RStudio** es el Entorno de Desarrollo Integrado (IDE) estándar utilizado para trabajar de manera gráfica y eficiente con el intérprete de R.
+
+La interfaz de RStudio permite visualizar y escribir código, así como objetos que se cargan y modifican mediante dicho código, como conjuntos de datos. Al igual que los scripts de código, los conjuntos de datos también se almacenan localmente en el equipo, por ejemplo, en archivos .csv y .xlsx.
+
+### Aspectos clave de RStudio:
+
+- **Proyectos de RStudio (`.Rproj`):** Permiten aislar el entorno de trabajo, asegurando que las configuraciones, scripts y datos se mantengan organizados e inalterables al cambiar de proyecto.
+- **Ejecución de código:** Se realiza línea a línea o por selección mediante el comando `Ctrl + Enter` o el botón *Run*.
+- **Herramientas de asistencia:**
+  - *Autocompletado:* Se activa automáticamente o mediante la tecla `Tab`, sugiriendo funciones, argumentos y objetos creados para reducir errores de sintaxis.
+  - *Ayuda integrada:* La tecla `F1` sobre el nombre de una función despliega su documentación en el panel *Help*.
+  - *Historial:* Permite revisar y reutilizar comandos previamente ejecutados a través de las flechas de dirección en consola o en la pestaña *History*.
+  - *Diagnósticos*: Mensajes que aparecen en el margen izquierdo del editor de scripts, marcando los errores de sintaxis de las líneas de código.
+  - *Otras*: colores diferentes segun tipo de dato (números, caracteres,etc), paréntesis y espacios de identación tipo arcoiris para mejor identificación, etc
+
+### Proyectos
+
+La organización del trabajo en proyectos es muy útil para asegurarnos que cada vez que necesitemos importar datos, RStudio los buscará dentro de la carpeta asociada al proyecto.
+
+**Rutas relativas y absolutas**
+
+Una vez dentro de un proyecto, solo debemos usar rutas relativas, no absolutas.
+
+*¿Cuál es la diferencia?* Una ruta relativa es relativa al directorio de trabajo, es decir, al directorio principal del proyecto.
+
+```{r, eval=FALSE}
+/Users/cballejo/Documents/curso_r/datos/ejemplo.csv  # ruta absoluta
+
+/datos/ejemplo.csv # ruta relativa al proyecto curso_r
+
+```
+
+Por eso las rutas relativas son importantes: funcionarán independientemente de dónde se encuentre la carpeta del proyecto R.
+
+Para que los scripts de R dentro de un proyecto sean la fuente principal del análisis, recomendamos encarecidamente indicar a RStudio que no guarde el espacio de trabajo entre sesiones. Podemos hacerlo dentro de **Workspace** en `Tools > Global Options > General`.
+
+```{r,echo=F,  fig.align='center', out.width = "60%", dpi=300}
+knitr::include_graphics("images/01/RS7.PNG")
+```
+
+Esto causará que al reiniciar RStudio, no recordará el código que ejecutamos la última vez ni tengamos disponibles los objetos creados ni los conjuntos de datos importados. Sin embargo, este inconveniente a corto plazo nos ahorrará problemas a largo plazo, ya que obliga a guardar todos los procedimientos importantes en tu código. No hay nada peor que descubrir tarde que solo guardamos los resultados de un cálculo importante en el entorno, y no el cálculo en sí en el código.
+
+**Crear un nuevo proyecto de RStudio**
+
+Creamos un nuevo proyecto de RStudio seleccionando la opción **File** y luego **New Project ...** de la barra de menú en la parte superior de la pantalla de RStudio como se muestra en la siguiente figura.
+
+```{r,echo=F,  fig.align='center', out.width = "50%", dpi=300}
+knitr::include_graphics("images/01/Proy1.PNG")
+```
+
+También accedemos a generar un proyecto nuevo a partir de pulsar sobre **New Project...** del menú desplegado en el extremo derecho superior de la interface de RStudio.
+
+```{r,echo=F,  fig.align='center', out.width = "50%", dpi=300}
+knitr::include_graphics("images/01/Proy2.PNG")
+```
+
+En cualquiera de los dos casos aparecerá un cuadro de diálogo que presenta algunas opciones para crear el **nuevo proyecto de RStudio**.
+
+```{r,echo=F,  fig.align='center', out.width = "60%", dpi=300}
+knitr::include_graphics("images/01/Proy3.PNG")
+```
+
+Por lo general, seleccionaremos la primera opción, **New Directory**, si deseamos cear una nueva carpeta (a la que deberemos colocarle un nombre). Esta es la forma de crear un nuevo proyecto cuando aún no tenemos archivos dentro de alguna carpeta con los que deseemos trabajar.
+
+En el caso que tengamos algunos archivos de código o archivos de datos con los que necesitemos trabajar, podemos elegir la segunda opción, **Existing Directory**. El proyecto tomará el nombre de la carpeta que seleccionemos en forma predeterminada.
+
+**Tipos de proyectos**
+
+Existen varios tipos de proyectos pero nosotros en este curso utilizaremos solo la primera opción, que nos abre la siguiente ventana.
+
+```{r,echo=F,  fig.align='center', out.width = "60%", dpi=300}
+knitr::include_graphics("images/01/Proy5.PNG")
+```
+
+Debemos completar los dos campos.
+
+En **Directory name** hay que escribir el nombre de la nueva carpeta que también será el nombre de nuestro proyecto.
+
+En **Create Project as subdirectory of:** podemos pulsar sobre el botón *Browse...* y navegar por nuestro *Explorador de Archivos* hasta ubicar la carpeta donde queremos que se ubique el nuevo proyecto con su nueva carpeta asociada.
+
+Finalmente hacemos click en el botón **Create Project**.
+
+Supongamos que nombremos a nuestro nuevo proyecto como *“Practica_R”* y que lo generamos dentro de la carpeta *Mis Documentos*.
+
+```{r,echo=F,  fig.align='center', out.width = "60%", dpi=300}
+knitr::include_graphics("images/01/Proy6.PNG")
+```
+
+Este nuevo proyecto de RStudio se almacenará en la carpeta **Practica_R** que encontraremos en *Mis Documentos*.
+
+Los proyectos de RStudio tienen sus propios entornos, por lo que si cerramos o cambiamos de proyecto, nuestra configuración se mantendrá inalterable.
+
+Esto es cierto para los scripts y cualquier otra cosa que se pueda necesitar para un análisis, mientras esté almacenado dentro de esa carpeta de trabajo.
+
+Echemos un vistazo a lo que RStudio realizó.
+
+```{r,echo=F,  fig.align='center', out.width = "50%", dpi=300}
+knitr::include_graphics("images/01/Proy7.PNG")
+```
+
+En la figura anterior podemos ver dos cambios en la pantalla de inicio:
+
+- El panel Files (pantalla inferior derecha) apunta a la nueva carpeta Practica_R y dentro de ella vemos un nuevo archivo el nombre del proyecto y la extensión **Rproj**. Este archivo contiene todas las configuraciones del proyecto.
+
+- Se observa en la parte superior derecha, que muestra el nombre del proyecto activo.
+
+### Scripts
+
+Como dijimos previamente un **script** es un archivo de código que contiene un listado secuencial de funciones para ser ejecutadas por el interprete. Estos archivos permiten guardar el código que vamos creando y volver a utilizarlo tantas veces como se quiera, además de poder compartirlo con otras personas.
+
+**Cómo creamos un script nuevo en RStudio?**
+
+Tenemos dos formas de crear un script nuevo. Desde el menú superior pulsando **File \> New File \> R Script** (atajo Ctrl+Shift+N) o con el ícono del documento con un símbolo +, como se muestra debajo.
+
+```{r,echo=F,  fig.align='center', out.width = "30%", dpi=300}
+knitr::include_graphics("images/01/Script_nuevo.PNG")
+```
+
+**Cómo editamos un script en RStudio?**
+
+Si queremos comenzar a escribir código o modificar alguna línea ya escrita vamos a utilizar el editor de código.
+
+Este editor es el posee las herramientas especiales que mencionamos anteriormente.
+
+**Cómo ejecutamos un script en RStudio?**
+
+La forma de ejecutar habitualmente el código escrito, es línea por línea mediante el uso de la combinación de teclas ***Ctrl+Enter*** o el **botón Run** del editor de código de RStudio. Para esto tenemos que tener el cursor activo en la línea que queremos correr (puede ser en cualquier parte de la línea) y luego de ser ejecutada el cursor saltará automáticamente a la siguiente línea que tenga código.
+
+Mientras ejecutamos cada línea debemos ir observando la salida en la consola y también los cambios que se dan en el bloque Environment (Entorno) donde aparecerán los objetos que vayamos creando y modificando.
+
+**Cómo guardamos un script en RStudio?**
+
+Cualquier código agregado o modificación que hayamos realizado al script que nos interese mantener nos obligará a guardar el archivo.
+
+Basta con pulsar sobre el ícono del diskette celeste del editor de código para guardar el script, o bien hacerlo desde el menú principal **File \> Save** o presionando el atajo **Ctrl+S**.
+
+Si en cambio quisiera guardarlo como otro archivo para mantener el script original, podemos guardarlo con diferente nombre mediante **File \> Save As...**
+
+**Cómo abrimos un script en RStudio?**
+
+Los scripts que construyamos o bien que nos compartan siempre tendrán extensión **.R** y generalmente, se encontrarán dentro de algún proyecto.
+
+Para abrir estos archivos .R podemos pulsar sobre ellos dentro del panel Files (abajo a la derecha) o bien desde el manú con **File \> Open file...** (atajo de teclado Ctrl+O)
+
+Visualizaremos el script en una nueva pestaña en el editor de código.
+
+**Nombrar archivos de script**
+
+Los nombres de archivo deben ser legibles por la computadora: evitando espacios, símbolos y caracteres especiales. No depender de las mayúsculas y minúsculas para distinguir los archivos. También los nombres de archivo deben ser legibles por humanos por lo que utilizamos nombres que describan el contenido del archivo.
+
+Si hay varios archivos que siguen una secuencia de orden sugerimos usar la forma numérica para que la ordenación alfabética los coloque en el orden en que se utilizan.
+
+``` r
+01-leer_datos.R
+02-depurar_datos.R
+03-analizar_datos.R
+```
+
+En resumen, los scripts y proyectos brindan un flujo de trabajo sólido que resultará útil en el futuro:
+
+- Usemos un proyecto de RStudio para cada proyecto de análisis de datos.
+- Guardemos los scripts (con nombres descriptivos) en el proyecto.
+- Utilicemos siempre rutas relativas, no absolutas.
+
+### Gestión de paquetes (librerías)
+
+Un paquete es un conjunto de funciones y recursos empaquetados diseñados para resolver tareas específicas. R incluye un núcleo base, pero se le pueden incorporar miles de paquetes almacenados en el repositorio oficial **CRAN** (*Comprehensive R Archive Network*). Se puede acceder en <https://cran.r-project.org/web/packages/>
+
+Cuando el código utiliza otro paquete, depende de él para ejecutarse; por eso decimos que el paquete es una dependencia para ese script.
+
+- **Instalación:** Mediante la función `install.packages("nombre_paquete")` o la pestaña *Packages*. Al instalar, es recomendable marcar la opción de **dependencias** para instalar automáticamente los paquetes complementarios necesarios.
+- **Carga/Activación:** Mediante la función `library(nombre_paquete)` al comienzo del script.
+
+```{r,echo=F,  fig.align='center', out.width = "100%", dpi=300}
+knitr::include_graphics("images/01/RS4.PNG")
+```
+
+```{r,echo=F,  fig.align='center', out.width = "80%", dpi=300}
+knitr::include_graphics("images/01/RS5.PNG")
+```
+
+### Desambiguación de funciones
+
+Algunos paquetes comunes tienen funciones con el mismo nombre pero sintaxis diferente. Por ejemplo, si cargamos tanto {dplyr} como {MASS}, el uso de la función `select()` puede referirse a cualquiera de las dos y por lo tanto el código podría no ejecutarse correctamente si se carga el otro paquete. Una forma de específicar la función de determinado paquete es usar su nombre como prefijo, indicando `dplyr::select()` para la función de dplyr o `MASS::select()` para ejecutar la función de MASS.
+
+``` r
+dplyr::select() # Especifica el uso de select() del paquete dplyr
+```
+
+Podemos comprobar si hay cargadas dos funciones con el mismo nombre abriendo el menú de ayuda y viendo si aparece más de una entrada (por ejemplo, con `?select()`).
+
+En lo posible evitamos este problema cargando solo los paquetes que necesitamos o como mencionamos anteriormente, usando prefijo el nombre del paquete seguido de `::` antes del nombre de la función.
+
+**Posit Package Manager**
+
+El servicio gratuito Posit Package Manager es un repositorio de paquetes de R que vienen en formato binario, lo que significa que las instalaciones serán mucho más rápidas en cualquier computadora.
+
+R permite configurar distintos espejos o mirrors de repositorios de paquetes, como CRAN, para descargar tus paquetes de R desde distintos servidores.
+
+Pero también se puede configurar repositorios completamente distintos, como Bioconductor o R-Universe de ROpenSci, para acceder a otras fuentes de paquetes distintas a CRAN.
+
+Posit Package Manager es un repositorio que mantiene versiones compiladas y versionadas de los paquetes de CRAN, actualizadas diariamente, para facilitar y optimizar la instalación de paquetes en R.
+
+**Primer paso**: Obtener la URL del repositorio
+
+Para configurarlo en RStudio, necesitamos una URL del repositorio, que varía dependiendo de tus preferencias y sistema operativo.
+
+Se puede obtener en <https://packagemanager.posit.co/client/#/repos/cran/setup>
+
+Tenemos que elegir el sistema operativo, si queremos la versión más nueva de cada paquete o la versión de una fecha específica (para más reproducibilidad), y finalmente el IDE para obtener instrucciones de configuración personalizadas.
+
+Por ejemplo, para sistema Windows o macOS y las versiones más recientes, la URL sería: <https://packagemanager.posit.co/cran/latest>
+
+**Paso 2**: configurar el repositorio en RStudio
+
+Luego necesitamos configurar la URL en RStudio para que baje sus paquetes desde ahí:
+
+1.  Entramos a las configuraciones de R en `Tools > Global Options`
+
+2.  Seleccionamos el panel `Packages`
+
+3.  Presionamos sobre `Change`
+
+4.  Por último, pegamos la URL que obtuvimos en el paso anterior
+
+```{r,echo=F,  fig.align='center', out.width = "80%", dpi=300}
+knitr::include_graphics("images/01/RS6.PNG")
+```
+
+Para más información, aquí está la [documentación oficial](https://docs.posit.co/rspm/).
+
+Con esto, los paquetes que instalemos descargaran mucho más rápido y tendremos menos problemas de dependencias, ya que no necesitamos compilar versiones de paquetes para el sistema operativo.
+
+### Atajos de teclados relevantes (para Windows)
+
+| **Menú Archivo (File)** |   |
+|:----------------------------------|:------------------------------------|
+| Ctrl+Shift+N | Crea un nuevo script |
+| Ctrl+O | Abre un script guardado |
+| Ctrl+S | Guarda el script activo |
+| Ctrl+W | Cierra el script activo |
+| Ctrl+Q | Sale del programa RStudio |
+| **Menú Edición (Edit)** |  |
+| Ctrl+F | Abre la ventana de búsqueda (para buscar palabras dentro de un script) |
+| Ctrl+L | Limpia la consola |
+| **Menú Código (Code)** |  |
+| Ctrl+Enter | Ejecuta la línea de código donde está situado el cursor |
+| Ctrl+Alt+R | Ejecuta todo el código del script activo |
+
+### Ayuda
+
+Si a pesar de la ayuda en línea, donde podemos visualizar la documentación de las funciones, nos quedamos atascados podemos hacer búsquedas en Google o en otros buscadores.
+
+En la actualidad, otra forma es consultar a un chat bot de IA generativa como Gemini, Claude o ChatGPT. Es especialmente útil para los mensajes de error y utilizarlo como un mecanismo de aprendizaje. Cuanta mas información tenga la consulta mejores serán los resultados. No olviden describir el problema detalladamente, que lenguaje, versión, paquetes y todo el contexto necesario para que la respuesta sea adecuada.
+
+Recuerden que ustedes son los responsables de usar cierto código para resolver el problema en cuestión, por lo que eviten que el código tenga la opacidad de una "caja negra" y asegúrense de saber lo que están haciendo.
+
+
+
+## Introducción al ecosistema `{tidyverse}`
+
+`{tidyverse}` es una colección de paquetes desarrollados bajo la iniciativa de **Hadley Wickham** y su equipo en *Posit* (ex RStudio). Estos paquetes comparten una misma filosofía de diseño orientada a facilitar la ciencia de datos en R. (ver [The tidy tool manifesto](https://cran.r-project.org/web/packages/tidyverse/vignettes/manifesto.html))
+
+### Principios fundamentales
+
+1.  Reutilizar estructuras de datos.
+2.  Resolver problemas complejos mediante la combinación de piezas simples.
+3.  Promover la programación funcional.
+4.  Estar diseñado para el entendimiento humano.
+
+### El concepto de *Tidy Data* (Datos ordenados)
+
+Para que un conjunto de datos se considere ordenado (*tidy*), debe cumplir con tres reglas estructurales:
+
+- Cada **variable** se ubica en una **columna**.
+- Cada **observación** se ubica en una **fila**.
+- Cada **valor** se ubica en una **celda**.
+
+```{r,echo=F,  fig.align='center', out.width = "80%", dpi=300}
+knitr::include_graphics("images/01/tidy.PNG")
+```
+
+Entonces decimos que una tabla de datos, dentro del lenguaje R llamado dataframe, es una colección rectangular de variables (en las columnas) y observaciones (en las filas). 
+
+Aprovechamos para definir algunos términos: 
+
+- Una **variable** es una cantidad, cualidad o propiedad que se puede medir. 
+- Un **valor** es el estado de una variable al medirla. El valor de una variable puede cambiar entre mediciones. 
+- Una **observación** es un conjunto de mediciones realizadas en condiciones similares (normalmente, todas las mediciones de una observación se realizan al mismo tiempo y sobre el mismo objeto). Una observación contiene varios valores, cada uno asociado a una variable diferente. A veces nos referiremos a una observación como un punto de datos. 
+- Los **datos tabulares** son un conjunto de valores, cada uno asociado a una variable y una observación. Los datos tabulares se presentan de forma ordenada si cada valor se coloca en su propia "celda", cada variable en su propia columna y cada observación en su propia fila.
+
+### Uso de tuberías (*pipes*)
+
+Las tuberías permiten conectar funciones secuenciales sin necesidad de anidar paréntesis, haciendo el código más legible y estructurado.
+
+- **Tubería tradicional (paquete `magrittr`):** `%>%`
+- **Tubería nativa de R (disponible desde R 4.1.0):** `|>`
+
+``` r
+# Estructura ejemplo de la tubería nativa
+datos |> 
+  funcion_1() |> 
+  funcion_2(argumentos)
+```
+Un ejemplo con y sin las tuberías comparado nos demuestra su potencialidad.
+
+```{r, eval=FALSE}
+# sin tuberías
+arrange(
+  select(
+    filter(datos,
+           sexo == "mujer"),
+    edad, fecha_apertura, resultado), 
+  edad)
+```
+
+
+```{r, eval=FALSE}
+# con tuberías
+datos |> 
+  filter(sexo == "mujer") |> 
+  select(edad, fecha_apertura, resultado) |> 
+  arrange(edad)
+```
+
+Es mas claro y fácil de entender rápidamente porque los verbos aparecen al principio de cada línea: empieza con los datos, luego filtra, luego selecciona, y luego ordena.
+
+También evitamos usar objetos intermedios:
+
+```{r, eval=FALSE}
+# con objetos intermedios que ocupan memoria
+datos1 <- filter(datos, sexo == "mujer")
+datos2 <- select(datos1, edad, fecha_apertura, resultado)
+arrange(datos2, edad)
+```
+
+
+### El paquete de paquetes
+
+El paquete `{tidyverse}` actual (versión 2.0.0) se puede descargar del repositorio oficial CRAN mediante menú Packages de RStudio o ejecutando en consola:
+
+```{r, eval=FALSE}
+install.packages("tidyverse")
+```
+
+
+Se activa, como cualquier otro paquete, mediante:
+
+```{r}
+library(tidyverse)
+```
+
+Esos 9 paquetes han sido instalados y activados, por esa razón le decimos que es un paquete que agrupa otros paquetes. 
+
+Para visualizar los 31 paquetes que instala la versión actual podemos ejecutar:
+
+```{r}
+tidyverse_packages()
+```
+
+
+## Lectura y exportación de archivos de datos
+
+### Paquete `{readr}` (archivos de texto plano)
+
+El paquete `{readr}` pertenece a `{tidyverse}` y ofrece funciones optimizadas para importar datos desde archivos de texto plano (ASCII / UTF-8). Analiza automáticamente el tipo de dato de cada columna durante la importación.
+
+**Funciones principales de lectura:** 
+
+- `read_csv()`: Lee archivos separados por comas (`,`). 
+- `read_csv2()`: Lee archivos separados por punto y coma (`;`). 
+- `read_tsv()`: Lee archivos separados por tabulaciones. 
+- `read_delim()`: Permite especificar un delimitador personalizado mediante el argumento `delim =` (por ejemplo, `|`).
+
+**Argumentos comunes:** 
+
+- `col_names`: Acepta un valor lógico (`TRUE` / `FALSE`) para indicar si la primera fila contiene los nombres de las columnas. 
+- `skip`: Permite omitir un número determinado de filas iniciales. 
+- `locale`: Configura la región (marcas decimales, codificación de caracteres y formatos de fecha).
+
+**Funciones de escritura:** 
+
+Para exportar tablas a texto plano se utilizan funciones homólogas como `write_csv()`, `write_csv2()` o `write_delim()`.
+
+``` r
+# Exportación con delimitador personalizado
+write_delim(x = datos, 
+            file = "ejemplo.csv", 
+            delim = ";")
+```
+
+### Paquete `{readxl}` (planillas de Excel)
+
+Permite importar libros y hojas de cálculo creados en Microsoft Excel (formatos `.xls` y `.xlsx`).
+
+- `excel_sheets("ruta/archivo.xlsx")`: Lista los nombres de las hojas contenidas en el libro.
+- `read_excel()`: Lee el contenido de una hoja específica. 
+
+Argumentos útiles: `sheet` (nombre o número de hoja), `range` (rango de celdas), `skip`, `col_names` y `na`.
+
+
+
+## Resumen 
+
+Es comprensible que llegados a este punto de la lectura se genere confusión, así que aclaramos en resumen:
+
+- **R base** es el conjunto de funciones nativas del lenguaje R que vienen incluídas siempre aun no activemos ningún paquete.
+
+- **RStudio** es la aplicación que usamos para escribir código R. Existen otras, pero RStudio es la mejor opción para iniciarse, aunque esto podría cambiar en el futuro.
+
+- `{tidyverse}` es un conjunto de paquetes de R que mejoran la utilidad y la usabilidad de R base, basados en el concepto de datos ordenados (Tidy Data). Se podría decir que {tidyverse} cambia la forma en que pensamos y escribimos código R de manera tan fundamental que algunos argumentan que R+{tidyverse} debería conceptualizarse como un lenguaje significativamente diferente, con convenciones y flujos de trabajo distintos.
+
+- **Proyectos de RStudio** nos permiten organizar siempre los archivos, scripts y resultados dentro de un proyecto de RStudio (`.Rproj`).
+
+- **Declaración de paquetes**, activando todas las librerías necesarias al inicio del script utilizando la función `library()`.
+
+- **Documentación activa**, se logra comentando adecuadamente el código mediante el símbolo `#` para explicar la lógica del procesamiento.
+
+- **Estilo de codificación** al mantener espacios claros e indentación coherente para facilitar la lectura del código por otros usuarios o para revisiones futuras.
+
+## Hoja de estilo de codificación
+
+### Introducción y convenciones de estilo
+
+A diferencia de lenguajes con restricciones estrictas de sangría (como Python), **R es sumamente indulgente con el formato y la distribución del código**. El intérprete de R procesa la sintaxis ignorando saltos de línea adicionales o espacios en blanco múltiples. 
+
+Por ejemplo, las siguientes declaraciones ejecutan exactamente la misma instrucción analítica:
+
+```r
+# Opción A (Estructurada y legible)
+mpg |> 
+  filter(cty > 10, 
+         class == "compact")
+
+# Opción B (En una sola línea)
+mpg |> filter(cty > 10, class == "compact")
+
+# Opción C (Desalineada e inconsistente)
+mpg |> 
+filter(cty > 10, 
+                        class == "compact")
+
+# Opción D (Sin espacios y compactada)
+filter(mpg,cty>10,class=="compact")
+```
+
+A pesar de que todas las variantes producen el mismo resultado funcional, **la legibilidad y mantenibilidad del código varían drásticamente**. Para garantizar que el código sea claro, limpio y fácil de auditar en entornos colaborativos, la comunidad de R se rige por la guía de estilo oficial de Tidyverse (*[style.tidyverse.org](https://style.tidyverse.org/)*).
+
+### Reindentación automática en RStudio
+
+RStudio incluye una herramienta nativa para corregir la sangría del código:
+
+1. Seleccione el bloque de código a formatear.
+2. Presione la combinación de teclas **`Ctrl + i`** (Windows/Linux) o **`Cmd + i`** (macOS).
+3. RStudio aplicará de forma automática la sangría estándar de dos espacios a las estructuras anidadas o tuberías.
+
+
+## Reglas de espaciado y operadores
+
+El uso adecuado de espacios mejora notablemente la lectura visual de los scripts y previene confusiones con operadores matemáticos o relacionales.
+
+### Uso de comas
+
+Coloque siempre un espacio **después** de cada coma, nunca antes.
+
+```r
+# Correcto
+filter(mpg, cty > 10, year == 2008)
+
+# Incorrecto
+filter(mpg , cty > 10)
+filter(mpg ,cty > 10)
+filter(mpg,cty > 10)
+```
+
+### Operadores infijos y de asignación
+
+Coloque espacios a ambos lados de los operadores infijos de asignación (`<-`), aritméticos (`+`, `-`, `*`, `/`, `^`), de comparación (`==`, `!=`, `<`, `>`, `<=`, `>=`) y lógicos (`&`, `|`):
+
+```r
+# Correcto
+total <- sumar_casos(x = 10, y = 20)
+filter(mpg, cty > 10 & hwy <= 25)
+
+# Incorrecto
+total<-sumar_casos(x=10,y=20)
+filter(mpg, cty>10 & hwy<=25)
+```
+
+*Excepción:* No se colocan espacios alrededor de operadores de acceso a componentes como `$`, `@`, `::` o `:::`.
+
+```r
+# Correcto
+datos$edad
+dplyr::filter(mpg, cty > 10)
+```
+
+### Paréntesis y funciones
+
+No coloque espacios entre el nombre de una función y su paréntesis de apertura, ni inmediatamente dentro de los paréntesis:
+
+```r
+# Correcto
+mean(x, na.rm = TRUE)
+
+# Incorrecto
+mean (x, na.rm = TRUE)
+mean( x, na.rm = TRUE )
+filter ( mpg, cty > 10 )
+```
+
+## Ancho de línea y extensión de código
+
+Para evitar el desplazamiento horizontal (*scroll*) y facilitar el trabajo en pantallas divididas o revisiones de código en plataformas como GitHub, se recomienda **limitar la longitud de cada línea a un máximo de 80 caracteres**.
+
+### Marcador visual en RStudio:
+
+Para habilitar la guía visual de 80 caracteres en RStudio:
+1. Diríjase a **Tools > Global Options > Code > Display**.
+2. Active la casilla **Show margin**.
+3. Se desplegará una línea vertical sutil en el editor que marca el límite recomendado de caracteres.
+
+## Tuberías (`|>` / `%>%`) y capas de `ggplot2` (`+`)
+
+Al encadenar operaciones secuenciales mediante el *pipe* nativo (`|>`), el *pipe* de `magrittr` (`%>%`) o la adición de capas en `ggplot2` (`+`), siga estas reglas de diseño:
+
+### Reglas de maquetación:
+
+1. Ubique siempre el operador (`|>`, `%>%` o `+`) **al final de la línea**, nunca al comienzo de la línea siguiente.
+2. Inicie cada nueva etapa del flujo en una línea separada.
+3. Aplique una sangría de **dos espacios** a todas las líneas dependientes.
+
+```r
+# Correcto (Pipe nativo)
+mpg |> 
+  filter(cty > 10) |> 
+  group_by(class) |> 
+  summarise(avg_hwy = mean(hwy, na.rm = TRUE))
+
+# Correcto (ggplot2)
+ggplot(data = mpg, mapping = aes(x = cty, y = hwy)) +
+  geom_point(color = "steelblue") +
+  theme_minimal()
+```
+
+### Errores comunes de sintaxis:
+
+Si coloca el operador al principio de la línea siguiente, R interpretará que la instrucción anterior ha finalizado de forma prematura y **arrojará un error de sintaxis**:
+
+```r
+# ¡Error de sintaxis! R finaliza la primera línea y falla en la segunda
+mpg 
+  |> filter(cty > 10)
+  |> group_by(class)
+```
+
+## Documentación mediante comentarios
+
+Los comentarios explican el "por qué" de las decisiones analíticas y facilitan la lectura y reutilización del código en el tiempo.
+
+### Formato estándar
+Todo comentario debe iniciar con el símbolo `#` seguido de un espacio en blanco:
+
+```r
+# Correcto: Este comentario explica la lógica del filtro
+
+#Incorrecto: Falta el espacio posterior al símbolo
+```
+
+### Comentarios en línea
+
+Si agrega un comentario al final de una línea de código, sepárelo por **al menos dos espacios**:
+
+```r
+# Correcto
+mpg |> 
+  filter(cty > 10) %>%            # Filtra vehículos con rendimiento urbano > 10
+  group_by(class) %>%             # Agrupa por categoría de vehículo
+  summarise(avg_hwy = mean(hwy))  # Calcula el promedio de rendimiento en autopista
+```
+
+### Reestructuración de comentarios largos
+
+Si un comentario supera el límite de 80 caracteres, divídalo en múltiples líneas. En RStudio, puede reestructurar comentarios largos automáticamente seleccionando el texto y utilizando la herramienta **Code > Reflow Comment** (o mediante el atajo de teclado).
+
+
+## Nomenclatura de objetos y funciones
+
+Para mantener una convención uniforme en la creación de variables, objetos y funciones:
+
+- **Estilo recomendado:** Utilice `snake_case` (letras minúsculas separadas por guiones bajos `_`).
+- **Claridad:** Elija nombres descriptivos y sustantivos para objetos/dataframes (`datos_depurados`, `modelo_final`) y verbos para funciones (`calcular_promedio()`, `limpiar_texto()`).
+- **Restricciones:** Evite el uso de caracteres especiales (`á`, `é`, `ñ`), espacios o nombres reservadamente utilizados por R base (`if`, `else`, `for`, `TRUE`, `FALSE`, `c`, `t`, `mean`).
+
+```r
+# Correcto
+pacientes_seguimiento <- read_csv("datos/pacientes.csv")
+
+# Incorrecto
+PacientesSeguimiento <- read_csv("datos/pacientes.csv")
+pacientes.seguimiento <- read_csv("datos/pacientes.csv")
+```
+
+## Resumen de lista de comprobación de estilo
+
+Antes de finalizar o compartir un script de R, verifique los siguientes puntos:
+
+1. **[ ]** ¿Todos los operadores (`<-`, `==`, `+`, `|>`) tienen espacios a ambos lados?
+2. **[ ]** ¿Hay un espacio después de cada coma?
+3. **[ ]** ¿Las líneas se mantienen por debajo del límite de 80 caracteres?
+4. **[ ]** ¿Los conectores de tuberías (`|>`) y capas (`+`) están ubicados al final de la línea?
+5. **[ ]** ¿Se aplicó la sangría estándar de 2 espacios (`Ctrl + i`)?
+6. **[ ]** ¿Todos los comentarios comienzan con `# ` y aportan claridad al flujo de trabajo?

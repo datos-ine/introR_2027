@@ -1,0 +1,393 @@
+# Procesamiento y manipulación de datos  
+
+```{r}
+#| echo: false
+source("_comun.R")
+```
+
+## Introducción a `{dplyr}` y la gramática de manipulación de datos
+
+El paquete `{dplyr}` forma parte fundamental del ecosistema `{tidyverse}` y fue desarrollado por el actual director científico de Posit, Hadley Wickham, como una evolución optimizada del paquete `{plyr}`. Su principal contribución es proveer una **gramática estructurada basada en funciones-verbos** que simplifica y vuelve intuitiva la manipulación y transformación de tablas de datos.
+
+### Verbos principales de `{dplyr}`:
+
+- **`select()`**: Selecciona un conjunto de columnas (variables) de interés.  
+- **`rename()`**: Modifica los nombres de las variables sin descartar el resto de las columnas.  
+- **`relocate()``**: Relocaliza la posición de las variables.
+- **`filter()`**: Filtra filas (observaciones) que cumplen una o más condiciones lógicas.  
+- **`arrange()`**: Reordena las filas según los valores de una o más columnas.  
+- **`mutate()`**: Agrega nuevas variables calculadas o transforma variables existentes.  
+- **`summarise()` / `summarize()`**: Calcula resúmenes estadísticos agregados para las variables.  
+- **`group_by()`**: Agrupa el conjunto de filas según los valores de una o más variables para realizar operaciones por grupos.  
+- **`count()`**: Genera tablas de frecuencias absolutas contando valores únicos o combinaciones de variables.
+
+### Argumentos y comportamiento común de las funciones de `{dplyr}`:
+
+1. **Primer argumento:** Siempre es el dataframe o conjunto de datos sobre el cual se opera y permite usar la tubería.  
+2. **Referencia directa:** Las columnas se referencian por su nombre directamente, sin necesidad de usar el operador `$` de R base.  
+3. **Retorno inmutable:** Cada función retorna un **nuevo dataframe** con las modificaciones solicitadas, sin alterar el objeto original salvo que se asigne explícitamente.  
+4. **Requisito estructural:** Los datos deben seguir los principios de datos ordenados (*tidy data*).
+
+## Gestión de columnas
+
+Existen cuatro funciones-verbo importantes que afectan a las columnas sin modificar las filas: `select()`, `rename()`, `relocate()` y `mutate()`
+
+### Función `select()`
+
+Permite elegir subconjuntos de columnas de un dataframe. Admite sintaxis de exclusión mediante el signo `-` y selección de rangos continuos de columnas con el operador `:`.
+
+```r
+# Excluir una columna específica
+datos |> 
+  select(-pob)
+
+# Seleccionar un rango continuo de columnas
+datos |> 
+  select(jurisdiccion:casos)
+```
+
+**Funciones auxiliares de selección (*Selection Helpers*)**
+
+Para facilitar la selección de múltiples columnas mediante patrones o condiciones, `select()` admite las siguientes funciones auxiliares:
+
+- **`starts_with("patron")`**: Selecciona columnas cuyos nombres comienzan con el patrón indicado.  
+- **`ends_with("patron")`**: Selecciona columnas cuyos nombres terminan con el patrón indicado.  
+- **`contains("patron")`**: Selecciona columnas que contienen la cadena de texto indicada.  
+- **`matches("regex")`**: Selecciona columnas que coinciden con una expresión regular.  
+- **`all_of(vector)`**: Selecciona las variables listadas en un vector (requiere que todas existan; de lo contrario, lanza un error).  
+- **`any_of(vector)`**: Selecciona las variables presentes en un vector sin lanzar error si alguna no existe.  
+- **`num_range("x", 1:3)`**: Selecciona variables numéricas indexadas (ej. `x1`, `x2`, `x3`).  
+- **`where(funcion)`**: Aplica una función condicional a cada columna y selecciona aquellas donde retorna `TRUE` (por ejemplo, `where(is.numeric)`).  
+- **`group_cols()`**: Selecciona las columnas utilizadas en la agrupación vigente.
+
+### Función `rename()`
+
+A diferencia de `select()` (que descarta todas las columnas no mencionadas si se usa para renombrar), **`rename()` modifica el nombre de variables específicas preservando intactas todas las demás columnas del dataframe**.
+
+```r
+# Sintaxis: nuevo_nombre = nombre_anterior
+datos |> 
+  rename(poblacion = pob)
+```
+
+### Función `relocate()`
+
+Usamos `relocate()` para reorganizar las variables. Puede que deseemos agrupar variables relacionadas o mover las variables importantes al principio. Por defecto, `relocate()` mueve las variables explícitas al principio.
+
+También se puede especificar dónde colocarlas usando los argumentos `.before` y `.after`.
+
+```r
+# mueve poblacion al comienzo
+datos |> 
+  relocate(poblacion) 
+  
+# mueve poblacion despues de la columna casos  
+datos |> 
+  relocate(poblacion, .after = casos)  
+  
+# mueve poblacion antes de la columna jurisdiccion  
+datos |> 
+  relocate(poblacion, .before = jurisdiccion)    
+```
+
+### Función `mutate()` 
+
+La función **`mutate()`** permite calcular nuevas variables o transformar las existentes de manera vectorizada.
+
+```r
+# Cálculo de la tasa cruda por cada 100.000 habitantes
+datos |> 
+  mutate(tasa = (casos / pob) * 100000)
+```
+
+Por defecto, agrega nuevas columnas en el lado derecho de la tabla de datos, lo que a veces dificulta verla. Tiene argumentos similares a  `relocate()` como `.before` y `.after` para modificar el orden de creación.
+
+Algunos operadores y funciones vectoriales útiles para utilizar dentro de la estructura de `mutate()` son: 
+
+- Operadores aritméticos: suma `+`, resta `-`, producto `*`, división `/`, potenciación `^`.
+
+- Aritmética modular: `%/%` (división entera) y `%%` (resto). La aritmética modular es una herramienta útil porque permite dividir números enteros en porciones.
+
+- Funciones matemáticas: logaritmo natural `log()`, logaritmo base 2 `log2()`, logaritmo base 10 `log10()`, exponencial `exp()`, raíz cuadrada `sqrt()`, numero absoluto `abs()`, etc
+
+- Valores acumulados: R proporciona funciones para ejecutar sumas, productos, mínimos y máximos acumulados: `cumsum()`, `cumprod()`, `cummin()`, `cummax()`; y `{dplyr}` proporciona `cummean()` para promedios acumulados.
+
+- Clasificaciones (ranking): hay una serie de funciones de clasificación, por ejemplo `min_rank()`. Genera el tipo de clasificación habitual (1º, 2º, etc). El valor predeterminado relaciona los valores más pequeños a rangos pequeños; podemos usar `desc(x)` para invertir la relación (valores más grandes a rangos más pequeños)
+
+Si utilizamos el mismo nombre de una variable incluida dentro de la tabla de datos, estaremos sobrescribiéndola (se usa cuando transformamos una variable, por ejemplo: le cambiamos su tipo de character a factor). Para que la variable sea nueva debe nombrarse con un nombre que no exista previamente dentro de la tabla de datos.
+
+
+## Gestión de filas
+
+Las funciones-verbos más importantes que trabajan sobre filas de un conjunto de datos son `filter()`/`filter_out()`, `arrange()` y `distinct()`.
+
+### Función `filter()` y `filter_out()`
+
+`filter()` extrae un subconjunto de observaciones (filas) que satisfacen una o más condiciones condicionales o lógicas y `filter_out()` las observaciones que no cumplen esa condición (desde la versión 1.2.0 del paquete).
+
+```r
+# Filtrado por condición lógica
+datos |> 
+  filter(jurisdiccion == "CABA" & año == 2015)
+
+# Filtrado con operadores de inclusión (%in%)
+datos |> 
+  filter(jurisdiccion %in% c("Buenos Aires", "CABA", "Chaco"))
+  
+# Filtrado de observaciones que no tengan el dato "CABA" en jurisdiccion
+datos |> 
+  filter_out(jurisdiccion == "CABA")
+```
+
+Utiliza los mismos operadores de comparación propios del lenguaje R
+
+| Comparación |                 |
+|:-----------:|-----------------|
+|     \<      | menor a         |
+|     \>      | mayor a         |
+|     ==      | igual a         |
+|     \<=     | menor o igual a |
+|     \>=     | mayor o igual a |
+|     !=      | no igual a      |
+|    %in%     | es parte de     |
+|    is.na    | es NA           |
+|   !is.na    | no es NA        |
+
+Lo mismo con los operadores lógicos que se utilizan como conectores entre las expresiones.
+
+| Lógicos |                |
+|:-------:|----------------|
+|    &    | AND booleano   |
+|   \|    | OR booleano    |
+|   xor   | OR exclusivo   |
+|    !    | NOT            |
+|   any   | cualquier TRUE |
+|   all   | todos TRUE     |
+
+Cuando usamos múltiples argumentos separados por coma dentro de `filter()` se combinan con un conector **AND**, es decir cada expresión debe ser verdadera para que una fila sea incluida en la salida.
+
+
+
+```r
+# Observaciones que cumplan con la condición que casos sea mayor a 100 y población sea menor a 1000000
+datos |> 
+  filter(casos > 100, pob < 1000000)
+```
+
+Para combinaciones dentro de una misma variable debemos utilizar el conector OR (`|`) o más útil el operador `%in%`.
+
+
+
+```r
+# jurisdicciones "Buenos Aires" y "La Pampa"
+datos |> 
+  filter(jurisdiccion == "Buenos Aires" | jurisdiccion == "La Pampa")
+  
+datos |> 
+  filter(jurisdiccion %in% c("Buenos Aires", "La Pampa"))
+```
+
+### Función `arrange()`
+
+Reordena las filas del dataframe de acuerdo con los valores de las columnas especificadas. Por defecto ordena de manera ascendente; para ordenar de forma descendente se utiliza la función auxiliar `desc()`.
+
+```r
+# Ordenar por año (ascendente) y por casos (descendente)
+datos |> 
+  arrange(año, desc(casos))
+```
+
+&nbsp;
+
+---
+
+
+
+&nbsp;
+
+### Creación de variables categóricas o tramos:
+
+#### A. Evaluación binaria con `if_else()`
+
+```r
+datos <- datos |> 
+  mutate(grupo_edad = if_else(condition = edad > 56,
+                              true = "Mayor a la mediana",
+                              false = "Menor o igual a la mediana"))
+```
+
+&nbsp;
+
+#### B. Evaluación múltiple con `case_when()`
+
+Permite evaluar múltiples condiciones secuenciales de forma clara y legible:
+
+```r
+datos <- datos |> 
+  mutate(grupo_etario = case_when(
+    between(edad, 0, 12)   ~ "1. Niño",
+    between(edad, 13, 25)  ~ "2. Adolescente",
+    between(edad, 26, 64)  ~ "3. Adulto joven",
+    between(edad, 65, Inf) ~ "4. Adulto mayor",
+    TRUE                   ~ "Sin dato" # Caso por defecto
+  ))
+```
+
+&nbsp;
+
+---
+
+## 5\. Agrupamiento y Resumen Estadístico (`group_by()` y `summarise()`)
+
+### Función `summarise()` / `summarize()`
+
+Reduce múltiples valores de una columna a un único resumen estadístico.
+
+#### Funciones de agregación comunes:
+
+* **De R base:** `mean()`, `median()`, `min()`, `max()`, `sd()`, `var()`, `sum()`.  
+* **Propias de `dplyr`:** `n()` (conteo de filas), `n_distinct()` (conteo de valores únicos), `first()`, `last()`.
+
+### Función `group_by()` y `ungroup()`
+
+Al combinar `group_by()` con `summarise()`, las operaciones de agregación se aplican de manera independiente a cada subgrupo definido por las variables de agrupación.
+
+```r
+datos |> 
+  group_by(jurisdiccion, año) |> 
+  summarise(
+    total_casos = sum(casos, na.rm = TRUE),
+    promedio_casos = mean(casos, na.rm = TRUE),
+    n_observaciones = n()
+  )
+```
+
+&nbsp;
+
+Para eliminar la estructura de agrupamiento y evitar sesgar cálculos posteriores en la cadena de trabajo, se utiliza la función **`ungroup()`**.
+
+### Agrupamiento temporal con el argumento `.by`
+
+A partir de las versiones recientes de `dplyr`, `summarise()` e incluso `mutate()` incorporan el argumento `.by`, el cual permite realizar agrupamientos en línea o temporales **sin modificar la estructura ni mantener el agrupamiento en el dataframe de salida**.
+
+```r
+datos |> 
+  summarise(
+    promedio_casos = mean(casos),
+    casos_totales = sum(casos),
+    .by = año
+  )
+```
+
+&nbsp;
+
+---
+
+## 6\. Combinación de Funciones y Flujos de Trabajo con Pipes
+
+La potencia principal del universo `tidyverse` reside en la capacidad de encadenar operaciones secuenciales a través de la tubería o *pipe* (`%>%` de `magrittr` o el *pipe* nativo de R `|>`).
+
+```r
+# Ejemplo integrado: Obtener jurisdicciones con tasas crudas de VIH superiores a 20 por 100.000 hab.
+resultado <- datos |> 
+  group_by(año, jurisdiccion) |> 
+  summarise(tasa = (casos / pob) * 100000, .groups = "drop") |> 
+  filter(tasa > 20) |> 
+  arrange(desc(tasa))
+```
+
+&nbsp;
+
+### Función `count()`
+
+Constituye un atajo rápido que combina `group_by()` y `summarise(n = n())` para contabilizar frecuencias absolutas de valores únicos.
+
+```r
+# Contar frecuencias por grupo etario
+datos |> 
+  count(grupo_etario)
+```
+
+&nbsp;
+
+---
+
+## 7\. Uniones en Datos Relacionales (*Joins*)
+
+Cuando el análisis requiere integrar información proveniente de múltiples tablas conectadas por variables en común, `dplyr` ofrece una familia de funciones de unión relacional.
+
+### Concepto de Claves (*Keys*):
+
+* **Clave primaria (*Primary Key*):** Variable o conjunto de variables que identifica de forma única cada fila dentro de su propia tabla.  
+* **Clave foránea (*Foreign Key*):** Variable que referencia a una clave primaria contenida en otra tabla.
+
+Se recomienda verificar la unicidad de una clave mediante `count(variable_clave)` buscando entradas donde `n > 1`.
+
+### Tipos de uniones de transformación (*Mutating Joins*):
+
+1. **`inner_join(x, y, by = "clave")`**: Retorna únicamente las filas que registran coincidencia de clave en **ambas** tablas (`x` e `y`).  
+2. **`left_join(x, y, by = "clave")`**: Mantiene **todas las filas de la tabla izquierda (`x`)**, agregando las columnas de `y`. Si no hay coincidencia, completa con `NA`.  
+3. **`right_join(x, y, by = "clave")`**: Mantiene **todas las filas de la tabla derecha (`y`)**, agregando las columnas de `x`.  
+4. **`full_join(x, y, by = "clave")`**: Mantiene **todas las observaciones de ambas tablas**, rellenando con `NA` donde no existan coincidencias.
+
+```r
+# Ejemplo de unión izquierda
+datos_completos <- datos_casos |> 
+  left_join(datos_poblacion, by = "jurisdiccion")
+```
+
+&nbsp;
+
+---
+
+## 8\. Estructuración y Pivoteo de Datos (*Tidy Data* con `tidyr`)
+
+### Principios de *Tidy Data* (Datos ordenados):
+
+Para ser procesable eficientemente dentro de `tidyverse`, una tabla debe cumplir tres reglas fundamentales:
+
+1. Cada **variable** debe estar en su propia **columna**.  
+2. Cada **observación** debe estar en su propia **fila**.  
+3. Cada **valor** debe ocupar su propia **celda**.
+
+### Pivoteo con el paquete `tidyr`:
+
+#### A. `pivot_longer()` (De formato ancho a largo)
+
+Se utiliza cuando los nombres de las columnas corresponden a valores de una variable (por ejemplo, columnas individuales para los años 2010, 2011, 2012).
+
+```r
+# Convierte columnas de años en una única variable "año"
+tabla_larga <- tabla_ancha |> 
+  pivot_longer(
+    cols = -pais,         # Columnas a pivotear
+    names_to = "año",     # Nombre de la nueva columna para los encabezados
+    values_to = "casos"   # Nombre de la nueva columna para los valores
+  )
+```
+
+&nbsp;
+
+#### B. `pivot_wider()` (De formato largo a ancho)
+
+Se aplica cuando una observación se encuentra dispersa a lo largo de múltiples filas o cuando los valores de una columna representan nombres de variables futuras.
+
+```r
+# Expande categorías a columnas independientes
+tabla_ancha <- tabla_larga |> 
+  pivot_wider(
+    names_from = tipo,   # Columna cuyos valores serán los nuevos nombres de variable
+    values_from = casos  # Columna que contiene los valores numéricos/datos
+  )
+```
+
+&nbsp;
+
+---
+
+## 9\. Resumen de Buenas Prácticas en el Procesamiento de Datos
+
+* **Uso explícito de pipes:** Mantener un salto de línea después de cada pipe (`|>`) para facilitar la lectura del código.  
+* **Verificación de claves:** Validar la unicidad de claves antes de realizar operaciones de uniones relacionales (*joins*).  
+* **Agrupamiento consciente:** Utilizar `.by` en `summarise()` o desaplicar el agrupamiento con `ungroup()` para evitar comportamientos no deseados en pasos posteriores.  
+* **Formato *Tidy Data*:** Asegurar que las tablas estén en formato ordenado antes de realizar transformaciones complejas o análisis estadísticos.

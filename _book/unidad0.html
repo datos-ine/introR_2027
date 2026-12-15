@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Gestión de datos en epidemiología e investigación – Introducción al lenguaje R para epidemiología</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./unidad1.html" rel="next">
+<link href="./intro.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-44d8acc2f2dd0426d4ae8040f0068d01.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./unidad0.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestión de datos en epidemiología e investigación</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introducción al lenguaje R para epidemiología</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/datos-ine/introR_2027/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidxs!</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad0.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestión de datos en epidemiología e investigación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción al lenguaje R</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introducción-a-la-gestión-de-datos" id="toc-introducción-a-la-gestión-de-datos" class="nav-link active" data-scroll-target="#introducción-a-la-gestión-de-datos"><span class="header-section-number">1.1</span> Introducción a la gestión de datos</a></li>
+  <li><a href="#ciencia-abierta-y-los-principios-fair" id="toc-ciencia-abierta-y-los-principios-fair" class="nav-link" data-scroll-target="#ciencia-abierta-y-los-principios-fair"><span class="header-section-number">1.2</span> Ciencia abierta y los principios FAIR</a>
+  <ul class="collapse">
+  <li><a href="#ciencia-abierta" id="toc-ciencia-abierta" class="nav-link" data-scroll-target="#ciencia-abierta"><span class="header-section-number">1.2.1</span> Ciencia abierta</a></li>
+  <li><a href="#principios-fair" id="toc-principios-fair" class="nav-link" data-scroll-target="#principios-fair"><span class="header-section-number">1.2.2</span> Principios FAIR</a></li>
+  </ul></li>
+  <li><a href="#naturaleza-y-construcción-de-los-datos-en-epidemiología" id="toc-naturaleza-y-construcción-de-los-datos-en-epidemiología" class="nav-link" data-scroll-target="#naturaleza-y-construcción-de-los-datos-en-epidemiología"><span class="header-section-number">1.3</span> Naturaleza y construcción de los datos en epidemiología</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-de-cadena-de-decisiones-simple" id="toc-ejemplo-de-cadena-de-decisiones-simple" class="nav-link" data-scroll-target="#ejemplo-de-cadena-de-decisiones-simple"><span class="header-section-number">1.3.1</span> Ejemplo de cadena de decisiones simple</a></li>
+  </ul></li>
+  <li><a href="#conceptos-técnicos-de-un-conjunto-de-datos" id="toc-conceptos-técnicos-de-un-conjunto-de-datos" class="nav-link" data-scroll-target="#conceptos-técnicos-de-un-conjunto-de-datos"><span class="header-section-number">1.4</span> Conceptos técnicos de un conjunto de datos</a>
+  <ul class="collapse">
+  <li><a href="#columnas" id="toc-columnas" class="nav-link" data-scroll-target="#columnas"><span class="header-section-number">1.4.1</span> Columnas</a></li>
+  <li><a href="#filas" id="toc-filas" class="nav-link" data-scroll-target="#filas"><span class="header-section-number">1.4.2</span> Filas</a></li>
+  <li><a href="#celdas" id="toc-celdas" class="nav-link" data-scroll-target="#celdas"><span class="header-section-number">1.4.3</span> Celdas</a></li>
+  </ul></li>
+  <li><a href="#bases-de-datos-relacionales" id="toc-bases-de-datos-relacionales" class="nav-link" data-scroll-target="#bases-de-datos-relacionales"><span class="header-section-number">1.5</span> Bases de datos relacionales</a></li>
+  <li><a href="#fuentes-de-datos-primarias-y-secundarias" id="toc-fuentes-de-datos-primarias-y-secundarias" class="nav-link" data-scroll-target="#fuentes-de-datos-primarias-y-secundarias"><span class="header-section-number">1.6</span> Fuentes de datos: Primarias y secundarias</a></li>
+  <li><a href="#consideraciones-éticas-y-sensibilidad-de-la-información" id="toc-consideraciones-éticas-y-sensibilidad-de-la-información" class="nav-link" data-scroll-target="#consideraciones-éticas-y-sensibilidad-de-la-información"><span class="header-section-number">1.7</span> Consideraciones éticas y sensibilidad de la información</a></li>
+  <li><a href="#el-plan-de-gestión-de-datos-pgd" id="toc-el-plan-de-gestión-de-datos-pgd" class="nav-link" data-scroll-target="#el-plan-de-gestión-de-datos-pgd"><span class="header-section-number">1.8</span> El Plan de Gestión de Datos (PGD)</a>
+  <ul class="collapse">
+  <li><a href="#los-9-componentes-esenciales-de-un-pgd" id="toc-los-9-componentes-esenciales-de-un-pgd" class="nav-link" data-scroll-target="#los-9-componentes-esenciales-de-un-pgd"><span class="header-section-number">1.8.1</span> Los 9 componentes esenciales de un PGD:</a></li>
+  </ul></li>
+  <li><a href="#planificación-del-flujo-de-depuración-de-datos" id="toc-planificación-del-flujo-de-depuración-de-datos" class="nav-link" data-scroll-target="#planificación-del-flujo-de-depuración-de-datos"><span class="header-section-number">1.9</span> Planificación del flujo de depuración de datos</a></li>
+  <li><a href="#guía-de-estilo-y-buenas-prácticas-de-organización" id="toc-guía-de-estilo-y-buenas-prácticas-de-organización" class="nav-link" data-scroll-target="#guía-de-estilo-y-buenas-prácticas-de-organización"><span class="header-section-number">1.10</span> Guía de estilo y buenas prácticas de organización</a>
+  <ul class="collapse">
+  <li><a href="#estructura-de-directorios-de-proyecto" id="toc-estructura-de-directorios-de-proyecto" class="nav-link" data-scroll-target="#estructura-de-directorios-de-proyecto"><span class="header-section-number">1.10.1</span> Estructura de directorios de proyecto</a></li>
+  <li><a href="#convención-de-nomenclatura-para-archivos" id="toc-convención-de-nomenclatura-para-archivos" class="nav-link" data-scroll-target="#convención-de-nomenclatura-para-archivos"><span class="header-section-number">1.10.2</span> Convención de nomenclatura para archivos</a></li>
+  </ul></li>
+  <li><a href="#fases-del-dato-y-criterios-de-calidad" id="toc-fases-del-dato-y-criterios-de-calidad" class="nav-link" data-scroll-target="#fases-del-dato-y-criterios-de-calidad"><span class="header-section-number">1.11</span> Fases del dato y criterios de calidad</a>
+  <ul class="collapse">
+  <li><a href="#las-tres-fases-del-conjunto-de-datos" id="toc-las-tres-fases-del-conjunto-de-datos" class="nav-link" data-scroll-target="#las-tres-fases-del-conjunto-de-datos"><span class="header-section-number">1.11.1</span> Las tres fases del conjunto de datos</a></li>
+  <li><a href="#los-7-criterios-de-calidad-de-datos" id="toc-los-7-criterios-de-calidad-de-datos" class="nav-link" data-scroll-target="#los-7-criterios-de-calidad-de-datos"><span class="header-section-number">1.11.2</span> Los 7 criterios de calidad de datos</a></li>
+  </ul></li>
+  <li><a href="#formatos-de-archivos" id="toc-formatos-de-archivos" class="nav-link" data-scroll-target="#formatos-de-archivos"><span class="header-section-number">1.12</span> Formatos de archivos</a></li>
+  <li><a href="#software-y-herramientas-de-análisis-estadístico" id="toc-software-y-herramientas-de-análisis-estadístico" class="nav-link" data-scroll-target="#software-y-herramientas-de-análisis-estadístico"><span class="header-section-number">1.13</span> Software y herramientas de análisis estadístico</a>
+  <ul class="collapse">
+  <li><a href="#comparativa-técnica" id="toc-comparativa-técnica" class="nav-link" data-scroll-target="#comparativa-técnica"><span class="header-section-number">1.13.1</span> Comparativa técnica:</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestión de datos en epidemiología e investigación</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción-a-la-gestión-de-datos" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="introducción-a-la-gestión-de-datos"><span class="header-section-number">1.1</span> Introducción a la gestión de datos</h2>
+<p>La <strong>gestión de datos</strong> en el ámbito de la investigación científica y la vigilancia epidemiológica comprende el conjunto de procesos organizados de planificación, recopilación, almacenamiento, preservación, documentación y difusión de la información antes, durante y después de la etapa de análisis estadístico final.</p>
+<p>Los datos de investigación exceden la noción simplificada de planillas digitales o tablas de datos. Abarcan la totalidad de los materiales generados o recolectados durante el ciclo de vida del proyecto:</p>
+<ul>
+<li>Archivos digitales y conjuntos de datos (<em>datasets</em>).<br>
+</li>
+<li>Documentación técnica y protocolos.<br>
+</li>
+<li>Formulario de recolección y cuestionarios físicos.<br>
+</li>
+<li>Grabaciones, notas de campo y registros de seguimiento.</li>
+</ul>
+<p>Una gestión de datos eficiente comienza en las fases iniciales de <strong>planificación del protocolo</strong> y se extiende hasta la <strong>preservación a largo plazo y la publicación abierta</strong> de los productos de investigación.</p>
+</section>
+<section id="ciencia-abierta-y-los-principios-fair" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="ciencia-abierta-y-los-principios-fair"><span class="header-section-number">1.2</span> Ciencia abierta y los principios FAIR</h2>
+<section id="ciencia-abierta" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="ciencia-abierta"><span class="header-section-number">1.2.1</span> Ciencia abierta</h3>
+<p>El movimiento de <strong>Ciencia Abierta</strong> (<em>Open Science</em>) busca garantizar que la producción y difusión científica sean accesibles, transparentes, colaborativas y reproducibles. Compartir datos adecuadamente curados y documentados ofrece múltiples beneficios:</p>
+<ul>
+<li><strong>Incentiva la confianza e impacto:</strong> Constituye un indicador directo de rigor metodológico y transparencia.<br>
+</li>
+<li><strong>Permite la validación y replicabilidad:</strong> Facilita que otros investigadores verifiquen los hallazgos y detecten errores potenciales antes de la toma de decisiones sanitarias.<br>
+</li>
+<li><strong>Fomenta la colaboración:</strong> Permite la reutilización secundaria de datos sin ambigüedades.</li>
+</ul>
+<p>El <strong>Center for Open Science (COS)</strong> promueve estos principios a través de plataformas integrales como el <em>Open Science Framework (OSF)</em>, cubriendo todo el ciclo de vida de la investigación.</p>
+</section>
+<section id="principios-fair" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="principios-fair"><span class="header-section-number">1.2.2</span> Principios FAIR</h3>
+<p>Publicados en 2016 (<em>Wilkinson et al.</em>), los principios <strong>FAIR</strong> establecen las pautas fundamentales para la gestión de datos digitales, enfatizando la capacidad de procesamiento tanto por humanos como por sistemas informáticos:</p>
+<ol type="1">
+<li><strong>Findable (Localizable):</strong> Los datos y metadatos deben incluir identificadores únicos y persistentes (ej. DOI), acompañados de una descripción detallada que facilite su búsqueda en repositorios.<br>
+</li>
+<li><strong>Accessible (Accesible):</strong> Los datos deben ser recuperables mediante protocolos de comunicación abiertos e interoperables. Si los datos crudos requieren restricciones legales o éticas, los metadatos deben permanecer accesibles públicamente.<br>
+</li>
+<li><strong>Interoperable:</strong> Los datos deben utilizar vocabularios estandarizados y formatos abiertos y no propietarios (ej. CSV, TXT) que permitan su lectura en múltiples herramientas de software.<br>
+</li>
+<li><strong>Reusable (Reutilizable):</strong> Se debe proporcionar abundante información contextual sobre la procedencia de los datos, licencias claras de uso y guías para su citación adecuada.</li>
+</ol>
+</section>
+</section>
+<section id="naturaleza-y-construcción-de-los-datos-en-epidemiología" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="naturaleza-y-construcción-de-los-datos-en-epidemiología"><span class="header-section-number">1.3</span> Naturaleza y construcción de los datos en epidemiología</h2>
+<p>En epidemiología, un dato <strong>no es el fenómeno real en sí</strong>, sino una <strong>representación parcial, operacionalizada y situada</strong> del proceso salud-enfermedad-atención.</p>
+<p>Cualquier conjunto o base de datos es el resultado de una secuencia continua de <strong>decisiones conceptuales, metodológicas, técnicas e institucionales</strong>, que puede representarse esquemáticamente como:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/00/proceso_dato.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1024"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Esta perspectiva permite distinguir entre dato, información y conocimiento. El dato es un registro de una observación o medición, la información surge cuando esos datos son organizados y relacionados con una pregunta o problema y el conocimiento implica interpretar esa información dentro de un marco conceptual y metodológico. En consecuencia, disponer de grandes cantidades de datos no garantiza, por sí mismo, producir conocimiento epidemiológico. La calidad del análisis depende también de la pertinencia de las preguntas, de las definiciones utilizadas, de la calidad de las mediciones y de los supuestos que orientan su interpretación.</p>
+<p>La propia estructura de una base de datos expresa parte de esas decisiones. Cuando una tabla organiza filas como unidades de análisis y columnas como variables, estamos adoptando una determinada representación de la realidad. Las unidades de análisis podrían ser personas, consultas, nacimientos, defunciones, muestras ambientales o establecimientos de salud, y una misma realidad puede requerir más de una tabla para ser adecuadamente representada. La estructura de esos datos puede estar anidada, repetida, pertenecer a un seguimiento o tener cierta jerarquía, por lo que antes de analizarlos será necesario preguntarse qué representa cada fila, qué representa cada variable y cuál es la relación entre las unidades registradas.</p>
+<p>Esta consideración es particularmente importante al trabajar con fuentes secundarias y sistemas de información sanitaria. Un registro de vigilancia epidemiológica, una historia clínica, una encuesta poblacional o una base administrativa no son equivalentes: fueron producidos con objetivos, poblaciones, procedimientos de medición y criterios de registro diferentes. La ausencia de un evento en una base tampoco necesariamente significa ausencia del fenómeno en la población. Puede reflejar, entre otras posibilidades, diferencias en el acceso a los servicios, criterios de notificación, cobertura del sistema o prácticas institucionales de registro.</p>
+<p>Desde esta perspectiva, el análisis epidemiológico es un diálogo entre ideas y datos. Las preguntas y los conceptos orientan qué datos se producen, seleccionan y analizan; a su vez, los datos pueden cuestionar, modificar o refinar las ideas iniciales. Esta relación evita concebir el análisis estadístico como una operación puramente técnica en la que un método aplicado a una base produce automáticamente una conclusión. La elección de variables, la definición de poblaciones, la categorización de exposiciones y desenlaces, la selección de modelos y la interpretación de sus resultados forman parte del razonamiento epidemiológico.</p>
+<section id="ejemplo-de-cadena-de-decisiones-simple" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="ejemplo-de-cadena-de-decisiones-simple"><span class="header-section-number">1.3.1</span> Ejemplo de cadena de decisiones simple</h3>
+<p>Estudiar la prevalencia de diabetes en una población requiere definir:</p>
+<ul>
+<li>Criterios diagnósticos específicos (ej. glucemia en ayunas vs.&nbsp;HbA1c).<br>
+</li>
+<li>Selección de la población objetivo e instrumento de recolección.<br>
+</li>
+<li>Codificación final de la variable en la matriz de datos (<code>1/0</code>, <code>TRUE/FALSE</code> o <code>Sí/No</code>).</li>
+</ul>
+<p>Por ello, el aprendizaje de lenguajes como <strong>R</strong> no se limita al dominio sintáctico de funciones o algoritmos, sino al desarrollo de capacidades para explorar, transformar y analizar representaciones de fenómenos de salud con plena conciencia de sus supuestos y limitaciones.</p>
+</section>
+</section>
+<section id="conceptos-técnicos-de-un-conjunto-de-datos" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="conceptos-técnicos-de-un-conjunto-de-datos"><span class="header-section-number">1.4</span> Conceptos técnicos de un conjunto de datos</h2>
+<p>Un dato, técnicamente, contiene la mínima unidad de información y desde la óptica informática es una representación simbólica (numérica, alfabética, etc) de un atributo o característica de una entidad. Para nosotros el dato siempre representa el valor / medida (variables cuantitativas) o modalidad / categoría (variables cualitativas) de una variable.</p>
+<p>Dentro de la investigación cuantitativa, generalmente trabajamos con datos digitales en forma de un conjunto de datos, una colección estructurada de datos.</p>
+<p>Un conjunto de datos mínimo está organizado en un formato rectangular que permite que la información sea legible por la computadora. Los conjuntos de datos rectangulares, también llamados tabulares, se componen de columnas y filas y se asocian a una unidad de investigación u observación.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id</th>
+<th style="text-align: left;">sexo</th>
+<th style="text-align: right;">edad</th>
+<th style="text-align: right;">peso</th>
+<th style="text-align: right;">talla</th>
+<th style="text-align: left;">trabaja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">167.0</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">164.0</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">164.0</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">164.0</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">167.5</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">170.0</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="columnas" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="columnas"><span class="header-section-number">1.4.1</span> Columnas</h3>
+<p>Las columnas del conjunto de datos representan las variables o atributos y pueden ser:</p>
+<p><strong>Variables recopiladas</strong></p>
+<p>Son variables recogidas de un instrumento (cuestionario estructurado, historia clínica, etc) en fuentes primarias o fuente secundarias (externa).</p>
+<p><strong>Variables creadas</strong></p>
+<p>Estos pueden ser variables construidas o pueden ser variables derivadas o indicadores con fines de resumen (llamada también información agregada), como medias, proporciones, tasas, etc.</p>
+<p><strong>Variables de identificación</strong></p>
+<p>También debe incluir valores que identifiquen de forma univoca a los sujetos en sus datos (por ejemplo, el DNI o número de historia clínica u otro identificador ad hoc si se desea preservar la identidad).</p>
+<p><strong>Atributos de columna</strong></p>
+<p>Las columnas o variables de su conjunto de datos también tienen los siguientes atributos:</p>
+<p><strong>Nombres de variables</strong></p>
+<p>Un nombre de variable es la representación corta de la información contenida en una columna.</p>
+<p>Los nombres de las variables deben ser únicos. Ningún nombre de variable en un conjunto de datos puede repetirse.</p>
+<p><strong>Tipos de variables</strong></p>
+<p>El tipo de una variable determina los valores permitidos para una variable, las operaciones que se pueden realizar en la variable y cómo se almacenan los valores.</p>
+<p>Algunos ejemplos de tipos son numéricos, de caracteres (también llamados texto o string), de fecha o lógicos (valores <code>True</code> y <code>False</code>). Los tipos también se pueden definir de forma más específica según sea necesario (por ejemplo, continuos o categóricos).</p>
+<p><strong>Valores variables</strong></p>
+<p>Los valores de las variables hacen referencia a la información contenida en cada columna. En cada variable se puede configurar los valores permitidos predeterminados en forma de validación a la carga de datos.</p>
+<p>Algunos ejemplos de configuración de valores permitidos para diferentes tipos de variables incluyen:</p>
+<p><code>Variable de caracter categórico:</code> “sí” | “no”</p>
+<p><code>Variable numérica entera:</code> 1 a 100</p>
+<p><code>Fecha variable:</code> 01/10/2024 a 31/12/2024</p>
+<p><code>Variable de carácter de texto libre:</code> se permite cualquier valor</p>
+<p>Cualquier cosa fuera de los valores o rangos esperados se considera un error.</p>
+<p><strong>Etiquetas variables</strong></p>
+<p>Una etiqueta de variable es la descripción legible por humanos de lo que representa una variable.</p>
+<p>Esta puede ser una etiqueta con la definición de la variable o directamente la pregunta que vincula la variable con el cuestionario de origen.</p>
+</section>
+<section id="filas" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="filas"><span class="header-section-number">1.4.2</span> Filas</h3>
+<p>Las filas del conjunto de datos representan a los sujetos (también llamados registros u observaciones) de sus datos. Los sujetos de su conjunto de datos pueden ser personas, hogares, ubicaciones como países o provincias, etc.</p>
+</section>
+<section id="celdas" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="celdas"><span class="header-section-number">1.4.3</span> Celdas</h3>
+<p>A la intersección entre una columna y una fila la llamamos celda. En cada una de ellas puede haber solo un valor del tipo definido en la columna y que representa al sujeto de la fila.</p>
+</section>
+</section>
+<section id="bases-de-datos-relacionales" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="bases-de-datos-relacionales"><span class="header-section-number">1.5</span> Bases de datos relacionales</h2>
+<p>Hasta ahora hemos estado hablando de un conjunto de datos independiente. Sin embargo, es más probable que el proyecto de investigación esté compuesto por varios conjuntos de datos, dependiendo del diseño de estudio y de las diferentes dimensiones de abordaje (por ejemplo, cuestionarios clínicos y de laboratorio). En algún momento, lo más probable es que necesitemos vincular esos conjuntos de datos.</p>
+<p>Para pensar en cómo vincular datos, necesitamos discutir dos cosas: el diseño de la base de datos y la estructura de los datos.</p>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Una base de datos relacional es “una colección organizada de datos almacenados como múltiples conjuntos de datos”</p>
+</div>
+</div>
+</div>
+<p>En la terminología de bases de datos, cada conjunto de datos que tenemos se considera una <em>“tabla”</em>. Cada tabla incluye una o más variables que definen de forma única las filas de sus datos (es decir, una clave principal). Las tablas también pueden contener variables asociadas con valores únicos en otra tabla (es decir, claves foránea). Este juego de claves principal-foránea sirve para “conectar” las tablas de forma horizontal sin perder integridad.</p>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Es importante tener en cuenta que si no hay identificadores únicos comunes en todas las tablas, como en el caso de los datos anónimos, no podremos unir datos horizontalmente.</p>
+</div>
+</div>
+</div>
+<p>Existe otra forma de unión de tablas que llamaremos <strong>uniones verticales</strong> y sucede cuando debemos anexar o apilar datos de un conjunto con otro que siempre deberá tener la misma estructura, es decir los mismo nombres de variables y tipo de datos.</p>
+</section>
+<section id="fuentes-de-datos-primarias-y-secundarias" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="fuentes-de-datos-primarias-y-secundarias"><span class="header-section-number">1.6</span> Fuentes de datos: Primarias y secundarias</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo de fuente</th>
+<th style="text-align: left;">Definición</th>
+<th style="text-align: left;">Ventajas</th>
+<th style="text-align: left;">Desafíos</th>
+<th style="text-align: left;">Ejemplos en epidemiología</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Primaria</strong></td>
+<td style="text-align: left;">Datos recolectados de primera mano por el propio equipo de investigación para responder un objetivo específico.</td>
+<td style="text-align: left;">Control total sobre las definiciones, instrumentos y control de calidad.</td>
+<td style="text-align: left;">Requiere mayor inversión de tiempo, recursos y procesos rigurosos de depuración inicial.</td>
+<td style="text-align: left;">Encuestas de campo, ensayos clínicos, estudios de cohorte propios.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Secundaria</strong></td>
+<td style="text-align: left;">Información previamente recopilada y registrada por terceros con propósitos independientes.</td>
+<td style="text-align: left;">Disponibilidad inmediata, bajo costo y cobertura a gran escala.</td>
+<td style="text-align: left;">Definiciones fijadas por terceros, presencia de inconsistencias y necesidad de validación previa.</td>
+<td style="text-align: left;">Encuesta Nacional de Factores de Riesgo (ENFR - INDEC), registros de sistemas de vigilancia (SNVS/SISA).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="consideraciones-éticas-y-sensibilidad-de-la-información" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="consideraciones-éticas-y-sensibilidad-de-la-información"><span class="header-section-number">1.7</span> Consideraciones éticas y sensibilidad de la información</h2>
+<p>La clasificación del nivel de sensibilidad determina los protocolos de almacenamiento, transferencia y permisos de acceso para mitigar riesgos de vulneración de la confidencialidad.</p>
+<ul>
+<li><strong>Sensibilidad baja:</strong> Datos totalmente anónimos o agregados donde el riesgo de identificación es nulo o despreciable. Su divulgación no genera perjuicios (ej. tasas de mortalidad provinciales agregadas).<br>
+</li>
+<li><strong>Sensibilidad moderada:</strong> Información que contiene identificadores indirectos que podrían permitir la reidentificación mediante el cruce con fuentes externas. Requieren acuerdos de confidencialidad y almacenamiento protegido.<br>
+</li>
+<li><strong>Alta sensibilidad:</strong> Registros que contienen datos personales identificables (DNI, nombres, dirección) o información médica confidencial (historias clínicas, diagnósticos sensibles). Exigen encriptación, restricciones estrictas de acceso y máxima seguridad física y digital.</li>
+</ul>
+</section>
+<section id="el-plan-de-gestión-de-datos-pgd" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="el-plan-de-gestión-de-datos-pgd"><span class="header-section-number">1.8</span> El Plan de Gestión de Datos (PGD)</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/00/gestion.PNG" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Un <strong>Plan de Gestión de Datos</strong> (<em>Data Management Plan - DMP</em>) es un documento formal que acompaña al protocolo de investigación y detalla la estrategia de tratamiento de los productos de datos a lo largo del proyecto.</p>
+<section id="los-9-componentes-esenciales-de-un-pgd" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="los-9-componentes-esenciales-de-un-pgd"><span class="header-section-number">1.8.1</span> Los 9 componentes esenciales de un PGD:</h3>
+<ol type="1">
+<li><strong>Descripción de los datos a compartir:</strong> Fuentes, niveles de agregación (microdatos vs.&nbsp;datos resumidos) y estado del dato (crudo vs.&nbsp;depurado).<br>
+</li>
+<li><strong>Formatos de archivo:</strong> Priorización de formatos abiertos y legibles por máquina (ej. CSV, TXT) junto con formatos de trabajo (ej. XLSX).<br>
+</li>
+<li><strong>Documentación y metadatos:</strong> Especificación del diccionario de datos, libro de códigos (<em>codebook</em>) y guías metodológicas.<br>
+</li>
+<li><strong>Normas y estándares:</strong> Uso de estándares internacionales de metadatos y nomenclaturas de variables.<br>
+</li>
+<li><strong>Conservación e infraestructura:</strong> Repositorios internos (servidores institucionales) y externos (repositorios públicos con DOI como Zenodo o Figshare).<br>
+</li>
+<li><strong>Políticas de acceso y reutilización:</strong> Definición de licencias (ej. Creative Commons) y restricciones ético-legales de acceso.<br>
+</li>
+<li><strong>Protección de privacidad y confidencialidad:</strong> Gestión del consentimiento informado y procedimientos de anonimización/seudonimización.<br>
+</li>
+<li><strong>Seguridad e integridad de la información:</strong> Copias de seguridad (<em>backups</em>), esquemas de encriptación y control de versiones.<br>
+</li>
+<li><strong>Roles y responsabilidades:</strong> Asignación explícita del personal encargado de la custodia, validación y preservación de los datos.</li>
+</ol>
+</section>
+</section>
+<section id="planificación-del-flujo-de-depuración-de-datos" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="planificación-del-flujo-de-depuración-de-datos"><span class="header-section-number">1.9</span> Planificación del flujo de depuración de datos</h2>
+<p>La reproducibilidad requiere estandarizar el proceso de limpieza antes de iniciar la recolección. Un flujo de trabajo secuencial recomendado incluye:</p>
+<ol type="1">
+<li>Importación del archivo de datos crudos (<em>raw data</em>).<br>
+</li>
+<li>Exploración y verificación inicial de dimensiones (filas y columnas).<br>
+</li>
+<li>Identificación y eliminación de registros duplicados (totales o por clave primaria).<br>
+</li>
+<li>Anonimización mediante la remoción de identificadores directos.<br>
+</li>
+<li>Renombrado estandarizado de variables según el diccionario de datos.<br>
+</li>
+<li>Diagnóstico de tipos de datos e inconsistencias léxicas/numéricas.<br>
+</li>
+<li>Depuración de valores anómalos o fuera de rango.<br>
+</li>
+<li>Detección y tratamiento explícito de valores faltantes (<em>missing values</em>).<br>
+</li>
+<li>Generación de variables derivadas (categorizaciones, agrupamientos, tasas).<br>
+</li>
+<li>Exportación del dataset depurado en formato abierto y no propietario.</li>
+</ol>
+</section>
+<section id="guía-de-estilo-y-buenas-prácticas-de-organización" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="guía-de-estilo-y-buenas-prácticas-de-organización"><span class="header-section-number">1.10</span> Guía de estilo y buenas prácticas de organización</h2>
+<section id="estructura-de-directorios-de-proyecto" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="estructura-de-directorios-de-proyecto"><span class="header-section-number">1.10.1</span> Estructura de directorios de proyecto</h3>
+<p>Una estructura clara de carpetas evita la pérdida de archivos y facilita la colaboración. Se recomienda utilizar prefijos numéricos para mantener el orden lógico de las fases:</p>
+<pre><code>nombre_proyecto/
+├── 01_planificacion/
+│   ├── proyecto/
+│   └── reuniones/
+├── 02_documentacion/
+│   ├── formularios/
+│   ├── diccionarios_datos/
+│   └── protocolo/
+├── 03_recoleccion_datos/
+├── 04_seguimiento/
+├── 05_datos/
+│   ├── datos_crudos/
+│   ├── datos_limpios/
+│   └── datos_analiticos/
+└── 06_scripts/</code></pre>
+<p><strong>Reglas para nombres de carpetas/directorios:</strong></p>
+<ul>
+<li>Utilizar nombres descriptivos e interpretables.<br>
+</li>
+<li>Evitar espacios en blanco; utilizar guión bajo (<code>_</code>) o guión medio (<code>-</code>).<br>
+</li>
+<li>Excluir acentos, eñes y caracteres especiales.<br>
+</li>
+<li>Anteponer ceros a la izquierda en la numeración (<code>01_</code>, <code>02_</code>).</li>
+</ul>
+</section>
+<section id="convención-de-nomenclatura-para-archivos" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="convención-de-nomenclatura-para-archivos"><span class="header-section-number">1.10.2</span> Convención de nomenclatura para archivos</h3>
+<p>El nombre de un archivo debe ser suficiente para comprender su contenido y versión sin necesidad de abrirlo.</p>
+<p><strong>Buenas prácticas:</strong></p>
+<ul>
+<li><strong>Descriptivos y consistentes:</strong> <code>01_depuracion-datos_v01.R</code>, <code>tabla_poblacion_indec_2024.csv</code>.<br>
+</li>
+<li><strong>Sin datos personales:</strong> Nunca incluir nombres de participantes en los archivos.<br>
+</li>
+<li><strong>Formato de fechas estándar ISO 8601:</strong> <code>AAAA-MM-DD</code> o <code>AAAAMMDD</code> (ej. <code>2024-09-11</code>).<br>
+</li>
+<li><strong>Versionado explícito:</strong> Incorporar indicación de versión (<code>v01</code>, <code>v02</code>) o fecha ISO.<br>
+</li>
+<li><strong>Metadatos redundantes:</strong> Incluir términos clave como <code>raw</code> o <code>clean</code> en el nombre del archivo, independientemente de la carpeta que lo contenga.</li>
+</ul>
+</section>
+</section>
+<section id="fases-del-dato-y-criterios-de-calidad" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="fases-del-dato-y-criterios-de-calidad"><span class="header-section-number">1.11</span> Fases del dato y criterios de calidad</h2>
+<section id="las-tres-fases-del-conjunto-de-datos" class="level3" data-number="1.11.1">
+<h3 data-number="1.11.1" class="anchored" data-anchor-id="las-tres-fases-del-conjunto-de-datos"><span class="header-section-number">1.11.1</span> Las tres fases del conjunto de datos</h3>
+<ol type="1">
+<li><strong>Datos crudos (<em>Raw Data</em>):</strong> Archivos originales e inalterados provenientes de la captura o sistema de fuente. No se modifican ni se comparten públicamente si contienen datos sensibles.<br>
+</li>
+<li><strong>Datos depurados del estudio (<em>Curated Data</em>):</strong> Dataset limpio, estandarizado y anonimizado que abarca la muestra completa del estudio. Apto para compartir en repositorios institucionales.<br>
+</li>
+<li><strong>Datos analíticos (<em>Analytical Data</em>):</strong> Dataset transformado específicamente para responder a las hipótesis del análisis (incluye imputaciones, filtros de muestra y variables construidas). Se adjunta a la publicación científica para garantizar la replicabilidad.</li>
+</ol>
+</section>
+<section id="los-7-criterios-de-calidad-de-datos" class="level3" data-number="1.11.2">
+<h3 data-number="1.11.2" class="anchored" data-anchor-id="los-7-criterios-de-calidad-de-datos"><span class="header-section-number">1.11.2</span> Los 7 criterios de calidad de datos</h3>
+<ul>
+<li><strong>Completo:</strong> Coincidencia exacta entre los registros capturados y los formularios procesados, con documentación clara de cualquier exclusión.<br>
+</li>
+<li><strong>Válido:</strong> Cumplimiento estricto de los rangos, tipos de datos y reglas de omisión definidos en el diccionario.<br>
+</li>
+<li><strong>Preciso:</strong> Ausencia de errores de tipeo o valores biológicamente/lógicamente imposibles.<br>
+</li>
+<li><strong>Coherente:</strong> Estandarización de formatos de fecha, categorías y nombres de variables a lo largo de todas las recolecciones.<br>
+</li>
+<li><strong>Anonimizado:</strong> Supresión de identificadores directos e indirectos que pongan en riesgo la privacidad.<br>
+</li>
+<li><strong>Interpretable:</strong> Inclusión de metadatos, etiquetas de variables y diccionarios accesibles.<br>
+</li>
+<li><strong>Analizable:</strong> Estructura rectangular ordenada (<em>Tidy Data</em>: filas = observaciones, columnas = variables).</li>
+</ul>
+</section>
+</section>
+<section id="formatos-de-archivos" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="formatos-de-archivos"><span class="header-section-number">1.12</span> Formatos de archivos</h2>
+<p>Si el proyecto de datos esta vinculado a la recolección propia, es decir a una fuente primaria de información, es recomendable que el/los archivo/s sea alguno de los formatos abiertos de texto plano con separadores. Estos archivos son universales, conocidos como valores separados por coma (csv), que utilizan separadores clásicos como (,) coma, (;) punto y coma, (tab) tabulaciones u otro símbolo a elección (por ejemplo, los archivos de la ENFR tienen la (|) barra vertical como separador de columnas).</p>
+<p>Las extensiones de estos archivos generalmente son <code>.csv</code> o <code>.txt</code>, o alguna otra pero el contenido siempre es texto plano que puede leerse desde cualquier <em>block de notas</em>.</p>
+<p>En el caso que los datos provengan de una fuente secundaria es posible que el formato de los archivos sea de de un tipo específico que tendrá relación con el software donde se hizo la carga de datos o bien en el formato que los responsables de la recolección eligieron para compartir la información.</p>
+<p>Habitualmente los archivos <code>.xls</code> / <code>.xlsx</code> (Microsoft Excel), <code>.dbf</code> (database), <code>.accdb</code> (Microsoft Access) son usados en archivos creados dentro de proyectos sencillos donde las planillas de calculo o programa de bases de datos se pueden correr en computadoras personales.</p>
+<p>Si los datos fueron procesados previamente por algun software estadístico puede que los archivos compartidos tengan formato <code>.sas7bdat</code> (SAS), <code>.sav</code> (SPSS), <code>dta</code> (Stata) o <code>.RData</code> (R).</p>
+<p>También podemos encontrar archivos <code>.json</code> (acrónimo de <a href="https://es.wikipedia.org/wiki/JSON">JavaScript Object Notation</a>, ‘notación de objeto de JavaScript’) que es un formato abierto de texto sencillo o <code>.xml</code>(del inglés <a href="https://es.wikipedia.org/wiki/Extensible_Markup_Language">e<strong>X</strong>tensible <strong>M</strong>arkup <strong>L</strong>anguage</a>, traducido como ‘Lenguaje de Marcas Extensible’).</p>
+</section>
+<section id="software-y-herramientas-de-análisis-estadístico" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="software-y-herramientas-de-análisis-estadístico"><span class="header-section-number">1.13</span> Software y herramientas de análisis estadístico</h2>
+<p>Los entornos de software para análisis de datos epidemiológicos se dividen según su arquitectura de interfaz:</p>
+<pre><code>                  ┌─────────────────────────────────────────┐
+                  │ Softwares y paquetes de análisis        │
+                  └────────────────────┬────────────────────┘
+                                       │
+            ┌──────────────────────────┴──────────────────────────┐
+            ▼                                                     ▼
+┌───────────────────────┐                             ┌───────────────────────┐
+│ Interfaz Gráfica(GUI) │                             │ Línea de Comando(CLI) │
+├───────────────────────┤                             ├───────────────────────┤
+│ • Excel               │                             │ • Lenguaje R          │
+│ • SPSS                │                             │ • Lenguaje Python     │
+│ • EpiInfo / EpiDat    │                             │ • Stata               │
+│ • Statgraphics        │                             │ • SAS                 │
+└───────────────────────┘                             │ • Lenguaje Julia      │
+                                                      └───────────────────────┘</code></pre>
+<section id="comparativa-técnica" class="level3" data-number="1.13.1">
+<h3 data-number="1.13.1" class="anchored" data-anchor-id="comparativa-técnica"><span class="header-section-number">1.13.1</span> Comparativa técnica:</h3>
+<ul>
+<li><strong>Entornos GUI (Gráficos):</strong> Presentan una curva de aprendizaje rápida basada en menús y ventanas, pero son propensos a errores no auditables y limitan la automatización y reproducibilidad.<br>
+</li>
+<li><strong>Entornos CLI (Lenguajes de programación):</strong> Requieren el aprendizaje de código estructurado, pero garantizan <strong>reproducibilidad absoluta</strong>, flexibilidad ilimitada para análisis complejos y automatización eficiente mediante scripts reutilizables.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/datos-ine\.github\.io\/introR_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./intro.html" class="pagination-link" aria-label="Introducción">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Introducción</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./unidad1.html" class="pagination-link" aria-label="Introducción al lenguaje R">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción al lenguaje R</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Introducción al lenguaje R para epidemiología fue escrito por Christian Ballejo - INE Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Este libro fue generado por <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

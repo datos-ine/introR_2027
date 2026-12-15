@@ -1,0 +1,36 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Introducción al lenguaje R para epidemiología"
+  reader-mode: true
+  page-footer:
+    left: |
+      Introducción al lenguaje R para epidemiología fue escrito por Christian Ballejo - INE   Çetinkaya-Rundel, and Garrett Grolemund.
+    right: |
+      Este libro fue generado por <a href="https://quarto.org/">Quarto</a>.
+  site-url: https://datos-ine.github.io/introR_2027/
+  repo-url: https://github.com/datos-ine/introR_2027/
+
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - unidad0.qmd
+    - unidad1.qmd
+  
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      light: [cosmo, custom.scss]
+      dark: darkly
+    mainfont: "Invention, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Noto Sans, Liberation Sans, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji"
+    code-link: false  
+  pdf:
+    documentclass: scrreprt
+
+
+
