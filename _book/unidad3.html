@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Procesamiento y manipulación de datos – Introducción al lenguaje R para epidemiología</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./unidad1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-44d8acc2f2dd0426d4ae8040f0068d01.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./unidad3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introducción al lenguaje R para epidemiología</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/datos-ine/introR_2027/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidxs!</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestión de datos en epidemiología e investigación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción al lenguaje R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introducción-a-dplyr-y-la-gramática-de-manipulación-de-datos" id="toc-introducción-a-dplyr-y-la-gramática-de-manipulación-de-datos" class="nav-link active" data-scroll-target="#introducción-a-dplyr-y-la-gramática-de-manipulación-de-datos"><span class="header-section-number">3.1</span> Introducción a <code>{dplyr}</code> y la gramática de manipulación de datos</a>
+  <ul class="collapse">
+  <li><a href="#verbos-principales-de-dplyr" id="toc-verbos-principales-de-dplyr" class="nav-link" data-scroll-target="#verbos-principales-de-dplyr"><span class="header-section-number">3.1.1</span> Verbos principales de <code>{dplyr}</code>:</a></li>
+  <li><a href="#argumentos-y-comportamiento-común-en-dplyr" id="toc-argumentos-y-comportamiento-común-en-dplyr" class="nav-link" data-scroll-target="#argumentos-y-comportamiento-común-en-dplyr"><span class="header-section-number">3.1.2</span> Argumentos y comportamiento común en <code>{dplyr}</code>:</a></li>
+  </ul></li>
+  <li><a href="#gestión-de-columnas" id="toc-gestión-de-columnas" class="nav-link" data-scroll-target="#gestión-de-columnas"><span class="header-section-number">3.2</span> Gestión de columnas</a>
+  <ul class="collapse">
+  <li><a href="#función-select" id="toc-función-select" class="nav-link" data-scroll-target="#función-select"><span class="header-section-number">3.2.1</span> Función <code>select()</code></a></li>
+  <li><a href="#función-rename" id="toc-función-rename" class="nav-link" data-scroll-target="#función-rename"><span class="header-section-number">3.2.2</span> Función <code>rename()</code></a></li>
+  <li><a href="#función-relocate" id="toc-función-relocate" class="nav-link" data-scroll-target="#función-relocate"><span class="header-section-number">3.2.3</span> Función <code>relocate()</code></a></li>
+  <li><a href="#función-mutate" id="toc-función-mutate" class="nav-link" data-scroll-target="#función-mutate"><span class="header-section-number">3.2.4</span> Función <code>mutate()</code></a></li>
+  </ul></li>
+  <li><a href="#gestión-de-filas" id="toc-gestión-de-filas" class="nav-link" data-scroll-target="#gestión-de-filas"><span class="header-section-number">3.3</span> Gestión de filas</a>
+  <ul class="collapse">
+  <li><a href="#función-filter-y-filter_out" id="toc-función-filter-y-filter_out" class="nav-link" data-scroll-target="#función-filter-y-filter_out"><span class="header-section-number">3.3.1</span> Función <code>filter()</code> y <code>filter_out()</code></a></li>
+  <li><a href="#función-arrange" id="toc-función-arrange" class="nav-link" data-scroll-target="#función-arrange"><span class="header-section-number">3.3.2</span> Función <code>arrange()</code></a></li>
+  </ul></li>
+  <li><a href="#agrupamiento-y-resumen-estadístico" id="toc-agrupamiento-y-resumen-estadístico" class="nav-link" data-scroll-target="#agrupamiento-y-resumen-estadístico"><span class="header-section-number">3.4</span> Agrupamiento y resumen estadístico</a>
+  <ul class="collapse">
+  <li><a href="#función-group_by-y-ungroup" id="toc-función-group_by-y-ungroup" class="nav-link" data-scroll-target="#función-group_by-y-ungroup"><span class="header-section-number">3.4.1</span> Función <code>group_by()</code> y <code>ungroup()</code></a></li>
+  <li><a href="#función-summarise-summarize" id="toc-función-summarise-summarize" class="nav-link" data-scroll-target="#función-summarise-summarize"><span class="header-section-number">3.4.2</span> Función <code>summarise()</code> / <code>summarize()</code></a></li>
+  <li><a href="#agrupamiento-temporal-con-el-argumento-.by" id="toc-agrupamiento-temporal-con-el-argumento-.by" class="nav-link" data-scroll-target="#agrupamiento-temporal-con-el-argumento-.by"><span class="header-section-number">3.4.3</span> Agrupamiento temporal con el argumento <code>.by</code></a></li>
+  <li><a href="#familia-de-funciones-slice_" id="toc-familia-de-funciones-slice_" class="nav-link" data-scroll-target="#familia-de-funciones-slice_"><span class="header-section-number">3.4.4</span> Familia de funciones <code>slice_*()</code></a></li>
+  <li><a href="#función-count" id="toc-función-count" class="nav-link" data-scroll-target="#función-count"><span class="header-section-number">3.4.5</span> Función <code>count()</code></a></li>
+  </ul></li>
+  <li><a href="#combinación-de-funciones-y-flujos-de-trabajo-con-tuberías" id="toc-combinación-de-funciones-y-flujos-de-trabajo-con-tuberías" class="nav-link" data-scroll-target="#combinación-de-funciones-y-flujos-de-trabajo-con-tuberías"><span class="header-section-number">3.5</span> Combinación de funciones y flujos de trabajo con tuberías</a></li>
+  <li><a href="#uniones-en-datos-relacionales-joins" id="toc-uniones-en-datos-relacionales-joins" class="nav-link" data-scroll-target="#uniones-en-datos-relacionales-joins"><span class="header-section-number">3.6</span> Uniones en datos relacionales (<em>Joins</em>)</a>
+  <ul class="collapse">
+  <li><a href="#concepto-de-claves-keys" id="toc-concepto-de-claves-keys" class="nav-link" data-scroll-target="#concepto-de-claves-keys"><span class="header-section-number">3.6.1</span> Concepto de claves (<em>Keys</em>):</a></li>
+  <li><a href="#tipos-de-uniones-de-transformación-mutating-joins" id="toc-tipos-de-uniones-de-transformación-mutating-joins" class="nav-link" data-scroll-target="#tipos-de-uniones-de-transformación-mutating-joins"><span class="header-section-number">3.6.2</span> Tipos de uniones de transformación (<em>Mutating Joins</em>):</a></li>
+  <li><a href="#uniones-de-filtro" id="toc-uniones-de-filtro" class="nav-link" data-scroll-target="#uniones-de-filtro"><span class="header-section-number">3.6.3</span> Uniones de filtro</a></li>
+  <li><a href="#unión-por-filas-y-por-columnas" id="toc-unión-por-filas-y-por-columnas" class="nav-link" data-scroll-target="#unión-por-filas-y-por-columnas"><span class="header-section-number">3.6.4</span> Unión por filas y por columnas</a></li>
+  </ul></li>
+  <li><a href="#estructuración-y-pivoteo-de-datos" id="toc-estructuración-y-pivoteo-de-datos" class="nav-link" data-scroll-target="#estructuración-y-pivoteo-de-datos"><span class="header-section-number">3.7</span> Estructuración y pivoteo de datos</a>
+  <ul class="collapse">
+  <li><a href="#principios-de-tidy-data-datos-ordenados" id="toc-principios-de-tidy-data-datos-ordenados" class="nav-link" data-scroll-target="#principios-de-tidy-data-datos-ordenados"><span class="header-section-number">3.7.1</span> Principios de <em>Tidy Data</em> (Datos ordenados):</a></li>
+  <li><a href="#pivoteo-con-el-paquete-tidyr" id="toc-pivoteo-con-el-paquete-tidyr" class="nav-link" data-scroll-target="#pivoteo-con-el-paquete-tidyr"><span class="header-section-number">3.7.2</span> Pivoteo con el paquete <code>{tidyr}</code>:</a></li>
+  </ul></li>
+  <li><a href="#buenas-prácticas-en-el-procesamiento-de-datos" id="toc-buenas-prácticas-en-el-procesamiento-de-datos" class="nav-link" data-scroll-target="#buenas-prácticas-en-el-procesamiento-de-datos"><span class="header-section-number">3.8</span> Buenas prácticas en el procesamiento de datos</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción-a-dplyr-y-la-gramática-de-manipulación-de-datos" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="introducción-a-dplyr-y-la-gramática-de-manipulación-de-datos"><span class="header-section-number">3.1</span> Introducción a <code>{dplyr}</code> y la gramática de manipulación de datos</h2>
+<p>El paquete <code>{dplyr}</code> forma parte fundamental del ecosistema <code>{tidyverse}</code> y fue desarrollado por el actual director científico de Posit, Hadley Wickham, como una evolución optimizada del paquete <code>{plyr}</code>. Su principal contribución es proveer una <strong>gramática estructurada basada en funciones-verbos</strong> que simplifica y vuelve intuitiva la manipulación y transformación de tablas de datos.</p>
+<section id="verbos-principales-de-dplyr" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="verbos-principales-de-dplyr"><span class="header-section-number">3.1.1</span> Verbos principales de <code>{dplyr}</code>:</h3>
+<ul>
+<li><strong><code>select()</code></strong>: Selecciona un conjunto de columnas (variables) de interés.<br>
+</li>
+<li><strong><code>rename()</code></strong>: Modifica los nombres de las variables sin descartar el resto de las columnas.<br>
+</li>
+<li><strong><code>relocate()</code></strong>: Relocaliza la posición de las variables.</li>
+<li><strong><code>filter()</code></strong>: Filtra filas (observaciones) que cumplen una o más condiciones lógicas.<br>
+</li>
+<li><strong><code>arrange()</code></strong>: Reordena las filas según los valores de una o más columnas.<br>
+</li>
+<li><strong><code>mutate()</code></strong>: Agrega nuevas variables calculadas o transforma variables existentes.<br>
+</li>
+<li><strong><code>summarise()</code> / <code>summarize()</code></strong>: Calcula resúmenes estadísticos agregados para las variables.<br>
+</li>
+<li><strong><code>group_by()</code></strong>: Agrupa el conjunto de filas según los valores de una o más variables para realizar operaciones por grupos.<br>
+</li>
+<li><strong><code>count()</code></strong>: Genera tablas de frecuencias absolutas contando valores únicos o combinaciones de variables.</li>
+</ul>
+</section>
+<section id="argumentos-y-comportamiento-común-en-dplyr" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="argumentos-y-comportamiento-común-en-dplyr"><span class="header-section-number">3.1.2</span> Argumentos y comportamiento común en <code>{dplyr}</code>:</h3>
+<ol type="1">
+<li><strong>Primer argumento:</strong> Siempre es el dataframe o conjunto de datos sobre el cual se opera y permite usar la tubería.<br>
+</li>
+<li><strong>Referencia directa:</strong> Las columnas se referencian por su nombre directamente, sin necesidad de usar el operador <code>$</code> de R base.<br>
+</li>
+<li><strong>Retorno inmutable:</strong> Cada función retorna un <strong>nuevo dataframe</strong> con las modificaciones solicitadas, sin alterar el objeto original salvo que se asigne explícitamente.<br>
+</li>
+<li><strong>Requisito estructural:</strong> Los datos deben seguir los principios de datos ordenados (<em>tidy data</em>).</li>
+</ol>
+</section>
+</section>
+<section id="gestión-de-columnas" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="gestión-de-columnas"><span class="header-section-number">3.2</span> Gestión de columnas</h2>
+<p>Existen cuatro funciones-verbo importantes que afectan a las columnas sin modificar las filas: <code>select()</code>, <code>rename()</code>, <code>relocate()</code> y <code>mutate()</code></p>
+<section id="función-select" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="función-select"><span class="header-section-number">3.2.1</span> Función <code>select()</code></h3>
+<p>Permite elegir subconjuntos de columnas de un dataframe. Admite sintaxis de exclusión mediante el signo <code>-</code> y selección de rangos continuos de columnas con el operador <code>:</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Excluir una columna específica</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>pob)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionar un rango continuo de columnas</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(jurisdiccion<span class="sc">:</span>casos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Funciones auxiliares de selección (<em>Selection Helpers</em>)</strong></p>
+<p>Para facilitar la selección de múltiples columnas mediante patrones o condiciones, <code>select()</code> admite las siguientes funciones auxiliares:</p>
+<ul>
+<li><strong><code>starts_with("patron")</code></strong>: Selecciona columnas cuyos nombres comienzan con el patrón indicado.<br>
+</li>
+<li><strong><code>ends_with("patron")</code></strong>: Selecciona columnas cuyos nombres terminan con el patrón indicado.<br>
+</li>
+<li><strong><code>contains("patron")</code></strong>: Selecciona columnas que contienen la cadena de texto indicada.<br>
+</li>
+<li><strong><code>matches("regex")</code></strong>: Selecciona columnas que coinciden con una expresión regular.<br>
+</li>
+<li><strong><code>all_of(vector)</code></strong>: Selecciona las variables listadas en un vector (requiere que todas existan; de lo contrario, lanza un error).<br>
+</li>
+<li><strong><code>any_of(vector)</code></strong>: Selecciona las variables presentes en un vector sin lanzar error si alguna no existe.<br>
+</li>
+<li><strong><code>num_range("x", 1:3)</code></strong>: Selecciona variables numéricas indexadas (ej. <code>x1</code>, <code>x2</code>, <code>x3</code>).<br>
+</li>
+<li><strong><code>where(funcion)</code></strong>: Aplica una función condicional a cada columna y selecciona aquellas donde retorna <code>TRUE</code> (por ejemplo, <code>where(is.numeric)</code>).<br>
+</li>
+<li><strong><code>group_cols()</code></strong>: Selecciona las columnas utilizadas en la agrupación vigente.</li>
+</ul>
+</section>
+<section id="función-rename" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="función-rename"><span class="header-section-number">3.2.2</span> Función <code>rename()</code></h3>
+<p>A diferencia de <code>select()</code> (que descarta todas las columnas no mencionadas si se usa para renombrar), <strong><code>rename()</code></strong> modifica el nombre de variables específicas preservando intactas todas las demás columnas del dataframe.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sintaxis: nuevo_nombre = nombre_anterior</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">poblacion =</span> pob)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="función-relocate" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="función-relocate"><span class="header-section-number">3.2.3</span> Función <code>relocate()</code></h3>
+<p>Usamos <code>relocate()</code> para reorganizar las variables. Puede que deseemos agrupar variables relacionadas o mover las variables importantes al principio. Por defecto, <code>relocate()</code> mueve las variables explícitas al principio.</p>
+<p>También se puede especificar dónde colocarlas usando los argumentos <code>.before</code> y <code>.after</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mueve poblacion al comienzo</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(poblacion) </span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># mueve poblacion despues de la columna casos  </span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(poblacion, <span class="at">.after =</span> casos)  </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># mueve poblacion antes de la columna jurisdiccion  </span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(poblacion, <span class="at">.before =</span> jurisdiccion)    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="función-mutate" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="función-mutate"><span class="header-section-number">3.2.4</span> Función <code>mutate()</code></h3>
+<p>La función <strong><code>mutate()</code></strong> permite calcular nuevas variables o transformar las existentes de manera vectorizada.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cálculo de la tasa cruda por cada 100.000 habitantes</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">tasa =</span> (casos <span class="sc">/</span> pob) <span class="sc">*</span> <span class="dv">100000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Por defecto, agrega nuevas columnas en el lado derecho de la tabla de datos, lo que a veces dificulta verla. Tiene argumentos similares a <code>relocate()</code> como <code>.before</code> y <code>.after</code> para modificar el orden de creación.</p>
+<p>Algunos operadores y funciones vectoriales útiles para utilizar dentro de la estructura de <code>mutate()</code> son:</p>
+<ul>
+<li><p>Operadores aritméticos: suma <code>+</code>, resta <code>-</code>, producto <code>*</code>, división <code>/</code>, potenciación <code>^</code>.</p></li>
+<li><p>Aritmética modular: división entera <code>%/%</code> y resto <code>%%</code>. La aritmética modular es una herramienta útil porque permite dividir números enteros en porciones.</p></li>
+<li><p>Funciones matemáticas: logaritmo natural <code>log()</code>, logaritmo base 2 <code>log2()</code>, logaritmo base 10 <code>log10()</code>, exponencial <code>exp()</code>, raíz cuadrada <code>sqrt()</code>, numero absoluto <code>abs()</code>, etc</p></li>
+<li><p>Valores acumulados: R proporciona funciones para ejecutar sumas, productos, mínimos y máximos acumulados: <code>cumsum()</code>, <code>cumprod()</code>, <code>cummin()</code>, <code>cummax()</code>; y <code>{dplyr}</code> proporciona <code>cummean()</code> para promedios acumulados.</p></li>
+<li><p>Clasificaciones (ranking): hay una serie de funciones de clasificación, por ejemplo <code>min_rank()</code>. Genera el tipo de clasificación habitual (1º, 2º, etc). El valor predeterminado relaciona los valores más pequeños a rangos pequeños; podemos usar <code>desc(x)</code> para invertir la relación (valores más grandes a rangos más pequeños)</p></li>
+</ul>
+<p>Si utilizamos el mismo nombre de una variable incluida dentro de la tabla de datos, estaremos sobrescribiéndola (se usa cuando transformamos una variable, por ejemplo: le cambiamos su tipo de character a factor). Para que la variable sea nueva debe nombrarse con un nombre que no exista previamente dentro de la tabla de datos.</p>
+<p><strong>Condicionales</strong></p>
+<p>Dentro un <code>mutate()</code>, algunas veces vamos a necesitar agrupar, agregar o discretizar variables continuas donde generemos variables dicotómicas o politómicas.</p>
+<p>Estas funciones que llamaremos <em>“condicionales”</em>, dado que utilizan condiciones para decidir que valor tomar, no se limitan a la tarea de construir agrupamientos de variables cuantitativas sino que sirven para cualquier situación donde a partir de una o más condiciones se produzcan una o más valores como respuesta.</p>
+<p><strong>Condicional simple: evaluación binaria con <code>if_else()</code></strong></p>
+<p>Para salidas dicotómicas tenemos la función condicional <code>if_else()</code> derivada de la simplificación del IF condicional que existe en todos los lenguajes de programación.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> </span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_edad =</span> <span class="fu">if_else</span>(<span class="at">condition =</span> edad <span class="sc">&gt;</span> <span class="dv">56</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                              <span class="at">true =</span> <span class="st">"Mayor a la mediana"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                              <span class="at">false =</span> <span class="st">"Menor o igual a la mediana"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La función tiene tres argumentos obligatorios, el primero siempre es una condición, el segundo y el tercero son los valores que tomará la nueva variable si esa condición se cumple o no se cumple.</p>
+<p>Habitualmente decimos que en este proceso dicotomizamos una variable, dado que el resultado posible consta siempre de 2 valores.</p>
+<p>Los valores de salida de esta función pueden ser de variado tipo (caracter, numerico o logico) aunque si estamos discretizando una variable cuantitativa generalmente construimos una variable resultado cualitativa ordinal. Es común que esta variable salida sea tipo character (observar que las nuevas categorías van encerradas entre comillas).</p>
+<p><strong>Condición múltiple: regular o irregular</strong></p>
+<p>En salidas politómicas a partir de variables cuantitativas tenemos varias opciones dependiendo de si los intervalos de clase a construir son regulares o irregulares.</p>
+<p><strong>Intervalos regulares: cut_interval()</strong></p>
+<p><code>{tidyverse}</code> ofrece la función <code>cut_interval()</code> para la creación de intervalos regulares.</p>
+<p>Es una adaptación de la función <code>cut()</code> de R base para tidy-data y sus argumentos son similares.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creamos variable grupo_var con 10 grupos de var1, cerrados a izquierda y sin ordenar</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> </span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_var =</span> <span class="fu">cut_interval</span>(<span class="at">x =</span> var1, </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">length =</span> <span class="dv">10</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">right =</span> F,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">labels =</span> T,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">ordered_result =</span> F))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Los argumentos obligatorios y opcionales de la función <code>cut()</code> son:</p>
+<ul>
+<li><p><strong>x</strong>: [obligatorio] El conjunto de datos numéricos de entrada (variable cuantitativa continua)</p></li>
+<li><p><strong>length</strong>: [obligatorio] la longitud de cada intervalo regular</p></li>
+<li><p><strong>right</strong>: [opcional] Indica si los intervalos son cerrados a la derecha o viceversa. Por defecto vale TRUE (cerrados a derecha)</p></li>
+<li><p><strong>labels</strong>: [opcional] Etiquetas de los intervalos automáticas o numéricas. Valor predeterminado TRUE (intervalos matemáticos)</p></li>
+<li><p><strong>ordered_result</strong>: [opcional] - determina si el resultado es un factor ordenado. Por defecto vale FALSE (la salida es tipo caracter)</p></li>
+</ul>
+<p>Los argumentos opcionales no son necesarios definirlos, siempre y cuando los valores por defecto son los que necesarios para la tarea.</p>
+<p>Las etiquetas son automáticas y con notación matemática, donde un <code>[</code> es cerrado (incluye el valor) y un <code>)</code> es abierto. [10,20) se lee como intervalo cerrado a izquierda y abierto a derecha, que indica que va de 10 a 19.</p>
+<p><strong>Evaluación múltiple con <code>case_when()</code></strong></p>
+<p>Cuando las condiciones no son simples, el resultado no es dicotómico o los intervalos son irregulares, utilizamos la función <code>case_when()</code> que es una vectorización de la función <code>if_else()</code>. La función permite evaluar múltiples condiciones secuenciales de forma clara y legible.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_etario =</span> <span class="fu">case_when</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    edad <span class="sc">&lt;=</span> <span class="dv">12</span>               <span class="sc">~</span> <span class="st">"1.Niño"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    edad <span class="sc">&gt;=</span> <span class="dv">13</span> <span class="sc">&amp;</span> edad <span class="sc">&lt;=</span> <span class="dv">25</span>  <span class="sc">~</span> <span class="st">"2.Adolescente"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    edad <span class="sc">&gt;=</span> <span class="dv">26</span> <span class="sc">&amp;</span> edad <span class="sc">&lt;=</span> <span class="dv">64</span>  <span class="sc">~</span> <span class="st">"3.Adulto_joven"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    edad <span class="sc">&gt;=</span> <span class="dv">65</span>               <span class="sc">~</span> <span class="st">"4.Adulto_mayor"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    .default                 <span class="sc">~</span> <span class="st">"Sin dato"</span> <span class="co"># Caso por defecto</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Existe una condición por cada grupo creado, como si fuese un <code>if_else()</code> donde el valor declarado siempre es el verdadero. Se utilizan operadores de comparación (&gt;, &lt;, &gt;=, &lt;=, ==, !=) y conectores lógicos como &amp; ( AND ). En cada línea va una virgulilla similar a la usada en la sintaxis formula ( ~ ) y luego la etiqueta que tomarán las observaciones que cumplan con esa condición en la nueva variable (grupo_etario).</p>
+<p>Esta evaluación es secuencial y su funcionamiento provoca que el usuario del lenguaje tenga el control de lo que esta sucediendo, por lo que cualquier mala definición de las condiciones puede provocar resultados incorrectos.</p>
+<p>Si incorporamos el argumento .default podemos indicar que valor toma si no se cumple ninguna de las condiciones anteriores.</p>
+<p>Cuando estamos frente a variables cuantitativas que discretizamos y las salidas son de tipo carácter (chr), debemos manejar el ordenamiento de las etiquetas como vimos anteriormente, comenzando con caracteres ordenados alfabeticamente (1,2,3, etc) o mediante conversión a factor.</p>
+<p>Para simplificar el trabajo de estos intervalos de clase irregulares y no provocar errores en la confección de las condiciones, en algunas situaciones podemos usar función <code>between()</code>.</p>
+<p><strong>Intervalos con la función <code>between()</code></strong></p>
+<p>Básicamente opera como un atajo para condiciones de intervalos. Define dentro de los argumentos los límites inferior y superior de un intervalo y se utiliza dentro de una función de condición tipo <code>if_else()</code> o <code>case_when()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">between</span>(edad, <span class="dv">0</span>, <span class="dv">12</span>) <span class="co"># es igual que </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>edad <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> edad <span class="sc">&lt;=</span><span class="dv">12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Los valores declarados como límites quedan incluidos siempre dentro del intervalo (son cerrados ambos). También podemos utilizar valores reservados como <code>Inf</code> o <code>-Inf</code> cuando desconocemos con que valor máximo o mínimo nos vamos a encontrar en la variable cuantitativa original.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">grupo_etario =</span> <span class="fu">case_when</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(edad, <span class="dv">0</span>, <span class="dv">12</span>)   <span class="sc">~</span> <span class="st">"1. Niño"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(edad, <span class="dv">13</span>, <span class="dv">25</span>)  <span class="sc">~</span> <span class="st">"2. Adolescente"</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(edad, <span class="dv">26</span>, <span class="dv">64</span>)  <span class="sc">~</span> <span class="st">"3. Adulto joven"</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">between</span>(edad, <span class="dv">65</span>, <span class="cn">Inf</span>) <span class="sc">~</span> <span class="st">"4. Adulto mayor"</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    .default               <span class="sc">~</span> <span class="st">"Sin dato"</span> <span class="co"># Caso por defecto</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Reemplazo de valores en vectores existentes</strong></p>
+<p>Si necesitamnos actualizar parcialmente un vector existente a partir de condiciones lógicas podemos utilizar <code>replace_when()</code>, que puede considerarse una versión mejorada de <code>replace()</code> de R base.</p>
+<p>A diferencia de <code>case_when()</code> conserva los valores originales del vector original.</p>
+<p>Su estructura general es:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">replace_when</span>(x, ...)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Donde <code>x</code> es el vector/variable y en <code>...</code> van las condiciones similares al <code>case_when()</code>, es decir usando la forma <code>&lt;condición&gt; ~ &lt;valor&gt;</code>.</p>
+<p><strong>Recodificar y reemplazar valores</strong></p>
+<p>Desde la versión 2.1.0 de <code>{dplyr}</code> existen las funciones <code>recode_values()</code> y <code>replace_values()</code>. La primera crea un nuevo vector asignando valores nuevos a todos los valores antiguos y la segunda actualiza un vector existente asignando valores nuevos a algunos valores antiguos. Las dos funciones son directas, es decir, no necesitan que se cumpla una condición.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">recode_values</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  x,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  ...,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="cn">NULL</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">to =</span> <span class="cn">NULL</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">default =</span> <span class="cn">NULL</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">replace_values</span>(x, ..., <span class="at">from =</span> <span class="cn">NULL</span>, <span class="at">to =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sus argumentos principales cuentan con el vector/variable en <code>x</code>, que valor (<code>from</code>) se recodifica o reemplaza por un valor nuevo (<code>to</code>). Además permite construir la igualación mediante la estructura con virgulilla tipo <code>&lt;valor_viejo&gt; ~ &lt;valor_nuevo&gt;</code>.</p>
+</section>
+</section>
+<section id="gestión-de-filas" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="gestión-de-filas"><span class="header-section-number">3.3</span> Gestión de filas</h2>
+<p>Las funciones-verbos más importantes que trabajan sobre filas de un conjunto de datos son <code>filter()</code>/<code>filter_out()</code>, <code>arrange()</code> y <code>distinct()</code>.</p>
+<section id="función-filter-y-filter_out" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="función-filter-y-filter_out"><span class="header-section-number">3.3.1</span> Función <code>filter()</code> y <code>filter_out()</code></h3>
+<p><code>filter()</code> extrae un subconjunto de observaciones (filas) que satisfacen una o más condiciones condicionales o lógicas y <code>filter_out()</code> las observaciones que no cumplen esa condición (desde la versión 1.2.0 del paquete).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrado por condición lógica</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">==</span> <span class="st">"CABA"</span> <span class="sc">&amp;</span> año <span class="sc">==</span> <span class="dv">2015</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrado con operadores de inclusión (%in%)</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Buenos Aires"</span>, <span class="st">"CABA"</span>, <span class="st">"Chaco"</span>))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrado de observaciones que no tengan el dato "CABA" en jurisdiccion</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_out</span>(jurisdiccion <span class="sc">==</span> <span class="st">"CABA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Utiliza los mismos operadores de comparación propios del lenguaje R</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Comparación</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">&lt;</td>
+<td>menor a</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">&gt;</td>
+<td>mayor a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">==</td>
+<td>igual a</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">&lt;=</td>
+<td>menor o igual a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">&gt;=</td>
+<td>mayor o igual a</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">!=</td>
+<td>no igual a</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">%in%</td>
+<td>es parte de</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">is.na</td>
+<td>es NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">!is.na</td>
+<td>no es NA</td>
+</tr>
+</tbody>
+</table>
+<p>Lo mismo con los operadores lógicos que se utilizan como conectores entre las expresiones.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Lógicos</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">&amp;</td>
+<td>AND booleano</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">|</td>
+<td>OR booleano</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">xor</td>
+<td>OR exclusivo</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">!</td>
+<td>NOT</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">any</td>
+<td>cualquier TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">all</td>
+<td>todos TRUE</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando usamos múltiples argumentos separados por coma dentro de <code>filter()</code> se combinan con un conector <strong>AND</strong>, es decir cada expresión debe ser verdadera para que una fila sea incluida en la salida.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Observaciones que cumplan con la condición que casos sea mayor a 100 y </span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># población sea menor a 1000000</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(casos <span class="sc">&gt;</span> <span class="dv">100</span>, pob <span class="sc">&lt;</span> <span class="dv">1000000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Para combinaciones dentro de una misma variable debemos utilizar el conector OR (<code>|</code>) o más útil el operador <code>%in%</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Observaciones que cumplan con la condición que jurisdicciones sea </span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># "Buenos Aires" o "La Pampa"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">==</span> <span class="st">"Buenos Aires"</span> <span class="sc">|</span> jurisdiccion <span class="sc">==</span> <span class="st">"La Pampa"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(jurisdiccion <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Buenos Aires"</span>, <span class="st">"La Pampa"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="función-arrange" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="función-arrange"><span class="header-section-number">3.3.2</span> Función <code>arrange()</code></h3>
+<p>Reordena las filas del dataframe de acuerdo con los valores de las columnas especificadas. Por defecto ordena de manera ascendente; para ordenar de forma descendente se utiliza la función auxiliar <code>desc()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordenar por año (ascendente) y por casos (descendente)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(año, <span class="fu">desc</span>(casos))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="agrupamiento-y-resumen-estadístico" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="agrupamiento-y-resumen-estadístico"><span class="header-section-number">3.4</span> Agrupamiento y resumen estadístico</h2>
+<section id="función-group_by-y-ungroup" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="función-group_by-y-ungroup"><span class="header-section-number">3.4.1</span> Función <code>group_by()</code> y <code>ungroup()</code></h3>
+<p>Usamos <code>group_by()</code> para dividir la tabla de datos en grupos o estratos definidos por categorías de una o más variables.</p>
+<p>La función no modifica los datos, pero agrega, en forma de metadato, las divisiones que modifican el comportamiento de las operaciones posteriores aplicadas.</p>
+<p>Al combinar <code>group_by()</code> con <code>summarise()</code>, las operaciones de agregación se aplican de manera independiente a cada subgrupo definido por las variables de agrupación.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(jurisdiccion, año) <span class="sc">|&gt;</span> </span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">total_casos =</span> <span class="fu">sum</span>(casos, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">promedio_casos =</span> <span class="fu">mean</span>(casos, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_observaciones =</span> <span class="fu">n</span>()</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Para eliminar la estructura de agrupamiento y evitar sesgar cálculos posteriores en la cadena de trabajo, se utiliza la función <strong><code>ungroup()</code></strong>.</p>
+</section>
+<section id="función-summarise-summarize" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="función-summarise-summarize"><span class="header-section-number">3.4.2</span> Función <code>summarise()</code> / <code>summarize()</code></h3>
+<p>Reduce múltiples valores de una columna a un único resumen estadístico.</p>
+<p><strong>Funciones de agregación comunes:</strong></p>
+<p><strong>De R base:</strong></p>
+<ul>
+<li><code>mean()</code> media</li>
+<li><code>median()</code> mediana</li>
+<li><code>min()</code> mínimo</li>
+<li><code>max()</code> máximo</li>
+<li><code>sd()</code> desvío estandar</li>
+<li><code>var()</code> varianza</li>
+<li><code>sum()</code> sumatoria</li>
+</ul>
+<p><strong>Propias de <code>{dplyr}</code>:</strong></p>
+<ul>
+<li><code>n()</code> conteo de filas</li>
+<li><code>n_distinct()</code> conteo de valores únicos</li>
+<li><code>first()</code> primer valor del vector</li>
+<li><code>last()</code> último valor del vector</li>
+</ul>
+</section>
+<section id="agrupamiento-temporal-con-el-argumento-.by" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="agrupamiento-temporal-con-el-argumento-.by"><span class="header-section-number">3.4.3</span> Agrupamiento temporal con el argumento <code>.by</code></h3>
+<p>A partir de las versiones recientes de <code>{dplyr}</code>, <code>summarise()</code> e incluso <code>mutate()</code> incorporan el argumento <code>.by</code>, el cual permite realizar agrupamientos en línea o temporales sin modificar la estructura ni mantener el agrupamiento en el dataframe de salida.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">promedio_casos =</span> <span class="fu">mean</span>(casos),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">casos_totales =</span> <span class="fu">sum</span>(casos),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> año</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Esta codificación no necesita el uso de <code>ungroup()</code> para desagrupar como en el caso anterior.</p>
+</section>
+<section id="familia-de-funciones-slice_" class="level3" data-number="3.4.4">
+<h3 data-number="3.4.4" class="anchored" data-anchor-id="familia-de-funciones-slice_"><span class="header-section-number">3.4.4</span> Familia de funciones <code>slice_*()</code></h3>
+<p>Existen cinco funciones prácticas que permiten extraer filas específicas dentro de cada grupo:</p>
+<p><code>slice_head(n = 1)</code> toma la primera fila de cada grupo. <code>slice_tail(n = 1)</code> toma la última fila de cada grupo. <code>slice_min(x, n = 1)</code> toma la fila con el valor mas pequeño. <code>slice_max(x, n = 1)</code> toma la fila con el valor más alto. <code>slice_sample(n = 1)</code> toma una fila al azar.</p>
+<p>Se puedes variar <code>n</code> para seleccionar más de una fila, o en lugar de <code>n =</code>, podemos usar <code>prop = 0.1</code> para seleccionar el 10 % de las filas en cada grupo, por ejemplo.</p>
+</section>
+<section id="función-count" class="level3" data-number="3.4.5">
+<h3 data-number="3.4.5" class="anchored" data-anchor-id="función-count"><span class="header-section-number">3.4.5</span> Función <code>count()</code></h3>
+<p>Constituye un atajo rápido que combina <code>group_by()</code> y <code>summarise(n = n())</code> para contabilizar frecuencias absolutas de valores únicos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar frecuencias por grupo etario</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(grupo_etario)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tiene algunos argumentos opcionales:</p>
+<ul>
+<li><code>name</code>: es el nombre de la columna con el conteo. Por defecto se llama <code>n</code></li>
+<li><code>sort</code>: ordena la tabla de frecuencia de mayor a menor</li>
+<li><code>wt</code>: opcionalmente, se puede incorporar una variable con la ponderación (factor de expansión) para el calculo de la frecuencia.</li>
+</ul>
+</section>
+</section>
+<section id="combinación-de-funciones-y-flujos-de-trabajo-con-tuberías" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="combinación-de-funciones-y-flujos-de-trabajo-con-tuberías"><span class="header-section-number">3.5</span> Combinación de funciones y flujos de trabajo con tuberías</h2>
+<p>La potencia principal del universo <code>tidyverse</code> reside en la capacidad de encadenar operaciones secuenciales a través de la tubería o <em>pipe</em> (<code>%&gt;%</code> de <code>magrittr</code> o el <em>pipe</em> nativo de R <code>|&gt;</code>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo integrado: Obtener jurisdicciones con tasas crudas de VIH </span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># superiores a 20 por 100.000 hab.</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>resultado <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> </span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">tasa =</span> (casos <span class="sc">/</span> pob) <span class="sc">*</span> <span class="dv">100000</span>, </span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">.by =</span> <span class="fu">c</span>(año, jurisdiccion) <span class="sc">|&gt;</span> </span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(tasa <span class="sc">&gt;</span> <span class="dv">20</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(tasa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="uniones-en-datos-relacionales-joins" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="uniones-en-datos-relacionales-joins"><span class="header-section-number">3.6</span> Uniones en datos relacionales (<em>Joins</em>)</h2>
+<p>Cuando el análisis requiere integrar información proveniente de múltiples tablas conectadas por variables en común, <code>{dplyr}</code> ofrece una familia de funciones de unión relacional.</p>
+<section id="concepto-de-claves-keys" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="concepto-de-claves-keys"><span class="header-section-number">3.6.1</span> Concepto de claves (<em>Keys</em>):</h3>
+<ul>
+<li><strong>Clave primaria (<em>Primary Key</em>):</strong> Variable o conjunto de variables que identifica de forma única cada fila dentro de su propia tabla.<br>
+</li>
+<li><strong>Clave foránea (<em>Foreign Key</em>):</strong> Variable que referencia a una clave primaria contenida en otra tabla.</li>
+</ul>
+<p>Generalmente y en casos de uso vinculados a nuestra labor, las tablas tendran una clave primaria que debe ser única y la clave foránea de la otra tabla si la relación es 1:1 (uno a uno) o 1:N (uno a muchos, como en el caso de estudios de cohorte donde esta tabla es de seguimiento).</p>
+</section>
+<section id="tipos-de-uniones-de-transformación-mutating-joins" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="tipos-de-uniones-de-transformación-mutating-joins"><span class="header-section-number">3.6.2</span> Tipos de uniones de transformación (<em>Mutating Joins</em>):</h3>
+<p><strong><code>inner_join(x, y, by = "clave")</code></strong>: Retorna únicamente las filas que registran coincidencia de clave en <strong>ambas</strong> tablas (<code>x</code> e <code>y</code>).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/inner-join.PNG" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<p><strong><code>left_join(x, y, by = "clave")</code></strong>: Mantiene <strong>todas las filas de la tabla izquierda (<code>x</code>)</strong>, agregando las columnas de <code>y</code>. Si no hay coincidencia, completa con <code>NA</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/left.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<p><strong><code>right_join(x, y, by = "clave")</code></strong>: Mantiene <strong>todas las filas de la tabla derecha (<code>y</code>)</strong>, agregando las columnas de <code>x</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/right.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<p><strong><code>full_join(x, y, by = "clave")</code></strong>: Mantiene <strong>todas las observaciones de ambas tablas</strong>, rellenando con <code>NA</code> donde no existan coincidencias.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/full.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo de unión izquierda</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>datos_completos <span class="ot">&lt;-</span> datos_casos <span class="sc">|&gt;</span> </span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(datos_poblacion, <span class="at">by =</span> <span class="st">"jurisdiccion"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Otra forma de sintética de ilustrar diferentes tipos de uniones es mediante un diagrama de Venn.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/venn.PNG" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<p><strong>Claves duplicadas</strong></p>
+<p>¿Qué sucede cuando las claves está duplicadas?</p>
+<p>Existen dos posibilidades:</p>
+<ul>
+<li>Una tabla tiene claves duplicadas producto de una relación uno a varios.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/dupli-key.PNG" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Ambas tablas tienen claves duplicadas (habitualmente por algún <em>error</em>)</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/dupli-key2.PNG" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+<p><strong>Variables claves</strong></p>
+<p>La forma común del argumento <code>by =</code> donde se define/n la/s variable/s clave/s es igualarlo al nombre la variable o variables concatenadas con <code>c()</code> que deberán tener el mismo nombre en las dos tablas a unir.</p>
+<p>Otra maneras de conectar las tablas es:</p>
+<ul>
+<li><p>Sin definir <code>by</code>, que de forma predeterminada utiliza todas las variables que se llamen de la misma forma (respetando mayúsculas y minúsculas).</p></li>
+<li><p>Utilizar la función <code>join_by()</code> en el argumento <code>by =</code> que nos da la posibilidad de declarar cuales son las variables de unión cuando estas tengan nombres distintos en cada tabla.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>datos_x <span class="sc">|&gt;</span> </span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(datos_y, </span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">by =</span> <span class="fu">join_by</span>(var_clave_x <span class="sc">==</span> var_clave_y)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>En la igualdad de las variables claves de <strong>x</strong> e <strong>y</strong> usamos un operador de comaparación <code>==</code></p>
+<p>En caso que hubiese más de una variable clave de unión se puede hacer:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>datos_x <span class="sc">|&gt;</span> </span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(datos_y, </span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">by =</span> <span class="fu">join_by</span>(var1_clave_x <span class="sc">==</span> var1_clave_y,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>                          var2_clave_x <span class="sc">==</span> var2_clave_y,)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="uniones-de-filtro" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="uniones-de-filtro"><span class="header-section-number">3.6.3</span> Uniones de filtro</h3>
+<p>La función <code>semi_join()</code> <strong>mantiene</strong> todas las observaciones de la tabla <strong>x</strong> donde la <em>clave coincide</em> con la clave de la tabla <strong>y</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/semi.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%"></p>
+</figure>
+</div>
+<p>Para hacer lo inverso, <code>anti_join()</code> <strong>descarta</strong> todas las observaciones de la tabla <strong>x</strong> donde la <em>clave coincide</em> con la clave de la tabla <strong>y</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/anti.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:40.0%"></p>
+</figure>
+</div>
+</section>
+<section id="unión-por-filas-y-por-columnas" class="level3" data-number="3.6.4">
+<h3 data-number="3.6.4" class="anchored" data-anchor-id="unión-por-filas-y-por-columnas"><span class="header-section-number">3.6.4</span> Unión por filas y por columnas</h3>
+<p>En algunas ocasiones necesitamos unir tablas que tienen formatos particulares por medio de filas o por medio de columnas.</p>
+<p>Las funciones de <strong>{dplyr}</strong> para esta tarea son:</p>
+<ul>
+<li><p><strong>bind_rows()</strong> Une una tabla debajo de otra. Aplica cuando tenemos la misma estructura en tabla de datos divida en varios archivos (por ejemplo, producto de carga simultánea de datos en diferentes computadoras con diferentes data-entry)</p></li>
+<li><p><strong>bind_cols()</strong> Une una tabla al lado de la otra. Es peligroso su uso si la confundimos con las uniones de transformación porque perdemos integridad de datos en las observaciones. Sirve sólo si el “orden” de las observaciones pueden garantizar la misma identidad de las partes a unir.</p></li>
+</ul>
+</section>
+</section>
+<section id="estructuración-y-pivoteo-de-datos" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="estructuración-y-pivoteo-de-datos"><span class="header-section-number">3.7</span> Estructuración y pivoteo de datos</h2>
+<section id="principios-de-tidy-data-datos-ordenados" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="principios-de-tidy-data-datos-ordenados"><span class="header-section-number">3.7.1</span> Principios de <em>Tidy Data</em> (Datos ordenados):</h3>
+<p>Dijimos anteriormente, que para ser procesable eficientemente dentro de <code>tidyverse</code>, una tabla debe cumplir tres reglas fundamentales:</p>
+<ol type="1">
+<li>Cada <strong>variable</strong> debe estar en su propia <strong>columna</strong>.<br>
+</li>
+<li>Cada <strong>observación</strong> debe estar en su propia <strong>fila</strong>.<br>
+</li>
+<li>Cada <strong>valor</strong> debe ocupar su propia <strong>celda</strong>.</li>
+</ol>
+</section>
+<section id="pivoteo-con-el-paquete-tidyr" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="pivoteo-con-el-paquete-tidyr"><span class="header-section-number">3.7.2</span> Pivoteo con el paquete <code>{tidyr}</code>:</h3>
+<p><code>pivot_longer()</code> (De formato ancho a largo)</p>
+<p>Se utiliza cuando los nombres de las columnas corresponden a valores de una variable (por ejemplo, columnas individuales para los años 2010, 2011, 2012).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convierte columnas de años en una única variable "año"</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>tabla_larga <span class="ot">&lt;-</span> tabla_ancha <span class="sc">|&gt;</span> </span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>pais,         <span class="co"># Columnas a pivotear</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"año"</span>,     <span class="co"># Nombre de la nueva columna para los encabezados</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"casos"</span>   <span class="co"># Nombre de la nueva columna para los valores</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/pivot_longer_tabla_ancha_a_larga.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+<p><code>pivot_wider()</code> (De formato largo a ancho)</p>
+<p>Se aplica cuando una observación se encuentra dispersa a lo largo de múltiples filas o cuando los valores de una columna representan nombres de variables futuras.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Expande categorías a columnas independientes</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>tabla_ancha <span class="ot">&lt;-</span> tabla_larga <span class="sc">|&gt;</span> </span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> tipo,   <span class="co"># Columna cuyos valores serán los nuevos nombres de variable</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> casos  <span class="co"># Columna que contiene los valores numéricos/datos</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/03/pivot_wider_tabla_larga_a_ancha.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
+</figure>
+</div>
+</section>
+</section>
+<section id="buenas-prácticas-en-el-procesamiento-de-datos" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="buenas-prácticas-en-el-procesamiento-de-datos"><span class="header-section-number">3.8</span> Buenas prácticas en el procesamiento de datos</h2>
+<ul>
+<li><strong>Uso explícito de tuberías:</strong> Mantener un salto de línea después de cada pipe (<code>|&gt;</code>) para facilitar la lectura del código.<br>
+</li>
+<li><strong>Verificación de claves:</strong> Validar la unicidad de claves antes de realizar operaciones de uniones relacionales (<em>joins</em>).<br>
+</li>
+<li><strong>Agrupamiento consciente:</strong> Utilizar <code>.by</code> en <code>summarise()</code> o desaplicar el agrupamiento con <code>ungroup()</code> para evitar comportamientos no deseados en pasos posteriores.<br>
+</li>
+<li><strong>Formato <em>Tidy Data</em>:</strong> Asegurar que las tablas estén en formato ordenado antes de realizar transformaciones complejas o análisis estadísticos.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/datos-ine\.github\.io\/introR_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./unidad1.html" class="pagination-link" aria-label="Introducción al lenguaje R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción al lenguaje R</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Introducción al lenguaje R para epidemiología fue escrito por Christian Ballejo - INE Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Este libro fue generado por <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

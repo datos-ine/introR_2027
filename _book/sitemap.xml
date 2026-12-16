@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://datos-ine.github.io/introR_2027/unidad1.html</loc>
-    <lastmod>2026-12-15T14:17:18.692Z</lastmod>
+    <lastmod>2026-12-15T14:35:32.302Z</lastmod>
   </url>
   <url>
     <loc>https://datos-ine.github.io/introR_2027/intro.html</loc>
@@ -15,5 +15,9 @@
   <url>
     <loc>https://datos-ine.github.io/introR_2027/unidad0.html</loc>
     <lastmod>2026-12-15T13:40:50.056Z</lastmod>
+  </url>
+  <url>
+    <loc>https://datos-ine.github.io/introR_2027/unidad3.html</loc>
+    <lastmod>2026-12-16T14:02:53.132Z</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,353 @@
+# Tratamiento de datos 
+
+```{r}
+#| echo: false
+source("_comun.R")
+```
+
+## Variables numéricas
+
+En epidemiología, trabajar con variables numéricas exige distinguir no solo entre variables continuas (como edad exacta en años, peso, talla, presión arterial o concentración de biomarcadores) y variables discretas (como número de consultas, días de internación, contactos identificados o recuento de lesiones), sino también cómo se representan internamente en el software estadístico.
+
+En R, los valores numéricos suelen almacenarse principalmente como dobles (double / numeric, con decimales o punto flotante) o enteros (integer, números enteros exactos sin parte fraccionaria). Esta distinción importa por dos razones prácticas en el análisis de datos:
+
+**Precisión y aritmética**: Las variables continuas y ciertas tasas o indicadores calculados dependen de la precisión decimal; las operaciones repetidas o la presentación en tablas y reportes requieren criterios claros de redondeo sin perder precisión en los pasos intermedios.
+
+**Semántica epidemiológica**: Que una variable sea discreta (por ejemplo, número de casos en un conglomerado o días de estancia) no siempre significa que deba tratarse igual que una variable continua en resúmenes o modelos, ni que deba redondearse de la misma manera. A su vez, muchas variables que en la tabla de datos figuran como numéricas —como códigos de clasificación, categorías numéricas (1, 2, 3) o indicadores binarios (0/1)— en realidad representan categorías o factores, y conviene diferenciarlas antes de aplicar transformaciones numéricas.
+
+El lenguaje diferencia estos dos tipos de variables numéricas:
+
+```{r}
+x <- 4.5
+
+class(x)  # clase numeric
+
+y <- 4L   # la L indica que definimos a ese valor como entero
+
+class(y)  # clase integer
+```
+
+### Redondeos
+
+Usamos `round()` para redondear un número a entero:
+
+```{r}
+round(581.674)
+```
+Podemos controlar la precisión del redondeo con el segundo argumento, `digits`. 
+
+
+```{r}
+round(581.674, digits = 2)  # 2 dígitos
+
+round(581.674, digits = 1)  # 1 dígito
+```
+`round()` se combina con `floor()`, que siempre redondea hacia abajo, y `ceiling()`, que siempre redondea hacia arriba:
+
+```{r}
+floor(581.674)
+
+ceiling(581.674)
+```
+
+## Variables de tiempo  
+
+En los análisis de datos y estudios epidemiológicos, los eventos se registran a lo largo del tiempo. Las variables de fecha y hora resultan fundamentales, pero su manipulación suele ser compleja debido a la diversidad de formatos de entrada, los cambios de zonas horarias y la irregularidad de las unidades de tiempo (años bisiestos, meses de distinta duración, horarios de verano).
+
+El paquete **`{lubridate}`** (parte del ecosistema `{tidyverse}) simplifica la lectura, extracción, manipulación y cálculo numérico sobre variables fecha-hora.
+
+### Lectura de fechas
+
+`{lubridate}` proporciona una familia de funciones intuitivas que parsean (analizan) vectores de caracteres y los convierten al formato estándar de fecha (`Date`) o fecha-hora (`POSIXct`). El nombre de la función corresponde al orden de aparición del año (**y**), mes (**m**) y día (**d**) en el texto crudo:
+
+| Orden en el texto original | Función | Ejemplo de entrada |
+| :--- | :--- | :--- |
+| Año, Mes, Día | `ymd()` | `"2024-05-15"`, `"2024/05/15"` |
+| Día, Mes, Año | `dmy()` | `"15-05-2024"`, `"15/05/24"` |
+| Mes, Día, Año | `mdy()` | `"05-15-2024"` (formato USA) |
+| Año, Día, Mes | `ydm()` | `"2024-15-05"` |
+| Hora y Minuto | `hm()` | `"14:30"` |
+| Hora, Minuto y Segundo | `hms()` | `"14:30:45"` |
+| Año, Mes, Día, Hora, Minuto y Segundo | `ymd_hms()` | `"2024-05-15 14:30:45"` |
+
+
+```{r, message=F, warning=F}
+library(tidyverse)
+
+# Conversión de texto a fecha
+fecha1 <- dmy("15-05-2024")
+fecha2 <- mdy("05-15-2024")
+
+# Lectura de fecha y hora completa (objeto POSIXct)
+fecha_hora <- ymd_hms("2024-05-15 14:30:00")
+```
+
+### Extracción y manipulación de componentes
+
+Una vez que un objeto se reconoce como fecha o fecha-hora, es posible acceder o modificar individualmente cada uno de sus componentes mediante funciones dedicadas:
+
+| Componente | Función | Descripción / Retorno |
+| :--- | :--- | :--- |
+| **Año** | `year()` | Año numérico de 4 dígitos |
+| **Mes** | `month()` | Número del mes (1 a 12) o nombre (`label = TRUE`) |
+| **Semana** | `week()` | Número de semana del año (1 a 52/53) |
+| **Día del mes** | `mday()` | Día del mes (1 a 31) |
+| **Día del año** | `yday()` | Día juliano / acumulado (1 a 365/366) |
+| **Día de la semana** | `wday()` | Día de la semana numérico o etiquetado |
+| **Hora / Minuto / Segundo** | `hour()`, `minute()`, `second()` | Valores numéricos del tiempo |
+| **Huso Horario** | `tz()` | Zona horaria asociada |
+
+```{r}
+# Fecha y hora actual del sistema
+ahora <- now()
+
+# Extracción de partes específicas
+year(ahora)
+month(ahora, label = TRUE, abbr = FALSE)
+wday(ahora, label = TRUE)
+```
+
+### Calendario epidemiológico (`epiweek` y `epiyear`)
+
+En epidemiología, las semanas de notificación no siempre coinciden exactamente con el inicio del año calendario. `{lubridate}` incluye las funciones:
+
+- `epiweek()`: Retorna el número de semana epidemiológica estandarizada (definida por la CDC/OMS).
+- `epiyear()`: Retorna el año epidemiológico correspondiente, evitando discordancias en los días de frontera entre diciembre y enero.
+
+```{r}
+fecha_limite <- dmy("01-01-2022")
+
+epiweek(fecha_limite) # Retorna 52 (semana 52 del año epidemiológico anterior)
+year(fecha_limite)    # Retorna 2022
+epiyear(fecha_limite) # Retorna 2021 (corrige el desfase de año)
+```
+
+### Aritmética de fechas: Las 4 estructuras de tiempo
+
+La medición del tiempo involucra unidades **exactas** (segundos invariables) y unidades **relativas** (meses de 28 a 31 días, años bisiestos). `{lubridate}` aborda esta complejidad definiendo cuatro clases de objetos interrelacionadas:
+
+1. **Instantes (`instant`):** Un momento exacto en el tiempo. Cualquier objeto `Date` o `POSIXct` es un instante. Comprobables con `is.instant()`.
+2. **Intervalos (`interval`):** Un lapso de tiempo definido entre dos instantes específicos (fecha de inicio y fecha de fin). Se crean con el operador `%--%` o `interval()`. Tienen longitud y posición en el tiempo.
+3. **Duraciones (`duration`):** Lapsos medidos en **segundos exactos**. No dependen del calendario. Sus funciones inician con la letra `d` (`ddays()`, `dhours()`, `dweeks()`, `dyears()`).
+4. **Períodos (`period`):** Lapsos medidos en **unidades del calendario humano** (días, meses, años). Aceptan variaciones astronómicas y se adaptan a la fecha donde se aplican (`days()`, `months()`, `years()`).
+
+```{r}
+# 1. Definición de instantes
+inicio <- ymd_hms("2023-01-01 12:00:00")
+fin    <- ymd_hms("2024-01-01 12:00:00")
+
+# 2. Creación de intervalo
+lapso <- inicio %--% fin
+int_start(lapso) # Fecha de inicio
+int_end(lapso)   # Fecha de fin
+
+# 3. Duración (medición exacta en segundos)
+duracion_10d <- ddays(10) # 864,000 segundos exactos
+inicio + duracion_10d     # "2023-01-11 12:00:00 UTC"
+
+# 4. Período (unidad relativa de calendario)
+periodo_2m <- months(2)   # 2 meses calendarios
+inicio + periodo_2m       # "2023-03-01 12:00:00 UTC"
+```
+
+**Operaciones y división modular con tiempo**
+
+Podemos calcular lapsos exactos o transcurridos (por ejemplo, la edad de un paciente) dividiendo un intervalo por una duración o período. La división entera `%/%` resulta de gran utilidad para obtener unidades completas transcurridas:
+
+```{r}
+nacimiento <- ymd("1985-06-20")
+hoy <- today()
+
+# Intervalo transcurrido
+edad_intervalo <- interval(nacimiento, hoy)
+
+# Edad exacta en años de calendario (división modular)
+edad_intervalo %/% years(1)
+```
+### Redondeo de fechas
+
+Al igual que las variables numéricas, las fechas se pueden redondear a una unidad de tiempo específica (día, semana, mes, año) mediante tres funciones principales:
+
+- `round_date()`: Redondea al valor temporal más cercano.
+- `floor_date()`: Redondea hacia abajo (inicio del período). Muy útil para agrupar casos por mes o semana epidemiológica en gráficos y tablas.
+- `ceiling_date()`: Redondea hacia arriba (fin del período).
+
+```{r}
+fecha_evaluar <- ymd_hms("2024-05-18 16:45:10")
+
+floor_date(fecha_evaluar, unit = "month") # Retorna "2024-05-01 UTC"
+ceiling_date(fecha_evaluar, unit = "month") # Retorna "2024-06-01 UTC"
+```
+
+
+## Manipulación de cadenas de texto 
+
+Las variables de caracteres (*strings*) suelen contener inconsistencias, espacios sobrantes, erratas o combinaciones de texto e identificadores. El paquete **`{stringr}`** estandariza el trabajo con cadenas de texto mediante funciones consistentes cuyos nombres comienzan siempre con el prefijo `str_`.
+
+### Inspección y manipulación básica
+
+- **Longitud de cadena (`str_length`):** Cuenta la cantidad de caracteres contenidos en cada elemento (equivalente a `nchar()` de R base).
+- **Extracción y modificación de subcadenas (`str_sub`):** Accede o reemplaza caracteres en función de su posición indexada (inclusiva). Admite índices positivos (desde la izquierda) y negativos (desde la derecha).
+- **Conversión de mayúsculas y minúsculas:** `str_to_upper()` (mayúsculas), `str_to_lower()` (minúsculas), `str_to_title()` (título) y `str_to_sentence()` (oración).
+- **Limpieza de espacios (`str_trim` y `str_squish`):** `str_trim()` elimina espacios en blanco en los extremos (argumento `side = "both"`, `"left"` o `"right"`). `str_squish()` remueve espacios redundantes interiores.
+
+```{r}
+texto <- c("  Curso de R ", "epidemiología ")
+
+# Medir longitud
+str_length(texto)
+
+# Extraer caracteres desde la posición 1 a la 5
+str_sub(texto, 1, 5)
+
+# Convertir a mayúsculas y limpiar espacios extremos
+texto |> 
+  str_trim(side = "both") |> 
+  str_to_upper()
+```
+### Extracción de datos de cadenas de texto
+
+agregar de tidyr 
+
+- `separate_longer_delim(col, delim)`
+- `separate_longer_position(col, width)`
+- `separate_wider_delim(col, delim, names)`
+- `separate_wider_position(col, widths)`
+
+### Expresiones regulares (Regex) y búsqueda de patrones
+
+Una **expresión regular** (Regex) es una secuencia de caracteres especiales que define un patrón de búsqueda textual. Las funciones principales de `{stringr}` para patrones son:
+
+| Función | Descripción | Retorno / Resultado |
+| :--- | :--- | :--- |
+| `str_detect()` | Evalúa si el patrón existe en la cadena | Vector lógico (`TRUE` / `FALSE`) |
+| `str_extract()` / `str_extract_all()` | Extrae la coincidencia del patrón | Texto de la coincidencia (o `NA`) |
+| `str_replace()` / `str_replace_all()` | Reemplaza la coincidencia por un nuevo texto | Cadena modificada |
+| `str_count()` | Cuenta la frecuencia de apariciones del patrón | Número entero |
+
+#### Metacaracteres habituales en Regex:
+
+- `^`: Inicio de la cadena.
+- `$`: Fin de la cadena.
+- `[ ]`: Conjunto o rango de caracteres posibles (ej. `[0-9]`, `[a-z]`).
+- `?`: Coincidencia opcional (0 o 1 ocurrencia).
+- `+`: Una o más ocurrencias.
+- `*`: Cero o más ocurrencias.
+
+```{r}
+# Ejemplo con códigos CIE-10 de Hepatitis B
+codigos_cie10 <- c("B16", "B160", "B169", "B170", "B181", "Z00")
+
+# Filtrar códigos que comienzan con B16, B17 o B18
+codigos_cie10[str_detect(codigos_cie10, "^B1[6-8][0-9]?$")]
+
+# Reemplazar el prefijo "B" por "CIE_B_"
+str_replace(codigos_cie10, "^B", "CIE_B_")
+```
+
+## Variables categóricas y factores (`{forcats}`)
+
+En R, las variables cualitativas o categóricas se representan idealmente como **factores** (`factor`). Un factor almacena valores enteros internos mapeados a etiquetas de texto llamadas **niveles** (*levels*), que representan los diferentes valores cerrados que puede tomar esa variable.
+
+El paquete **`{forcats}`** ofrece un conjunto de herramientas especializadas (todas con prefijo `fct_`) para recodificar, reordenar y agrupar niveles de factores de manera eficiente.
+
+
+### Conversión y visualización de niveles
+
+Para transformar una variable de tipo carácter a factor se utiliza `as_factor()` (o la función base `factor()`). Los niveles se pueden consultar con la función `levels()`.
+
+```{r}
+# Dataset hipotético
+pacientes <- tibble(
+  enfermedad = c("Si", "Si", "No", "Si", "No"),
+  sexo = c("Varon", "Mujer", "Masculino", "Femenino", "Varon")
+)
+
+# Coerción a factor
+pacientes <- pacientes |> 
+  mutate(sexo = as_factor(sexo))
+
+levels(pacientes$sexo) # Retorna: "Varon" "Mujer" "Masculino" "Femenino"
+```
+### Recodificación de niveles (`fct_recode`)
+
+Cuando los datos provienen de múltiples fuentes, es común encontrar etiquetas heterogéneas para un mismo concepto (ej. `"Masculino"` y `"Varon"`). Con `fct_recode()` se unifican las categorías:
+
+```{r}
+pacientes <- pacientes |> 
+  mutate(sexo = fct_recode(sexo,
+    "Varon" = "Masculino",
+    "Mujer" = "Femenino"
+  ))
+
+levels(pacientes$sexo) # Retorna: "Varon" "Mujer"
+```
+
+### Reordenamiento de niveles (`fct_relevel` y `fct_rev`)
+
+El orden por defecto de los niveles en R es alfanumérico. Sin embargo, en el análisis epidemiológico y en la construcción de tablas de contingencia, o en variables ordinales, se requiere un ordenamiento específico:
+
+- **`fct_relevel()`:** Modifica manualmente la posición de uno o más niveles (por ejemplo, definir la categoría expuesta o el grupo de referencia).
+- **`fct_rev()`:** Invierte el orden existente de los niveles.
+- **`fct_infreq()`:** Reordena los niveles según la frecuencia de observaciones (de mayor a menor).
+- **`fct_reorder()`:** Reordena los niveles en función de los valores de una variable numérica secundaria.
+
+```{r}
+# Definir "Si" como el primer nivel de referencia para la variable Enfermedad
+pacientes <- pacientes |> 
+  mutate(enfermedad = fct_relevel(enfermedad, "Si"))
+
+levels(pacientes$enfermedad)
+
+# Reordenar niveles ordinales de estado de salud
+salud <- c("Mala", "Buena", "Muy mala", "Regular")
+salud_factor <- factor(salud)
+
+levels(salud_factor)
+
+salud_ordenada <- fct_relevel(salud_factor, "Muy mala", "Mala", "Regular", "Buena")
+
+levels(salud_ordenada)
+```
+
+### Agrupamiento y manejo de categorías minoritarias (`fct_other` y `fct_expand`)
+
+- **Agrupar categorías de baja frecuencia (`fct_other`):** Permite colapsar múltiples niveles secundarios en una única categoría sintética (ej. `"Otras"`), manteniendo solo las categorías principales (`keep =`) o excluyendo categorías específicas (`drop =`).
+- **Expansión de niveles (`fct_expand`):** Agrega niveles potenciales al factor que aún no cuentan con observaciones registradas en la base actual.
+
+```{r}
+ciudades <- c("Mar del Plata", "Mar del Plata", "Batan", "Miramar", "Santa Clara")
+factor_ciudades <- factor(ciudades)
+
+levels(factor_ciudades)
+
+# Mantener "Mar del Plata" y agrupar las demás en "Otras"
+ciudades_agrupadas <- fct_other(factor_ciudades, keep = "Mar del Plata", other_level = "Otras")
+
+levels(ciudades_agrupadas)
+
+# Agregar nuevos niveles posibles para futuras cargas
+ciudades_expandidas <- fct_expand(ciudades_agrupadas, "CABA", "La Plata")
+
+levels(ciudades_expandidas)
+```
+## Valores perdidos
+
+Caracteristicas de los NA
+
+uso de na.rm = 
+
+NA explicitos e implicitos  (tidyr::complete())
+
+coalesce()
+
+na_if()
+
+
+
+
+##  Resumen de practicas recomendadas
+
+1. **Fechas:** Utilizar siempre el formato estándar ISO-8601 (`YYYY-MM-DD`) y las funciones de `{lubridate}` para evitar errores derivados de configuraciones regionales del sistema operativo.
+2. **Cadenas de Texto:** Aplicar `str_trim()` y `str_to_upper()`/`str_to_lower()` en la fase inicial de limpieza para homogeneizar códigos e identificadores de texto.
+3. **Factores:** Asegurar que las variables cualitativas utilizadas en tablas cruzadas o modelos estadísticos estén coercionadas a factores y con el nivel de referencia explícitamente configurado mediante `fct_relevel()`.

@@ -18,6 +18,7 @@ book:
     - intro.qmd
     - unidad0.qmd
     - unidad1.qmd
+    - unidad3.qmd
   
 
 bibliography: references.bib

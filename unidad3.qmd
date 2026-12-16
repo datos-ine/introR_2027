@@ -13,7 +13,7 @@ El paquete `{dplyr}` forma parte fundamental del ecosistema `{tidyverse}` y fue 
 
 - **`select()`**: Selecciona un conjunto de columnas (variables) de interés.  
 - **`rename()`**: Modifica los nombres de las variables sin descartar el resto de las columnas.  
-- **`relocate()``**: Relocaliza la posición de las variables.
+- **`relocate()`**: Relocaliza la posición de las variables.
 - **`filter()`**: Filtra filas (observaciones) que cumplen una o más condiciones lógicas.  
 - **`arrange()`**: Reordena las filas según los valores de una o más columnas.  
 - **`mutate()`**: Agrega nuevas variables calculadas o transforma variables existentes.  
@@ -21,7 +21,7 @@ El paquete `{dplyr}` forma parte fundamental del ecosistema `{tidyverse}` y fue 
 - **`group_by()`**: Agrupa el conjunto de filas según los valores de una o más variables para realizar operaciones por grupos.  
 - **`count()`**: Genera tablas de frecuencias absolutas contando valores únicos o combinaciones de variables.
 
-### Argumentos y comportamiento común de las funciones de `{dplyr}`:
+### Argumentos y comportamiento común en `{dplyr}`:
 
 1. **Primer argumento:** Siempre es el dataframe o conjunto de datos sobre el cual se opera y permite usar la tubería.  
 2. **Referencia directa:** Las columnas se referencian por su nombre directamente, sin necesidad de usar el operador `$` de R base.  
@@ -62,7 +62,7 @@ Para facilitar la selección de múltiples columnas mediante patrones o condicio
 
 ### Función `rename()`
 
-A diferencia de `select()` (que descarta todas las columnas no mencionadas si se usa para renombrar), **`rename()` modifica el nombre de variables específicas preservando intactas todas las demás columnas del dataframe**.
+A diferencia de `select()` (que descarta todas las columnas no mencionadas si se usa para renombrar), **`rename()`** modifica el nombre de variables específicas preservando intactas todas las demás columnas del dataframe.
 
 ```r
 # Sintaxis: nuevo_nombre = nombre_anterior
@@ -106,7 +106,7 @@ Algunos operadores y funciones vectoriales útiles para utilizar dentro de la es
 
 - Operadores aritméticos: suma `+`, resta `-`, producto `*`, división `/`, potenciación `^`.
 
-- Aritmética modular: `%/%` (división entera) y `%%` (resto). La aritmética modular es una herramienta útil porque permite dividir números enteros en porciones.
+- Aritmética modular: división entera `%/%` y resto `%%`. La aritmética modular es una herramienta útil porque permite dividir números enteros en porciones.
 
 - Funciones matemáticas: logaritmo natural `log()`, logaritmo base 2 `log2()`, logaritmo base 10 `log10()`, exponencial `exp()`, raíz cuadrada `sqrt()`, numero absoluto `abs()`, etc
 
@@ -115,6 +115,145 @@ Algunos operadores y funciones vectoriales útiles para utilizar dentro de la es
 - Clasificaciones (ranking): hay una serie de funciones de clasificación, por ejemplo `min_rank()`. Genera el tipo de clasificación habitual (1º, 2º, etc). El valor predeterminado relaciona los valores más pequeños a rangos pequeños; podemos usar `desc(x)` para invertir la relación (valores más grandes a rangos más pequeños)
 
 Si utilizamos el mismo nombre de una variable incluida dentro de la tabla de datos, estaremos sobrescribiéndola (se usa cuando transformamos una variable, por ejemplo: le cambiamos su tipo de character a factor). Para que la variable sea nueva debe nombrarse con un nombre que no exista previamente dentro de la tabla de datos.
+
+**Condicionales** 
+
+Dentro un `mutate()`, algunas veces vamos a necesitar agrupar, agregar o discretizar variables continuas donde generemos variables dicotómicas o politómicas.
+
+Estas funciones que llamaremos *“condicionales”*, dado que utilizan condiciones para decidir que valor tomar, no se limitan a la tarea de construir agrupamientos de variables cuantitativas sino que sirven para cualquier situación donde a partir de una o más condiciones se produzcan una o más valores como respuesta.
+
+**Condicional simple: evaluación binaria con `if_else()`**
+
+Para salidas dicotómicas tenemos la función condicional `if_else()` derivada de la simplificación del IF condicional que existe en todos los lenguajes de programación.
+
+```r
+datos <- datos |> 
+  mutate(grupo_edad = if_else(condition = edad > 56,
+                              true = "Mayor a la mediana",
+                              false = "Menor o igual a la mediana"))
+```
+
+La función tiene tres argumentos obligatorios, el primero siempre es una condición, el segundo y el tercero son los valores que tomará la nueva variable si esa condición se cumple o no se cumple.
+
+Habitualmente decimos que en este proceso dicotomizamos una variable, dado que el resultado posible consta siempre de 2 valores.
+
+Los valores de salida de esta función pueden ser de variado tipo (caracter, numerico o logico) aunque si estamos discretizando una variable cuantitativa generalmente construimos una variable resultado cualitativa ordinal. Es común que esta variable salida sea tipo character (observar que las nuevas categorías van encerradas entre comillas).
+
+
+**Condición múltiple: regular o irregular** 
+
+En salidas politómicas a partir de variables cuantitativas tenemos varias opciones dependiendo de si los intervalos de clase a construir son regulares o irregulares.
+
+**Intervalos regulares: cut_interval()**
+
+`{tidyverse}` ofrece la función `cut_interval()` para la creación de intervalos regulares.
+
+Es una adaptación de la función `cut()` de R base para tidy-data y sus argumentos son similares.
+
+```{r, eval=F}
+# Creamos variable grupo_var con 10 grupos de var1, cerrados a izquierda y sin ordenar
+datos <- datos |> 
+  mutate(grupo_var = cut_interval(x = var1, 
+                                  length = 10,
+                                  right = F,
+                                  labels = T,
+                                  ordered_result = F))
+```
+
+Los argumentos obligatorios y opcionales de la función `cut()` son:
+
+- **x**: [obligatorio] El conjunto de datos numéricos de entrada (variable cuantitativa continua)
+
+- **length**: [obligatorio] la longitud de cada intervalo regular
+
+- **right**: [opcional] Indica si los intervalos son cerrados a la derecha o viceversa. Por defecto vale TRUE (cerrados a derecha)
+
+- **labels**: [opcional] Etiquetas de los intervalos automáticas o numéricas. Valor predeterminado TRUE (intervalos matemáticos)
+
+- **ordered_result**: [opcional] - determina si el resultado es un factor ordenado. Por defecto vale FALSE (la salida es tipo caracter)
+
+Los argumentos opcionales no son necesarios definirlos, siempre y cuando los valores por defecto son los que necesarios para la tarea.
+
+Las etiquetas son automáticas y con notación matemática, donde un `[` es cerrado (incluye el valor) y un `)` es abierto. [10,20) se lee como intervalo cerrado a izquierda y abierto a derecha, que indica que va de 10 a 19. 
+
+**Evaluación múltiple con `case_when()`**
+
+Cuando las condiciones no son simples, el resultado no es dicotómico o los intervalos son irregulares, utilizamos la función `case_when()` que es una vectorización de la función `if_else()`. La función permite evaluar múltiples condiciones secuenciales de forma clara y legible.
+
+```r
+datos <- datos |> 
+  mutate(grupo_etario = case_when(
+    edad <= 12               ~ "1.Niño",
+    edad >= 13 & edad <= 25  ~ "2.Adolescente",
+    edad >= 26 & edad <= 64  ~ "3.Adulto_joven",
+    edad >= 65               ~ "4.Adulto_mayor",
+    .default                 ~ "Sin dato" # Caso por defecto
+  ))
+```
+Existe una condición por cada grupo creado, como si fuese un `if_else()` donde el valor declarado siempre es el verdadero. Se utilizan operadores de comparación (>, <, >=, <=, ==, !=) y conectores lógicos como & ( AND ). En cada línea va una virgulilla similar a la usada en la sintaxis formula ( ~ ) y luego la etiqueta que tomarán las observaciones que cumplan con esa condición en la nueva variable (grupo_etario).
+
+Esta evaluación es secuencial y su funcionamiento provoca que el usuario del lenguaje tenga el control de lo que esta sucediendo, por lo que cualquier mala definición de las condiciones puede provocar resultados incorrectos.
+
+Si incorporamos el argumento .default podemos indicar que valor toma si no se cumple ninguna de las condiciones anteriores.
+
+Cuando estamos frente a variables cuantitativas que discretizamos y las salidas son de tipo carácter (chr), debemos manejar el ordenamiento de las etiquetas como vimos anteriormente, comenzando con caracteres ordenados alfabeticamente (1,2,3, etc) o mediante conversión a factor.
+
+Para simplificar el trabajo de estos intervalos de clase irregulares y no provocar errores en la confección de las condiciones, en algunas situaciones podemos usar función `between()`.
+
+**Intervalos con la función `between()`**
+
+Básicamente opera como un atajo para condiciones de intervalos. Define dentro de los argumentos los límites inferior y superior de un intervalo y se utiliza dentro de una función de condición tipo `if_else()` o `case_when()`. 
+
+```r
+between(edad, 0, 12) # es igual que 
+edad >= 0 & edad <=12
+```
+
+Los valores declarados como límites quedan incluidos siempre dentro del intervalo (son cerrados ambos). También podemos utilizar valores reservados como `Inf` o `-Inf` cuando desconocemos con que valor máximo o mínimo nos vamos a encontrar en la variable cuantitativa original.
+
+```r
+datos <- datos |> 
+  mutate(grupo_etario = case_when(
+    between(edad, 0, 12)   ~ "1. Niño",
+    between(edad, 13, 25)  ~ "2. Adolescente",
+    between(edad, 26, 64)  ~ "3. Adulto joven",
+    between(edad, 65, Inf) ~ "4. Adulto mayor",
+    .default               ~ "Sin dato" # Caso por defecto
+  ))
+```
+
+**Reemplazo de valores en vectores existentes**
+
+Si necesitamnos actualizar parcialmente un vector existente a partir de condiciones lógicas podemos utilizar `replace_when()`, que puede considerarse una versión mejorada de `replace()` de R base.
+
+A diferencia de `case_when()` conserva los valores originales del vector original. 
+
+Su estructura general es:
+
+```r
+replace_when(x, ...)
+```
+Donde `x` es el vector/variable y en `...` van las condiciones similares al `case_when()`, es decir usando la forma `<condición> ~ <valor>`.
+
+**Recodificar y reemplazar valores**
+
+Desde la versión 2.1.0 de `{dplyr}` existen las funciones `recode_values()` y `replace_values()`. La primera crea un nuevo vector asignando valores nuevos a todos los valores antiguos y la segunda actualiza un vector existente asignando valores nuevos a algunos valores antiguos. Las dos funciones son directas, es decir, no necesitan que se cumpla una condición.
+
+```r
+recode_values(
+  x,
+  ...,
+  from = NULL,
+  to = NULL,
+  default = NULL
+)
+```
+
+```r
+replace_values(x, ..., from = NULL, to = NULL)
+```
+
+Sus argumentos principales cuentan con el vector/variable en `x`, que valor (`from`) se recodifica o reemplaza por un valor nuevo (`to`). Además permite construir la igualación mediante la estructura con virgulilla tipo `<valor_viejo> ~ <valor_nuevo>`.  
 
 
 ## Gestión de filas
@@ -166,10 +305,9 @@ Lo mismo con los operadores lógicos que se utilizan como conectores entre las e
 
 Cuando usamos múltiples argumentos separados por coma dentro de `filter()` se combinan con un conector **AND**, es decir cada expresión debe ser verdadera para que una fila sea incluida en la salida.
 
-
-
 ```r
-# Observaciones que cumplan con la condición que casos sea mayor a 100 y población sea menor a 1000000
+# Observaciones que cumplan con la condición que casos sea mayor a 100 y 
+# población sea menor a 1000000
 datos |> 
   filter(casos > 100, pob < 1000000)
 ```
@@ -177,9 +315,9 @@ datos |>
 Para combinaciones dentro de una misma variable debemos utilizar el conector OR (`|`) o más útil el operador `%in%`.
 
 
-
 ```r
-# jurisdicciones "Buenos Aires" y "La Pampa"
+# Observaciones que cumplan con la condición que jurisdicciones sea 
+# "Buenos Aires" o "La Pampa"
 datos |> 
   filter(jurisdiccion == "Buenos Aires" | jurisdiccion == "La Pampa")
   
@@ -197,58 +335,15 @@ datos |>
   arrange(año, desc(casos))
 ```
 
-&nbsp;
-
----
 
 
-
-&nbsp;
-
-### Creación de variables categóricas o tramos:
-
-#### A. Evaluación binaria con `if_else()`
-
-```r
-datos <- datos |> 
-  mutate(grupo_edad = if_else(condition = edad > 56,
-                              true = "Mayor a la mediana",
-                              false = "Menor o igual a la mediana"))
-```
-
-&nbsp;
-
-#### B. Evaluación múltiple con `case_when()`
-
-Permite evaluar múltiples condiciones secuenciales de forma clara y legible:
-
-```r
-datos <- datos |> 
-  mutate(grupo_etario = case_when(
-    between(edad, 0, 12)   ~ "1. Niño",
-    between(edad, 13, 25)  ~ "2. Adolescente",
-    between(edad, 26, 64)  ~ "3. Adulto joven",
-    between(edad, 65, Inf) ~ "4. Adulto mayor",
-    TRUE                   ~ "Sin dato" # Caso por defecto
-  ))
-```
-
-&nbsp;
-
----
-
-## 5\. Agrupamiento y Resumen Estadístico (`group_by()` y `summarise()`)
-
-### Función `summarise()` / `summarize()`
-
-Reduce múltiples valores de una columna a un único resumen estadístico.
-
-#### Funciones de agregación comunes:
-
-* **De R base:** `mean()`, `median()`, `min()`, `max()`, `sd()`, `var()`, `sum()`.  
-* **Propias de `dplyr`:** `n()` (conteo de filas), `n_distinct()` (conteo de valores únicos), `first()`, `last()`.
+## Agrupamiento y resumen estadístico 
 
 ### Función `group_by()` y `ungroup()`
+
+Usamos `group_by()` para dividir la tabla de datos en grupos o estratos definidos por categorías de una o más variables.
+
+La función no modifica los datos, pero agrega, en forma de metadato, las divisiones que  modifican el comportamiento de las operaciones posteriores aplicadas.
 
 Al combinar `group_by()` con `summarise()`, las operaciones de agregación se aplican de manera independiente a cada subgrupo definido por las variables de agrupación.
 
@@ -262,13 +357,36 @@ datos |>
   )
 ```
 
-&nbsp;
-
 Para eliminar la estructura de agrupamiento y evitar sesgar cálculos posteriores en la cadena de trabajo, se utiliza la función **`ungroup()`**.
+
+### Función `summarise()` / `summarize()`
+
+Reduce múltiples valores de una columna a un único resumen estadístico.
+
+**Funciones de agregación comunes:**
+
+**De R base:** 
+
+- `mean()` media
+- `median()` mediana
+- `min()` mínimo
+- `max()` máximo
+- `sd()` desvío estandar
+- `var()` varianza
+- `sum()` sumatoria
+
+
+**Propias de `{dplyr}`:** 
+
+- `n()` conteo de filas
+- `n_distinct()` conteo de valores únicos
+- `first()` primer valor del vector 
+- `last()` último valor del vector
+
 
 ### Agrupamiento temporal con el argumento `.by`
 
-A partir de las versiones recientes de `dplyr`, `summarise()` e incluso `mutate()` incorporan el argumento `.by`, el cual permite realizar agrupamientos en línea o temporales **sin modificar la estructura ni mantener el agrupamiento en el dataframe de salida**.
+A partir de las versiones recientes de `{dplyr}`, `summarise()` e incluso `mutate()` incorporan el argumento `.by`, el cual permite realizar agrupamientos en línea o temporales sin modificar la estructura ni mantener el agrupamiento en el dataframe de salida.
 
 ```r
 datos |> 
@@ -278,25 +396,21 @@ datos |>
     .by = año
   )
 ```
+Esta codificación no necesita el uso de `ungroup()` para desagrupar como en el caso anterior.
 
-&nbsp;
+### Familia de funciones `slice_*()`
 
----
+Existen cinco funciones prácticas que permiten extraer filas específicas dentro de cada grupo:
 
-## 6\. Combinación de Funciones y Flujos de Trabajo con Pipes
+`slice_head(n = 1)` toma la primera fila de cada grupo.
+`slice_tail(n = 1)` toma la última fila de cada grupo.
+`slice_min(x, n = 1)` toma la fila con el valor mas pequeño.
+`slice_max(x, n = 1)` toma la fila con el valor más alto.
+`slice_sample(n = 1)` toma una fila al azar.
 
-La potencia principal del universo `tidyverse` reside en la capacidad de encadenar operaciones secuenciales a través de la tubería o *pipe* (`%>%` de `magrittr` o el *pipe* nativo de R `|>`).
+Se puedes variar `n` para seleccionar más de una fila, o en lugar de `n =`, podemos usar `prop = 0.1` para seleccionar el 10 % de las filas en cada grupo, por ejemplo.
 
-```r
-# Ejemplo integrado: Obtener jurisdicciones con tasas crudas de VIH superiores a 20 por 100.000 hab.
-resultado <- datos |> 
-  group_by(año, jurisdiccion) |> 
-  summarise(tasa = (casos / pob) * 100000, .groups = "drop") |> 
-  filter(tasa > 20) |> 
-  arrange(desc(tasa))
-```
 
-&nbsp;
 
 ### Función `count()`
 
@@ -308,51 +422,146 @@ datos |>
   count(grupo_etario)
 ```
 
-&nbsp;
+Tiene algunos argumentos opcionales:
 
----
+- `name`: es el nombre de la columna con el conteo. Por defecto se llama `n`
+- `sort`: ordena la tabla de frecuencia de mayor a menor
+- `wt`: opcionalmente, se puede incorporar una variable con la ponderación (factor de expansión) para el calculo de la frecuencia.
 
-## 7\. Uniones en Datos Relacionales (*Joins*)
+## Combinación de funciones y flujos de trabajo con tuberías
 
-Cuando el análisis requiere integrar información proveniente de múltiples tablas conectadas por variables en común, `dplyr` ofrece una familia de funciones de unión relacional.
+La potencia principal del universo `tidyverse` reside en la capacidad de encadenar operaciones secuenciales a través de la tubería o *pipe* (`%>%` de `magrittr` o el *pipe* nativo de R `|>`).
 
-### Concepto de Claves (*Keys*):
+```r
+# Ejemplo integrado: Obtener jurisdicciones con tasas crudas de VIH 
+# superiores a 20 por 100.000 hab.
+resultado <- datos |> 
+  summarise(tasa = (casos / pob) * 100000, 
+            .by = c(año, jurisdiccion) |> 
+  filter(tasa > 20) |> 
+  arrange(desc(tasa))
+```
 
-* **Clave primaria (*Primary Key*):** Variable o conjunto de variables que identifica de forma única cada fila dentro de su propia tabla.  
-* **Clave foránea (*Foreign Key*):** Variable que referencia a una clave primaria contenida en otra tabla.
+## Uniones en datos relacionales (*Joins*)
 
-Se recomienda verificar la unicidad de una clave mediante `count(variable_clave)` buscando entradas donde `n > 1`.
+Cuando el análisis requiere integrar información proveniente de múltiples tablas conectadas por variables en común, `{dplyr}` ofrece una familia de funciones de unión relacional.
+
+### Concepto de claves (*Keys*):
+
+- **Clave primaria (*Primary Key*):** Variable o conjunto de variables que identifica de forma única cada fila dentro de su propia tabla.  
+- **Clave foránea (*Foreign Key*):** Variable que referencia a una clave primaria contenida en otra tabla.
+
+Generalmente y en casos de uso vinculados a nuestra labor, las tablas tendran una clave primaria que debe ser única y la clave foránea de la otra tabla si la relación es 1:1 (uno a uno) o 1:N (uno a muchos, como en el caso de estudios de cohorte donde esta tabla es de seguimiento).   
 
 ### Tipos de uniones de transformación (*Mutating Joins*):
 
-1. **`inner_join(x, y, by = "clave")`**: Retorna únicamente las filas que registran coincidencia de clave en **ambas** tablas (`x` e `y`).  
-2. **`left_join(x, y, by = "clave")`**: Mantiene **todas las filas de la tabla izquierda (`x`)**, agregando las columnas de `y`. Si no hay coincidencia, completa con `NA`.  
-3. **`right_join(x, y, by = "clave")`**: Mantiene **todas las filas de la tabla derecha (`y`)**, agregando las columnas de `x`.  
-4. **`full_join(x, y, by = "clave")`**: Mantiene **todas las observaciones de ambas tablas**, rellenando con `NA` donde no existan coincidencias.
+**`inner_join(x, y, by = "clave")`**: Retorna únicamente las filas que registran coincidencia de clave en **ambas** tablas (`x` e `y`).  
+
+![](images/03/inner-join.PNG){fig-align="center" width=50%}
+
+
+**`left_join(x, y, by = "clave")`**: Mantiene **todas las filas de la tabla izquierda (`x`)**, agregando las columnas de `y`. Si no hay coincidencia, completa con `NA`.  
+
+![](images/03/left.png){fig-align="center" width=50%}
+
+**`right_join(x, y, by = "clave")`**: Mantiene **todas las filas de la tabla derecha (`y`)**, agregando las columnas de `x`.  
+
+![](images/03/right.png){fig-align="center" width=50%}
+
+**`full_join(x, y, by = "clave")`**: Mantiene **todas las observaciones de ambas tablas**, rellenando con `NA` donde no existan coincidencias.
+
+![](images/03/full.png){fig-align="center" width=50%}
 
 ```r
 # Ejemplo de unión izquierda
 datos_completos <- datos_casos |> 
   left_join(datos_poblacion, by = "jurisdiccion")
 ```
+Otra forma de sintética de ilustrar diferentes tipos de uniones es mediante un diagrama de Venn.
 
-&nbsp;
 
----
+![](images/03/venn.PNG){fig-align="center" width=50%}
 
-## 8\. Estructuración y Pivoteo de Datos (*Tidy Data* con `tidyr`)
+**Claves duplicadas**
+
+¿Qué sucede cuando las claves está duplicadas?
+
+Existen dos posibilidades:
+
+- Una tabla tiene claves duplicadas producto de una relación uno a varios.
+
+![](images/03/dupli-key.PNG){fig-align="center" width=50%}
+
+- Ambas tablas tienen claves duplicadas (habitualmente por algún *error*)
+
+![](images/03/dupli-key2.PNG){fig-align="center" width=50%}
+
+**Variables claves**
+
+La forma común del argumento `by =` donde se define/n la/s variable/s clave/s es igualarlo al nombre la variable o variables concatenadas con `c()` que deberán tener el mismo nombre en las dos tablas a unir.
+
+Otra maneras de conectar las tablas es:
+
+- Sin definir `by`, que de forma predeterminada utiliza todas las variables que se llamen de la misma forma (respetando mayúsculas y minúsculas). 
+
+- Utilizar la función `join_by()` en el argumento `by =` que nos da la posibilidad de declarar cuales son las variables de unión cuando estas tengan nombres distintos en cada tabla.
+
+```{r}
+#| eval: false
+
+datos_x |> 
+  inner_join(datos_y, 
+             by = join_by(var_clave_x == var_clave_y)) 
+```
+
+En la igualdad de las variables claves de **x** e **y** usamos un operador de comaparación `==`
+
+En caso que hubiese más de una variable clave de unión se puede hacer:
+
+```{r}
+#| eval: false
+
+datos_x |> 
+  inner_join(datos_y, 
+             by = join_by(var1_clave_x == var1_clave_y,
+                          var2_clave_x == var2_clave_y,)) 
+```
+
+### Uniones de filtro
+
+La función `semi_join()` **mantiene** todas las observaciones de la tabla **x** donde la *clave coincide* con la clave de la tabla **y**
+
+![](images/03/semi.png){fig-align="center" width=40%}
+
+Para hacer lo inverso, `anti_join()` **descarta** todas las observaciones de la tabla **x** donde la *clave coincide* con la clave de la tabla **y**
+
+![](images/03/anti.png){fig-align="center" width=40%}
+
+
+### Unión por filas y por columnas
+
+En algunas ocasiones necesitamos unir tablas que tienen formatos particulares por medio de filas o por medio de columnas.
+
+Las funciones de **{dplyr}** para esta tarea son:
+
+- **bind_rows()** Une una tabla debajo de otra. Aplica cuando tenemos la misma estructura en tabla de datos divida en varios archivos (por ejemplo, producto de carga simultánea de datos en diferentes computadoras con diferentes data-entry)
+
+- **bind_cols()** Une una tabla al lado de la otra. Es peligroso su uso si la confundimos con las uniones de transformación porque perdemos integridad de datos en las observaciones. Sirve sólo si el "orden" de las observaciones pueden garantizar la misma identidad de las partes a unir.
+
+
+## Estructuración y pivoteo de datos 
 
 ### Principios de *Tidy Data* (Datos ordenados):
 
-Para ser procesable eficientemente dentro de `tidyverse`, una tabla debe cumplir tres reglas fundamentales:
+Dijimos anteriormente, que para ser procesable eficientemente dentro de `tidyverse`, una tabla debe cumplir tres reglas fundamentales:
 
 1. Cada **variable** debe estar en su propia **columna**.  
 2. Cada **observación** debe estar en su propia **fila**.  
 3. Cada **valor** debe ocupar su propia **celda**.
 
-### Pivoteo con el paquete `tidyr`:
+### Pivoteo con el paquete `{tidyr}`:
 
-#### A. `pivot_longer()` (De formato ancho a largo)
+`pivot_longer()` (De formato ancho a largo)
 
 Se utiliza cuando los nombres de las columnas corresponden a valores de una variable (por ejemplo, columnas individuales para los años 2010, 2011, 2012).
 
@@ -366,9 +575,9 @@ tabla_larga <- tabla_ancha |>
   )
 ```
 
-&nbsp;
+![](images/03/pivot_longer_tabla_ancha_a_larga.png){fig-align="center" width=90%}
 
-#### B. `pivot_wider()` (De formato largo a ancho)
+`pivot_wider()` (De formato largo a ancho)
 
 Se aplica cuando una observación se encuentra dispersa a lo largo de múltiples filas o cuando los valores de una columna representan nombres de variables futuras.
 
@@ -381,13 +590,11 @@ tabla_ancha <- tabla_larga |>
   )
 ```
 
-&nbsp;
+![](images/03/pivot_wider_tabla_larga_a_ancha.png){fig-align="center" width=90%}
 
----
+## Buenas prácticas en el procesamiento de datos
 
-## 9\. Resumen de Buenas Prácticas en el Procesamiento de Datos
-
-* **Uso explícito de pipes:** Mantener un salto de línea después de cada pipe (`|>`) para facilitar la lectura del código.  
-* **Verificación de claves:** Validar la unicidad de claves antes de realizar operaciones de uniones relacionales (*joins*).  
-* **Agrupamiento consciente:** Utilizar `.by` en `summarise()` o desaplicar el agrupamiento con `ungroup()` para evitar comportamientos no deseados en pasos posteriores.  
-* **Formato *Tidy Data*:** Asegurar que las tablas estén en formato ordenado antes de realizar transformaciones complejas o análisis estadísticos.
+- **Uso explícito de tuberías:** Mantener un salto de línea después de cada pipe (`|>`) para facilitar la lectura del código.  
+- **Verificación de claves:** Validar la unicidad de claves antes de realizar operaciones de uniones relacionales (*joins*).  
+- **Agrupamiento consciente:** Utilizar `.by` en `summarise()` o desaplicar el agrupamiento con `ungroup()` para evitar comportamientos no deseados en pasos posteriores.  
+- **Formato *Tidy Data*:** Asegurar que las tablas estén en formato ordenado antes de realizar transformaciones complejas o análisis estadísticos.
