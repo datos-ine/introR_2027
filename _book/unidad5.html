@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Exploración, diagnóstico y depuración de datos – Introducción al lenguaje R para epidemiología</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./unidad4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-44d8acc2f2dd0426d4ae8040f0068d01.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./unidad5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Exploración, diagnóstico y depuración de datos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introducción al lenguaje R para epidemiología</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/datos-ine/introR_2027/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidxs!</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestión de datos en epidemiología e investigación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción al lenguaje R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tratamiento de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Exploración, diagnóstico y depuración de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introducción-al-preprocesamiento-de-datos" id="toc-introducción-al-preprocesamiento-de-datos" class="nav-link active" data-scroll-target="#introducción-al-preprocesamiento-de-datos"><span class="header-section-number">5.1</span> Introducción al preprocesamiento de datos</a>
+  <ul class="collapse">
+  <li><a href="#flujo-de-trabajo-estándar" id="toc-flujo-de-trabajo-estándar" class="nav-link" data-scroll-target="#flujo-de-trabajo-estándar"><span class="header-section-number">5.1.1</span> Flujo de trabajo estándar:</a></li>
+  </ul></li>
+  <li><a href="#nombre-de-variables" id="toc-nombre-de-variables" class="nav-link" data-scroll-target="#nombre-de-variables"><span class="header-section-number">5.2</span> Nombre de variables</a></li>
+  <li><a href="#exploración-y-diagnóstico-estructural" id="toc-exploración-y-diagnóstico-estructural" class="nav-link" data-scroll-target="#exploración-y-diagnóstico-estructural"><span class="header-section-number">5.3</span> Exploración y diagnóstico estructural</a>
+  <ul class="collapse">
+  <li><a href="#verificación-y-coerción-de-tipos-de-datos-r-base" id="toc-verificación-y-coerción-de-tipos-de-datos-r-base" class="nav-link" data-scroll-target="#verificación-y-coerción-de-tipos-de-datos-r-base"><span class="header-section-number">5.3.1</span> Verificación y coerción de tipos de datos (R Base)</a></li>
+  </ul></li>
+  <li><a href="#diagnóstico-automático-con-paquetes-especializados" id="toc-diagnóstico-automático-con-paquetes-especializados" class="nav-link" data-scroll-target="#diagnóstico-automático-con-paquetes-especializados"><span class="header-section-number">5.4</span> Diagnóstico automático con paquetes especializados</a>
+  <ul class="collapse">
+  <li><a href="#paquete-skimr" id="toc-paquete-skimr" class="nav-link" data-scroll-target="#paquete-skimr"><span class="header-section-number">5.4.1</span> Paquete <code>{skimr}</code></a></li>
+  <li><a href="#paquete-dlookr" id="toc-paquete-dlookr" class="nav-link" data-scroll-target="#paquete-dlookr"><span class="header-section-number">5.4.2</span> Paquete <code>{dlookr}</code></a></li>
+  </ul></li>
+  <li><a href="#detección-y-manejo-de-registros-duplicados" id="toc-detección-y-manejo-de-registros-duplicados" class="nav-link" data-scroll-target="#detección-y-manejo-de-registros-duplicados"><span class="header-section-number">5.5</span> Detección y manejo de registros duplicados</a>
+  <ul class="collapse">
+  <li><a href="#identificación-de-duplicados-con-get_dupes" id="toc-identificación-de-duplicados-con-get_dupes" class="nav-link" data-scroll-target="#identificación-de-duplicados-con-get_dupes"><span class="header-section-number">5.5.1</span> Identificación de duplicados con <code>get_dupes()</code></a></li>
+  <li><a href="#estrategias-para-la-depuración-de-duplicados" id="toc-estrategias-para-la-depuración-de-duplicados" class="nav-link" data-scroll-target="#estrategias-para-la-depuración-de-duplicados"><span class="header-section-number">5.5.2</span> Estrategias para la depuración de duplicados</a></li>
+  </ul></li>
+  <li><a href="#diagnóstico-y-gestión-de-valores-faltantes-na" id="toc-diagnóstico-y-gestión-de-valores-faltantes-na" class="nav-link" data-scroll-target="#diagnóstico-y-gestión-de-valores-faltantes-na"><span class="header-section-number">5.6</span> Diagnóstico y gestión de valores faltantes (<code>NA</code>)</a>
+  <ul class="collapse">
+  <li><a href="#manejo-avanzado-de-faltantes-con-naniar" id="toc-manejo-avanzado-de-faltantes-con-naniar" class="nav-link" data-scroll-target="#manejo-avanzado-de-faltantes-con-naniar"><span class="header-section-number">5.6.1</span> Manejo avanzado de faltantes con <code>{naniar}</code></a></li>
+  </ul></li>
+  <li><a href="#comprobación-y-validación-del-procesamiento-de-datos-data-checking-validation" id="toc-comprobación-y-validación-del-procesamiento-de-datos-data-checking-validation" class="nav-link" data-scroll-target="#comprobación-y-validación-del-procesamiento-de-datos-data-checking-validation"><span class="header-section-number">5.7</span> Comprobación y validación del procesamiento de datos (<em>Data checking &amp; validation</em>)</a>
+  <ul class="collapse">
+  <li><a href="#auditoría-automatizada-de-datos-con-pointblank" id="toc-auditoría-automatizada-de-datos-con-pointblank" class="nav-link" data-scroll-target="#auditoría-automatizada-de-datos-con-pointblank"><span class="header-section-number">5.7.1</span> Auditoría automatizada de datos con <code>{pointblank}</code></a></li>
+  </ul></li>
+  <li><a href="#resumen-de-buenas-prácticas-en-limpieza-de-datos" id="toc-resumen-de-buenas-prácticas-en-limpieza-de-datos" class="nav-link" data-scroll-target="#resumen-de-buenas-prácticas-en-limpieza-de-datos"><span class="header-section-number">5.8</span> Resumen de Buenas Prácticas en Limpieza de Datos</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Exploración, diagnóstico y depuración de datos</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción-al-preprocesamiento-de-datos" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="introducción-al-preprocesamiento-de-datos"><span class="header-section-number">5.1</span> Introducción al preprocesamiento de datos</h2>
+<p>El preprocesamiento o preparación de datos es la etapa del flujo analítico que precede al análisis estadístico y modelado propiamente dicho. Su objetivo principal es acondicionar los datos crudos (<em>raw data</em>) para convertirlos en un conjunto estructurado, limpio y confiable.</p>
+<p>En la práctica del análisis de datos, las tareas de limpieza y diagnóstico suelen requerir entre un <strong>70% y un 80% del tiempo total del proyecto</strong>.</p>
+<p>Los datos del mundo real generalmente no llegan listos para el análisis:</p>
+<ul>
+<li>Arriban dispersos en múltiples archivos y formatos incomodísimos.</li>
+<li>Presentan etiquetas inconsistentes, valores faltantes, respuestas imposibles o participantes que deben ser excluidos.</li>
+<li>La preparación de datos suele consumir la mayor parte del tiempo de un proyecto de investigación. Los errores cometidos en esta fase se propagan directamente a las conclusiones finales.</li>
+</ul>
+<section id="flujo-de-trabajo-estándar" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="flujo-de-trabajo-estándar"><span class="header-section-number">5.1.1</span> Flujo de trabajo estándar:</h3>
+<p><span class="math display">\[\text{Datos Crudos} \longrightarrow \text{Exploración} \longrightarrow \text{Diagnóstico} \longrightarrow \text{Transformaciones / Depuración} \longrightarrow \text{Datos Limpios}\]</span></p>
+</section>
+</section>
+<section id="nombre-de-variables" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="nombre-de-variables"><span class="header-section-number">5.2</span> Nombre de variables</h2>
+<p>janitor clean_names()</p>
+</section>
+<section id="exploración-y-diagnóstico-estructural" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="exploración-y-diagnóstico-estructural"><span class="header-section-number">5.3</span> Exploración y diagnóstico estructural</h2>
+<p>Antes de aplicar cualquier técnica analítica, es fundamental conocer la <strong>dimensión</strong> y la <strong>estructura</strong> del dataframe:</p>
+<ul>
+<li><strong>Dimensión:</strong> Definida por el número de observaciones (filas) y el número de variables (columnas).</li>
+<li><strong>Estructura:</strong> La forma en que se organizan las variables, sus tipos de datos subyacentes y sus categorías o rangos de valores.</li>
+</ul>
+<section id="verificación-y-coerción-de-tipos-de-datos-r-base" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="verificación-y-coerción-de-tipos-de-datos-r-base"><span class="header-section-number">5.3.1</span> Verificación y coerción de tipos de datos (R Base)</h3>
+<p>Es necesario contrastar la estructura importada contra el <strong>diccionario de datos</strong> para asegurar que cada columna posea el tipo de dato correcto.</p>
+<p>R base provee funciones de <strong>comprobación</strong> (<code>is.*()</code>) y de <strong>coerción</strong> (<code>as.*()</code>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo de Dato</th>
+<th style="text-align: left;">Comprobación</th>
+<th style="text-align: left;">Coerción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Character</strong> (texto)</td>
+<td style="text-align: left;"><code>is.character()</code></td>
+<td style="text-align: left;"><code>as.character()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Numeric</strong> (real / continuo)</td>
+<td style="text-align: left;"><code>is.numeric()</code></td>
+<td style="text-align: left;"><code>as.numeric()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Integer</strong> (entero)</td>
+<td style="text-align: left;"><code>is.integer()</code></td>
+<td style="text-align: left;"><code>as.integer()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Double</strong> (doble precisión)</td>
+<td style="text-align: left;"><code>is.double()</code></td>
+<td style="text-align: left;"><code>as.double()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Factor</strong> (categórico con niveles)</td>
+<td style="text-align: left;"><code>is.factor()</code></td>
+<td style="text-align: left;"><code>as.factor()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Logical</strong> (lógico / booleano)</td>
+<td style="text-align: left;"><code>is.logical()</code></td>
+<td style="text-align: left;"><code>as.logical()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>NA</strong> (faltante)</td>
+<td style="text-align: left;"><code>is.na()</code></td>
+<td style="text-align: left;"><code>as.na()</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo de coerción a factor:</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Coerción de un vector de texto a factor</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sexo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mujer"</span>, <span class="st">"varon"</span>, <span class="st">"varon"</span>, <span class="st">"mujer"</span>, <span class="st">"mujer"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sexo <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(sexo)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Verificación del tipo y consulta de niveles</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">is.factor</span>(sexo) </span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(sexo)    </span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "mujer" "varon"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="diagnóstico-automático-con-paquetes-especializados" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="diagnóstico-automático-con-paquetes-especializados"><span class="header-section-number">5.4</span> Diagnóstico automático con paquetes especializados</h2>
+<p>Para agilizar la inspección de datasets de gran escala, el ecosistema de R cuenta con librerías diseñadas para realizar diagnósticos automatizados y compatibles con <em>tidyverse</em>.</p>
+<section id="paquete-skimr" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="paquete-skimr"><span class="header-section-number">5.4.1</span> Paquete <code>{skimr}</code></h3>
+<p>El paquete <code>{skimr}</code> ofrece la función <code>skim()</code>, la cual genera un resumen rápido e integral del dataset separado por tipos de variables.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Diagnóstico completo de la tabla de datos</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">skim</span>(datos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="características-de-la-salida-de-skim" class="level4" data-number="5.4.1.1">
+<h4 data-number="5.4.1.1" class="anchored" data-anchor-id="características-de-la-salida-de-skim"><span class="header-section-number">5.4.1.1</span> Características de la salida de <code>skim()</code>:</h4>
+<ol type="1">
+<li><strong>Resumen general:</strong> Muestra la cantidad total de filas, columnas y la frecuencia de tipos de variables.</li>
+<li><strong>Estadísticas univariadas por tipo:</strong>
+<ul>
+<li><strong>Variables numéricas:</strong> Calcula media, desviación estándar, percentiles (<span class="math inline">\(p_0, p_{25}, p_{50}, p_{75}, p_{100}\)</span>) e incluye un mini-histograma gráfico.</li>
+<li><strong>Variables categóricas/lógicas:</strong> Informa conteos de valores faltantes (<code>n_missing</code>), tasa de completitud (<code>complete_rate</code>) y niveles únicos.</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="paquete-dlookr" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="paquete-dlookr"><span class="header-section-number">5.4.2</span> Paquete <code>{dlookr}</code></h3>
+<p>El paquete <code>{dlookr}</code> proporciona herramientas integrales para la evaluación de la calidad de datos, detección de valores faltantes y valores atípicos (<em>outliers</em>). Se autodefine como una <em>“colección de herramientas que permiten el diagnóstico, la exploración y la transformación de datos”</em>.</p>
+<p><strong>Diagnóstico de variables con <code>diagnose()</code></strong></p>
+<p>Devuelve una tabla detallada con el tipo de dato, recuento de faltantes, porcentaje de faltantes, recuento de valores únicos y la tasa de unicidad (<em>unique_rate</em>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dlookr)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Diagnóstico general filtrado para variables con datos faltantes</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">diagnose</span>(datos) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">!</span><span class="fu">starts_with</span>(<span class="st">"unique"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(missing_count <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(missing_count))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con este prefijo <code>diagnose_</code> hay un par de funciones según se trate de variables categóricas o numéricas.</p>
+<p><code>diagnose_category()</code> filtra y analiza variables tipo caracter, factor y factor ordenado, mostrando información de cada categoría en cada variable (N, frecuencia, proporción y ranking).</p>
+<p><code>diagnose_numeric()</code> trabaja con variables numéricas y de fecha, calculando mínimo, primer cuartil, media, mediana, tercer cuartil, máximo, la cantidad de ceros, la cantidad de números negativos y la cantidad de datos atípicos.</p>
+<p>Además hay una función específica para los valores atípicos de variables numéricas. <code>diagnose_outlier()</code> muestra el conteo y la proporción de estos datos outlier, su media y la media de los datos con y sin tener en cuenta los valores atípicos detectados.</p>
+<p><strong>Detección gráfica de valores atípicos con <code>plot_outlier()</code></strong></p>
+<p>Evalúa y visualiza el impacto de los valores atípicos en variables numéricas mediante diagramas de caja (<em>boxplots</em>) e histogramas comparativos (con y sin <em>outliers</em>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualización de outliers para una variable específica</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_outlier</span>(edad)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Valores <code>NA</code></strong></p>
+<p>El paquete tiene dos funciones que útiles que trabajan con valores <code>NA</code>. <code>find_na()</code> encuentra el porcentaje de valores faltantes que contiene cada variable en un dataframe.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualización de NA en dataframe</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">find_na</span>(<span class="at">rate =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La otra función es <code>plot_pareto_na()</code> que grafica un Pareto chart de valores ausentes en el dataset.</p>
+</section>
+</section>
+<section id="detección-y-manejo-de-registros-duplicados" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="detección-y-manejo-de-registros-duplicados"><span class="header-section-number">5.5</span> Detección y manejo de registros duplicados</h2>
+<p>La duplicación de registros es uno de los errores más comunes en bases de datos crudas. El paquete <strong><code>{janitor}</code></strong> facilita su identificación y tratamiento.</p>
+<section id="identificación-de-duplicados-con-get_dupes" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="identificación-de-duplicados-con-get_dupes"><span class="header-section-number">5.5.1</span> Identificación de duplicados con <code>get_dupes()</code></h3>
+<p>Permite buscar observaciones duplicadas combinando una o más variables clave (ID, DNI, etc):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Identificar registros duplicados según combinación de variables</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">get_dupes</span>(ID) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="estrategias-para-la-depuración-de-duplicados" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="estrategias-para-la-depuración-de-duplicados"><span class="header-section-number">5.5.2</span> Estrategias para la depuración de duplicados</h3>
+<section id="opción-1-conservar-el-registro-deseado-mediante-filtrado-por-grupo" class="level4" data-number="5.5.2.1">
+<h4 data-number="5.5.2.1" class="anchored" data-anchor-id="opción-1-conservar-el-registro-deseado-mediante-filtrado-por-grupo"><span class="header-section-number">5.5.2.1</span> Opción 1: Conservar el registro deseado mediante filtrado por grupo</h4>
+<p>Para mantener únicamente la notificación más antigua dentro de cada grupo duplicado, se combina <code>group_by()</code> con <code>slice_min()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>datos_unicos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(SEXO, FECHA_NACIMIENTO, ID_PROV_INDEC_RESIDENCIA, ID_DEPTO_INDEC_RESIDENCIA) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>(FECHA_NOTIFICACION, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="opción-2-etiquetar-los-duplicados-conservando-la-estructura-original" class="level4" data-number="5.5.2.2">
+<h4 data-number="5.5.2.2" class="anchored" data-anchor-id="opción-2-etiquetar-los-duplicados-conservando-la-estructura-original"><span class="header-section-number">5.5.2.2</span> Opción 2: Etiquetar los duplicados conservando la estructura original</h4>
+<p>En situaciones donde no se deben eliminar filas de inmediato, se puede asignar un identificador único con <code>row_number()</code> y marcar las observaciones duplicadas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Crear un ID de fila</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ID_fila =</span> <span class="fu">row_number</span>())</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Extraer los IDs de las filas duplicadas</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>ids_duplicados <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">get_dupes</span>(SEXO, FECHA_NACIMIENTO, ID_PROV_INDEC_RESIDENCIA, ID_DEPTO_INDEC_RESIDENCIA) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(ID_fila)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Marcar con un indicador las observaciones duplicadas</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">duplicado_flag =</span> <span class="fu">if_else</span>(ID_fila <span class="sc">%in%</span> ids_duplicados, <span class="st">"X"</span>, <span class="cn">NA_character_</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="diagnóstico-y-gestión-de-valores-faltantes-na" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="diagnóstico-y-gestión-de-valores-faltantes-na"><span class="header-section-number">5.6</span> Diagnóstico y gestión de valores faltantes (<code>NA</code>)</h2>
+<p>Los <strong>valores faltantes o perdidos</strong> deben ser inspeccionados y gestionados cuidadosamente.</p>
+<p>En principio, sólo vamos a enfocarnos en como podemos utilizar algunas funciones del lenguaje para detectarlos y contabilizarlos. A partir de su identificación decidiremos que hacer con ellos, dependiendo de su cantidad y extensión, es decir, si los valores faltantes son la mayoría de una variable o la mayoría de una observación o bien si representan la falta de respuesta de una pregunta, con lo cual convenga etiquetarlos.</p>
+<p>Una manera de abordar esta tarea con R base para una variables es hacer la sumatoria de valores <code>NA</code>, usando la función de identificación <code>is.na()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conteo de valores NA en una variable específica</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">cantidad_NA =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(variable)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="manejo-avanzado-de-faltantes-con-naniar" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="manejo-avanzado-de-faltantes-con-naniar"><span class="header-section-number">5.6.1</span> Manejo avanzado de faltantes con <code>{naniar}</code></h3>
+<p>El paquete <strong><code>{naniar}</code></strong> ofrece un conjunto especializado de funciones compatibles con el ecosistema tidyverse para explorar, visualizar y recodificar valores <code>NA</code>.</p>
+<p><strong>Resumen con <code>miss_var_summary()</code></strong></p>
+<p>Proporciona un reporte por variable que detalla la cantidad absoluta de faltantes (<code>n_miss</code>) y su porcentaje respecto al total (<code>pct_miss</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naniar)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">miss_var_summary</span>(datos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Por el lado gráfico, ofrece la función <code>gg_miss_var()</code> que representa la información de la tabla anterior pero a través de un gráfico <em>lollipop</em> horizontal de tipo <strong>ggplot2</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gg_miss_var</span>(datos, </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">show_pct =</span> T) <span class="co"># muestra valores en porcentajes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Visualización de patrones de coocurrencia con <code>gg_miss_upset()</code></strong></p>
+<p>Permite analizar qué variables comparten valores faltantes de manera simultánea en las mismas observaciones mediante gráficos de intersección (UpSet plot):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizar combinaciones frecuentes de NA's excluyendo variables secundarias</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gg_miss_upset</span>(<span class="at">nsets =</span> <span class="dv">10</span>)  <span class="co"># cantidad de variables incluídas</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Funciones de reemplazo y recodificación</strong></p>
+<p><strong>Reemplazar valores específicos por <code>NA</code> (<code>replace_with_na()</code>)</strong></p>
+<p>Utilizado cuando valores numéricos o códigos de error (ej. <code>"00"</code>, <code>-999</code>, <code>"Desconocido"</code>) deben convertirse formalmente en <code>NA</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir el código "00" a NA en la variable de provincia</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">replace_with_na</span>(<span class="at">replace =</span> <span class="fu">list</span>(<span class="at">id_prov_indec_residencia =</span> <span class="st">"00"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Similar al <code>na_if()</code> visto anteriormente.</p>
+<p><strong>Reemplazar <code>NA</code> por etiquetas explícitas (<code>replace_na_with()</code>)</strong></p>
+<p>Utilizado dentro de <code>mutate()</code> para transformar valores ausentes en categorías descriptivas de análisis:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Etiquetar los faltantes de una variable categórica como "Sin dato"</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">motivo_consulta =</span> <span class="fu">replace_na_with</span>(motivo_consulta, <span class="st">"Sin dato"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Similar a <code>replace_na()</code> de la unidad 5.</p>
+<p><strong>Estrategias de eliminación y depuración de datos</strong></p>
+<p>Cuando se decide eliminar las observaciones con valores faltantes, se debe distinguir entre la omisión global y la omisión seleccionada:</p>
+<p><strong>Omisión global con <code>na.omit()</code> (R Base)</strong></p>
+<p>La función <code>na.omit(datos)</code> elimina <em>cualquier fila</em> que contenga al menos un valor <code>NA</code> en cualquiera de sus columnas.</p>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si una variable secundaria contiene un 100% de valores <code>NA</code>, <code>na.omit()</code> eliminará el 100% de los registros del dataset.</p>
+</div>
+</div>
+<p><strong>Omisión selectiva con <code>drop_na()</code> (<code>tidyr</code>)</strong></p>
+<p>Permite descartar observaciones basándose únicamente en variables críticas seleccionadas, preservando el resto de las observaciones:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Eliminar únicamente las filas donde la variable FIS (Fecha de Inicio de Síntomas) sea NA</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>datos_limpios <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(FIS)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="comprobación-y-validación-del-procesamiento-de-datos-data-checking-validation" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="comprobación-y-validación-del-procesamiento-de-datos-data-checking-validation"><span class="header-section-number">5.7</span> Comprobación y validación del procesamiento de datos (<em>Data checking &amp; validation</em>)</h2>
+<p>aborda la <strong>validación formal automatizada</strong> de datos</p>
+<ul>
+<li><strong>Aserciones de integridad:</strong> Implementación de reglas estrictas para garantizar que los datos transformados cumplan con las restricciones lógicas esperadas (ej. edades entre 18 y 99 años, puntuaciones dentro de los rangos válidos de una escala).</li>
+<li><strong>Verificación de puntuación (<em>Scoring Checks</em>):</strong> Validación programática para la suma o promedio de ítems de cuestionarios, verificando que la inversión de ítems (<em>reverse scoring</em>) y los cálculos de subescalas se hayan ejecutado sin distorsionar el dataset.</li>
+<li><strong>Chequeo de respuestas imposibles e inconsistencias cruzadas:</strong> Reglas de validación condicional (ej. si la variable <code>embarazo == TRUE</code>, la variable <code>sexo_biologico</code> debe ser necesariamente <code>"Femenino"</code>).</li>
+<li><strong>Librerías especializadas en R:</strong> Uso de paquetes de aserción como <code>{pointblank}</code> o <code>{assertr}</code> para interrumpir la ejecución del código o generar reportes de auditoría si alguna regla de calidad es violada.</li>
+</ul>
+<section id="auditoría-automatizada-de-datos-con-pointblank" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="auditoría-automatizada-de-datos-con-pointblank"><span class="header-section-number">5.7.1</span> Auditoría automatizada de datos con <code>{pointblank}</code></h3>
+<p>Si bien en el análisis de datos epidemiológico, la exploración inicial con paquetes como <code>{skimr}</code> o <code>{dlookr}</code> nos permite comprender la distribución y detectar anomalías visuales, para garantizar la reproducibilidad y la integridad analítica, es conveniente implementar un enfoque de contratos de datos y aserciones automatizadas.</p>
+<p>La auditoría de datos consiste en definir un conjunto de reglas, límites biológicos y consistencias lógicas que el dataset debe cumplir obligatoriamente. Si un registro viola estas reglas, el flujo de trabajo debe alertar o detenerse inmediatamente, evitando que los errores en los datos crudos se propaguen silenciosamente hacia los modelos estadísticos o los reportes oficiales.</p>
+<ol type="1">
+<li>Extracción de Contenidos: Auditoría de Datos con {assertr} y {pointblank} Mientras que los paquetes de diagnóstico exploratorio tradicionales como skimr o dlookr permiten inspeccionar libremente la estructura de los datos12, las librerías de auditoría introducen el concepto de aserciones lógicas y validación automatizada de contratos de datos. Esto asegura que las transformaciones no introduzcan errores silenciosos y que los datos cumplan con las reglas de negocio antes y después del procesamiento.A. Paquete {assertr} (Validación en línea dentro de tuberías)El paquete {assertr} está diseñado para integrarse directamente dentro de flujos de trabajo de tidyverse (utilizando el operador pipe |&gt; o %&gt;%). Su objetivo principal es interrumpir la ejecución o emitir advertencias si los datos no cumplen con condiciones estrictas.Sintaxis en tuberías: Permite insertar chequeos lógicos entre pasos de transformación.Funciones principales:verify(): Evalúa expresiones lógicas globales sobre el conjunto de datos (ej. verificar que la columna edad exista y no tenga valores negativos).assert(): Aplica un predicado a una o más columnas individuales (ej. verificar que sexo contenga únicamente las categorías “M”, “F”, “Otro”).insist(): Evalúa desviaciones estadísticas respecto a la distribución general (ej. detectar registros que excedan <span class="math inline">\(n\)</span> desviaciones estándar mediante within_n_sds()).has_all_names(): Confirma que la tabla entrante contenga todas las variables requeridas en el diccionario de datos.B. Paquete {pointblank} (Gobernanza y Reportes de Calidad)El paquete {pointblank} ofrece un marco formal para el monitoreo, auditoría y certificación de la calidad de los datos (Data Quality Assessment).Agente de Validación (create_agent()): Permite construir una batería modular de comprobaciones sobre un dataframe.Funciones de regla comunes:col_vals_between(): Garatiza que los valores numéricos se mantengan dentro de rangos biológicamente o metodológicamente posibles (ej. presión arterial o edad entre 0 y 120).col_vals_in_set(): Verifica que las variables categóricas contengan exclusivamente valores del diccionario.col_vals_not_null(): Asegura que no existan valores NA en variables críticas obligatorias.col_is_date(), col_is_numeric(): Valida la coerción de tipos de datos.Generación de Reportes e Informes: Produce paneles HTML interactivos con semáforos de aprobación/falla, cálculo de tasas de error y resúmenes ejecutivos que pueden adjuntarse a la documentación reproducible del proyecto o Quarto.2. Propuesta de Incorporación al Temario Original de Depuración de DatosEn el plan de depuración original de 10 pasos propuesto en la materia3 y en la Unidad 3: Exploración, diagnóstico y limpieza de datos45, el trabajo se estructura en una secuencia que va desde los datos crudos hasta los datos limpios56.Las librerías de auditoría pueden integrarse de manera estratégica en dos momentos clave del flujo de trabajo:[DATOS CRUDOS] │ ▼</li>
+<li>Importación</li>
+<li>Exploración (skimr / dlookr)</li>
+<li>PASO NUEVO: Auditoría de Entrada (assertr) ──► ¿Cumple el contrato inicial? (Si falla, se detiene) │ ▼</li>
+<li>Desduplicación, anonimización y renombrado</li>
+<li>Transformaciones y depuración (dplyr / tidyr)</li>
+<li>Manejo de missing (naniar) │ ▼</li>
+<li>PASO NUEVO: Auditoría de Salida (pointblank) ──► Verificación de los 7 Criterios de Calidad │ ▼ [DATOS LIMPIOS / ANALÍTICOS EXPORTADOS] Inserción detallada dentro del plan de 10 pasos:Auditoría de Entrada (Sanity Check en el Paso 6 - Diagnóstico):Objetivo: “Fallar rápido” (fail fast). Antes de modificar los datos con dplyr, se ejecuta {assertr} para verificar que el archivo crudo importado mantenga la estructura requerida, las variables clave no sean nulas y los valores numéricos no contengan anomalías estructurales severas.Auditoría de Salida y Certificación (Previo al Paso 10 - Exportación):Objetivo: Verificar y auditar los 7 Criterios de Calidad (Completo, Válido, Preciso, Coherente, Anonimizado, Interpretable y Analizable)7. Antes de guardar los datos analíticos finales6, se aplica un agente de {pointblank} para verificar formalmente que no hayan quedado valores NA no deseados, que los rangos sigan siendo coherentes y que la tabla sea apta para el análisis o publicación.Estructura sugerida para agregar al programa/temario:Unidad 3.B: Auditoría Automatizada y Control de Calidad de Datos1. Introducción a la Auditoría de Datos:Diferencias entre exploración de datos (skimr/dlookr) y comprobación automatizada de contratos de datos.El concepto de “aserciones” (assertions) y el principio de “fallar temprano” (fail-fast).2. Comprobación en línea con {assertr}:Verificación de rangos y valores esperados con verify() y assert().Detección de valores imposibles en tuberías de dplyr.3. Gobernanza y certificación con {pointblank}:Creación de agentes de validación (create_agent()).Definición de reglas formales sobre columnas (col_vals_between(), col_vals_in_set(), col_vals_not_null()).Generación de reportes de calidad e integración en documentos reproducibles (Quarto / R Markdown).</li>
+</ol>
+</section>
+</section>
+<section id="resumen-de-buenas-prácticas-en-limpieza-de-datos" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="resumen-de-buenas-prácticas-en-limpieza-de-datos"><span class="header-section-number">5.8</span> Resumen de Buenas Prácticas en Limpieza de Datos</h2>
+<ol type="1">
+<li><strong>Inspección dimensional inicial:</strong> Confirmar filas, columnas y tipos de variables importados frente al diccionario de datos.</li>
+<li><strong>Coerción oportuna:</strong> Convertir cadenas de texto a factores o fechas tempranamente en el flujo de trabajo.</li>
+<li><strong>Control riguroso de duplicados:</strong> Identificar registros repetidos con <code>janitor::get_dupes()</code> y definir una regla clara de resolución (<code>slice_min()</code>, <code>slice_max()</code> o marcado condicional).</li>
+<li><strong>Tratamiento diferencial de <code>NA</code>:</strong> Diferenciar entre faltantes informativos (recodificar a <code>"Sin dato"</code>) y aleatorios (evaluar omisión selectiva con <code>drop_na()</code> o imputación).</li>
+<li><strong>Reproducibilidad:</strong> Mantener todas las transformaciones dentro de scripts ordenados utilizando tuberías (<code>|&gt;</code>), sin alterar los archivos de datos crudos originales.</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/datos-ine\.github\.io\/introR_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./unidad4.html" class="pagination-link" aria-label="Tratamiento de datos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tratamiento de datos</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Introducción al lenguaje R para epidemiología fue escrito por Christian Ballejo - INE Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Este libro fue generado por <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

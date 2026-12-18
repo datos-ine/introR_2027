@@ -331,23 +331,179 @@ ciudades_expandidas <- fct_expand(ciudades_agrupadas, "CABA", "La Plata")
 
 levels(ciudades_expandidas)
 ```
-## Valores perdidos
+## Valores ausentes o perdidos
 
-Caracteristicas de los NA
+En el lenguaje R, los datos ausentes se representan con un valor especial: `NA` (del inglés Not Available). Un `NA` no es un número, ni un caracter, ni una celda vacía: es una marca que indica que en esa posición debería haber un dato, pero no lo tenemos. Puede ser que la persona no respondió una pregunta o esta sea condicional a una respuesta anterior, que el resultado de laboratorio no se cargó o que el valor nunca se midió.
 
-uso de na.rm = 
+Técnicamente, `NA` es una constante lógica que R adapta al tipo de dato del vector que lo contiene. Por eso podemos tener `NA` dentro de un vector de cualquier tipo (numérico, de fecha o de factores:
 
-NA explicitos e implicitos  (tidyr::complete())
+Es importante distinguir `NA` de otros valores que a veces se confunden con él. No es lo mismo que 0 (que es un dato real), que un texto vacío "" ni que la palabra "NA" escrita como texto. Tampoco es lo mismo que otros terminos reservados por el lenguaje como `NaN` (Not a Number), que surge de operaciones matemáticas indefinidas como 0/0, ni que `NULL`, que representa la ausencia de un objeto y no la ausencia de un dato dentro de un vector.
 
-coalesce()
+**El `NA` es “pegajoso”**
 
-na_if()
+La lógica detrás de `NA` representa un valor desconocido, y cualquier operación con un valor desconocido da como resultado algo también desconocido. Si no sabemos cuánto vale x, no podemos saber cuánto vale x + 10:
+
+```{r}
+NA + 10
+
+valores <- c(34, 51, NA, 28)
+
+mean(valores)
+```
+
+Este comportamiento suele llamarse efecto pegajoso (o “contagioso”) del `NA`. Basta con que haya un solo valor ausente en un vector para que el resultado de la operación sea `NA`. Aunque tengamos 9.999 edades registradas y falte una sola, R no va a calcular el promedio *“con lo que hay”*, porque no puede asumir por nosotros qué hacer con el dato faltante.
+
+Esto no es un error de R, sino una decisión de diseño que busca que los datos ausentes nunca pasen inadvertidos. Si el resultado fuera un número, podríamos no darnos cuenta de que el cálculo se hizo sobre una parte de los datos.
+
+**El argumento na.rm**
+
+Todas las funciones de resumen (`mean()`, `sum()`, `median()`, `quantile()`, entre otras) tienen un argumento llamado `na.rm` (*NA remove*). Por defecto vale `FALSE`, y por eso devuelven `NA` si encuentran algún valor ausente. Al activarlo con `na.rm = TRUE`, le indicamos a la función que excluya los `NA` antes de calcular.
+
+```{r}
+mean(valores, na.rm = TRUE)
+```
+Conviene tener presente que activar `na.rm = TRUE` es una decisión analítica, no un trámite para *“hacer que funcione”*. Al hacerlo estamos asumiendo que podemos trabajar solo con los casos que tienen dato (lo que se conoce como análisis de casos completos), y eso puede o no ser razonable según por qué faltan los datos, cuantos son los que faltan y no caer en un probable sesgo de selección. Por eso, antes de silenciar los `NA`, es buena práctica preguntarse cuántos son y por qué están ausentes, algo que veremos en las próximas unidades.
+
+### `NA` explícitos que representan valores conocidos
+
+Cuando el valor `NA` es conocido por nosotros debemos modificarlo incorporando la etiqeta o valor correspondiente. 
+
+Para el caso de ser numérico y valer 0, por ejemplo, aplicamos la función `coalesce()`para reemplazarlo.
+
+```{r}
+valores
+coalesce(valores, 0)
+```
+Si el tipo de datos es otro el paquete `{tidyr}` tiene la función `replace_na()` que permite reemplazar  `NA`s por valores específicos.
+
+```{r}
+datos <- tibble(x = c(1, 2, NA), 
+                y = c("a", NA, "b"))
+
+datos
+
+# dentro de un mutate()
+datos |> 
+  mutate(y = replace_na(y, "S/D")) 
+
+# directamente listando los cambios
+datos |> 
+  replace_na(list(x = 0, y = "S/D"))
+```
+A veces nos encontraremos con el problema opuesto, donde un valor concreto representa en realidad un valor faltante. Esto suele ocurrir con datos generados por otros softwares que no disponen de una forma adecuada de representar valores faltantes, por lo que suelen usar un valor especial como 999. Si es posible, conviene gestionar esto al leer los datos usando el argumento `na` de la familia de funciones de lectura de `{readr}`, como por ejemplo `read_csv2(path, na = "999")`. Otra forma es mediante `na_if()` de `{dplyr}`:
+
+```{r}
+x <- c(1, 7, 10, 17, 999)
+na_if(x, 999)
+```
+
+También se pueden usar las funciones `replace_values()` y `replace_when()` vistas en la unidad anterior y otras que mostraremos mas adelante.
+
+### Valores faltantes implicitos
+
+Hasta ahora hemos hablado de valores ausentes que faltan explícitamente, es decir, que se muestran como `NA` en los datos. Pero los valores faltantes también pueden faltar implícitamente, si una fila completa de datos simplemente no está presente. Ilustremos la diferencia con datos resumidos de vigilancia epidemiológica:
+
+```{r}
+vigilancia <- tibble(
+  aepi  = c(2025, 2025, 2025, 2025, 2026, 2026, 2026),
+  sepi   = c(   1,    2,    3,    4,    2,    3,    4),
+  casos = c(10, 5, 8,   21, NA, 9, 12)
+)
+
+vigilancia
+```
+
+Esta tabla de datos tiene dos observaciones ausentes. El conteo de casos de la semana epidemiológica 2 de 2026 falta explícitamente, ya que su valor es `NA`. Los casos de la semana 1 de 2026 faltan implícitamente, porque simplemente no aparece en el conjunto de datos. 
+
+Si necesitamos que estas ausencias implícitas se conviertan en explicitas podemos utilizar la función `complete()` de `{tidyr}`.
+
+```{r}
+vigilancia |>
+  complete(aepi, sepi)
+```
+### ¿Por qué importan los datos faltantes?
+
+Cuando trabajamos con datos reales, los valores faltantes, son más que un inconveniente técnico y lo que hagamos con ellos representan decisiones analíticas con consecuencias concretas sobre la validez de las estimaciones. Ignorarlos o tratarlos de forma descuidada puede introducir sesgo de selección, alterar la representatividad de la muestra e implicar supuestos implícitos sobre el proceso que generó los datos.
+
+Por eso, antes de continuar con el análisis, modelar o graficar, es indispensable entender qué está pasando con estas "ausencias". Tratar los `NA` no es simplemente “rellenar huecos” u omitirlos sino preguntarse qué dicen esos huecos sobre el proceso que produjo los datos, es decir, si existe un mecanismo de ausencia subyacente.
+
+## Contexto para la toma de decisiones
+
+Antes de definir cómo proceder frente a valores ausentes, es necesario contextualizar cada caso y preguntarse por qué esa información no está presente en la tabla de datos.
+
+Un dato aislado rara vez es interpretable por sí mismo, su sentido suele estar anclado en el proceso de recolección y registro. En este punto, los metadatos asociados a la tabla de datos (por ejemplo, el diccionario de datos) resultan fundamentales, ya que permiten evaluar si la ausencia responde a errores de medición o carga —lo que podría justificar su corrección o exclusión, siempre debidamente documentada— o si, por el contrario, es inherente al fenómeno en estudio, en cuyo caso eliminarla implicaría perder información relevante.
+
+La mejor solución para el manejo de datos ausentes es prevenir su aparición. Esto supone fortalecer los procesos de recolección y carga de datos, minimizando la pérdida de información desde el origen.
+
+Sin embargo, en la práctica, con frecuencia no es posible recuperar los datos faltantes. En esos escenarios, nuestro rol como analista consiste en procesar la información disponible y explicitar de manera transparente qué decisiones se adoptaron frente a los valores ausentes y
+bajo que supuestos.
+
+## Mecanismos de ausencia
+
+Técnicamente se reconocen tres tipos de mecanismo, con implicancias muy distintas para el análisis:
+
+**MCAR — Missing Completely at Random** (ausencia completamente aleatoria)
+
+La probabilidad de que un dato falte no depende ni de las variables observadas ni del valor ausente en sí. El mecanismo es independiente de todo lo demás. Bajo MCAR, eliminar casos con datos faltantes no introduce sesgo en las estimaciones (medias, coeficientes de regresión,
+etc.), aunque sí reduce el tamaño muestral y la potencia estadística. En la práctica, asumir MCAR es cómodo pero raramente justificado con datos reales.
+
+**MAR — Missing at Random** (ausencia dependiente de lo observado)
+
+La ausencia depende de las variables observadas, pero no del valor que falta, una vez que se condiciona en esas variables. En este caso, ignorar el patrón de ausencia y eliminar filas puede introducir sesgo, ya que la estructura de covariables estará desbalanceada entre los casos observados y los ausentes.
+
+Supongamos, por ejemplo, que tenemos la variable *nivel de colesterol* con valores faltantes y la edad de la persona que está completa. Existe un escenario posible de mecanismo que puede explicarse en que las personas más jóvenes tienen menos probabilidad de hacerse un análisis y
+ello explica los NA en colesterol.
+
+Entonces en MAR, los datos no están simplemente “faltando al azar” en sentido coloquial, sino “al azar condicionalmente a lo observado”.
+
+**MNAR — Missing Not at Random** (ausencia dependiente del valor faltante)
+
+La ausencia depende del propio valor no observado. Es el caso más problemático: no se resuelve con técnicas estándar de imputación.
+Requiere modelos explícitos del mecanismo de no respuesta, análisis de sensibilidad o información externa.
+
+Un ejemplo para esta situación la tenemos en suponer un estudio poblacional sobre el consumo de alcohol y que parte de los participantes no responda a la pregunta. Es plausible que las personas con consumos más altos tengan mayor probabilidad de no responder (por estigma,
+deseabilidad social o temor a consecuencias).
+
+## Los NA también son información
+
+El patrón de ausencia puede ser en sí mismo predictivo. En epidemiología, por ejemplo, el hecho de que un dato no esté registrado rara vez es fortuito y suele ser una señal sistemática asociada a características del paciente, del sistema de registro o del contexto clínico. Crear un indicador binario de “dato faltante” puede capturar mecanismos de comportamiento relevantes como la no respuesta, el abandono o la ocultación deliberada:
+
+```{r, echo=T, eval=F}
+datos <- datos |> mutate(edad_na = is.na(edad))
+```
+
+Este indicador (`TRUE` / `FALSE`) no reemplaza la imputación, pero puede ser útil como
+variable adicional en modelos o para explorar el mecanismo de ausencia.
+
+## El error más común: eliminar filas con al menos un NA
+
+La eliminación masiva de observaciones con datos ausentes es una forma de sesgo de selección.
+
+Cuando una tabla tiene muchos `NA`, eliminar todas las filas incompletas equivale a redefinir silenciosamente la población de estudio: ya no se trabaja con *“todos los individuos”*, sino con *“los individuos con datos completos”*.
+
+Si la completitud de los datos está asociada a variables relevantes, la muestra resultante deja de representar a la población objetivo, y el modelo puede ajustarse a una subpoblación diferente.
+
+Las consecuencias concretas son: alteración de la composición de la muestra, distorsión de las asociaciones estimadas y sesgo en medidas de interés como OR o RR.
+
+Por ejemplo, si los pacientes más graves tienen mayor cantidad de datos ausentes y se los elimina del análisis, se subestima el riesgo real en la población.
+
+## Limitaciones de la imputación simple
+
+Un método frecuente consiste en reemplazar los `NA` por un valor resumen de la distribución (media o mediana). Sin embargo, la imputación con la media no es “gratuita” sino que modifica la estructura de los datos de manera que reduce artificialmente la variabilidad, debilita las
+correlaciones entre variables, sesga los coeficientes estimados y genera intervalos de confianza artificialmente estrechos.
+
+En definitiva, se introducen observaciones deterministas que nunca existieron.
+
+## Métodos avanzados
+
+La imputación avanzada es un campo extenso que excede los objetivos de esta cursada, pero mencionaremos su existencia. Las técnicas más utilizadas son:
+
+- Imputación múltiple (paquetes de R mice, Amelia): genera varias   versiones del conjunto de datos con distintas imputaciones plausibles   y combina los resultados mediante reglas estadísticas formales, produciendo estimaciones que incorporan la incertidumbre sobre los  valores faltantes.
+
+- Modelos bayesianos: permiten incorporar esa incertidumbre de forma natural dentro del propio modelo de análisis.
+
+- Machine learning: algunos algoritmos (como los basados en árboles -random forest-) manejan NA de forma nativa o mediante imputación por proximidad entre observaciones similares.
+
+Estos métodos no eliminan la necesidad de reflexionar sobre el mecanismo de ausencia (lo hacen más explícito) y, en algunos casos, permiten modelarlo directamente. Ninguno de ellos es una solución automática y todos requieren decisiones informadas sobre el contexto y los datos.
 
 
-
-
-##  Resumen de practicas recomendadas
-
-1. **Fechas:** Utilizar siempre el formato estándar ISO-8601 (`YYYY-MM-DD`) y las funciones de `{lubridate}` para evitar errores derivados de configuraciones regionales del sistema operativo.
-2. **Cadenas de Texto:** Aplicar `str_trim()` y `str_to_upper()`/`str_to_lower()` en la fase inicial de limpieza para homogeneizar códigos e identificadores de texto.
-3. **Factores:** Asegurar que las variables cualitativas utilizadas en tablas cruzadas o modelos estadísticos estén coercionadas a factores y con el nivel de referencia explícitamente configurado mediante `fct_relevel()`.

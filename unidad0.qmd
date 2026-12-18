@@ -43,9 +43,9 @@ Publicados en 2016 (*Wilkinson et al.*), los principios **FAIR** establecen las 
 
 ## Naturaleza y construcción de los datos en epidemiología
 
-En epidemiología, un dato **no es el fenómeno real en sí**, sino una **representación parcial, operacionalizada y situada** del proceso salud-enfermedad-atención.
+En epidemiología, un dato no es el fenómeno real en sí, sino una representación parcial, operacionalizada y situada del proceso salud-enfermedad-atención.
 
-Cualquier conjunto o base de datos es el resultado de una secuencia continua de **decisiones conceptuales, metodológicas, técnicas e institucionales**, que puede representarse esquemáticamente como:
+Cualquier conjunto o base de datos es el resultado de una secuencia continua de decisiones conceptuales, metodológicas, técnicas e institucionales, que puede representarse esquemáticamente como:
 
 ```{r, echo=F,  fig.align='center'}
 knitr::include_graphics("images/00/proceso_dato.png")
@@ -225,7 +225,26 @@ La reproducibilidad requiere estandarizar el proceso de limpieza antes de inicia
 
 ## Guía de estilo y buenas prácticas de organización
 
-### Estructura de directorios de proyecto
+### Estructura de proyectos
+
+**Un proyecto = una carpeta**
+
+Todo lo necesario para comprender y reproducir un proyecto debería estar dentro de una sola carpeta. Esta carpeta se puede mover a cualquier lugar de la computadora, comprimir y compartir, o subir a repositorios como GitHub y debe seguir funcionando.
+
+**Archivos según función**
+
+La función de los archivos determina su correcta ubicación, por ejemplo:
+
+
+|Rol |Lo que contiene |¿Se puede regenerar?|
+|:---|:---------------|:---------------------------------|
+|Datos sin procesar (brutos)	|Datos tal como fueron recolectados o recibidos	|No. Debe conservarse|
+|Código	| Scripts que leen, procesan y analizan los datos |No. Importante las copias de seguridad| 
+|Datos procesados	|Datos limpios creados por código	|Si, volviendo a ejecutar el código.
+|Salidas	|Gráficos, tablas y resultados creados mediante código.	|Sí, volviendo a ejecutar el código.|
+|Documentos	|Documentación, diccionario de datos, manuscritos, etc	|No|
+
+
 
 Una estructura clara de carpetas evita la pérdida de archivos y facilita la colaboración. Se recomienda utilizar prefijos numéricos para mantener el orden lógico de las fases:
 
@@ -285,6 +304,77 @@ El nombre de un archivo debe ser suficiente para comprender su contenido y versi
 - **Interpretable:** Inclusión de metadatos, etiquetas de variables y diccionarios accesibles.  
 - **Analizable:** Estructura rectangular ordenada (*Tidy Data*: filas = observaciones, columnas = variables).
 
+## Pensar los datos
+
+Nuestros datos pueden provenir de diferentes fuentes primarias o secundarias y van a ser registrados en archivos digitales pero antes de proceder con su lectura y proceso debemos tener en claro como se organiza su información.
+
+Para responder a esto es aconsejable poder responder a los siguientes items:
+
+- ¿Cuál es la unidad de análisis? ¿Que registros tengo en cada observación?
+- ¿Cuales son las variables? ¿Puedo responder a la pregunta de investigación con ellas?
+- ¿El diseño de la tabla o tablas de datos responde a mi tipo de estudio planteado?
+- La muestra que tengo en esos datos, ¿fue obtenida por métodos que garanticen la representativdad de la población objetivo?
+- ¿Cuál es el identificador de los datos?
+- ¿Cómo se organiza la información? (nominal, longitudinal, agregada) 
+- ¿Las observaciones son independientes o tienen estructura? (jerárquica, anidada, datos repetidos, etc)
+- ¿Tengo más de una tabla? ¿Cómo se relacionan? ¿Cuáles son las claves primarias/foráneas?`
+
+### Datos nominales (individuales)
+
+Son datos en los que cada registro corresponde a una unidad de observación individual, como una persona, paciente, animal, evento o establecimiento.
+
+**Características principales:**
+
+- Cada fila de la base de datos representa una unidad de observación.
+- Cada columna representa una variable o atributo de esa unidad.
+- Permiten identificar y caracterizar individualmente a cada unidad de análisis.
+- Pueden incluir identificadores únicos (DNI, número de historia clínica, código de caso, etc.) que permiten vincular registros provenientes de distintas fuentes. 
+- Permiten realizar análisis a nivel individual
+- Requieren especial atención a la confidencialidad, anonimización y protección de datos personales.
+- Pueden ser datos individuales sin repetición o datos individuales con eventos repetidos (vigilancia de eventos).
+- Suelen ser producto de estudios transversales, casos y controles, registro basal de cohortes, registros de mortalidad, vigilancia, entre otros.
+
+**Ejemplo:** una tabla de datos de casos notificados de dengue, donde cada fila corresponde a una persona notificada y las columnas contienen edad, sexo, fecha de inicio de síntomas, localidad de residencia, resultado de laboratorio, etc. Esta situación permite eventos repetidos que habrá que abordar luego en el análisis.
+
+::: {.callout-tip}
+## Aclaración
+
+Cuando la unidad de registro es un evento, una misma persona puede aportar múltiples observaciones. Si bien cada evento constituye un registro independiente desde el punto de vista administrativo, las observaciones pueden presentar dependencia estadística al corresponder a una misma persona. Por ello, es importante conservar identificadores individuales que permitan reconocer registros repetidos y contemplar esta estructura en el diseño del análisis.
+:::
+
+
+### Datos longitudinales / repetidos
+
+Son datos que contienen múltiples registros correspondientes a una misma unidad de observación, obtenidos en diferentes momentos del tiempo o en distintas instancias de seguimiento.
+
+**Características principales:**
+
+- Una misma unidad de observación puede aparecer en varias filas de la base de datos.
+- Cada registro representa una medición, consulta, visita, control o evento asociado a esa unidad.
+- Requieren un identificador que permita reconocer y vincular los distintos registros de una misma unidad. Cuidado con la confidencialidad, anonimización y protección de datos personales.
+- Incorporan una variable temporal (fecha, período, número de visita, etc.) que permite ordenar cronológicamente las observaciones.
+- Permiten estudiar cambios, evolución, tendencias y trayectorias individuales a lo largo del tiempo.
+- Es importante distinguir entre la cantidad de registros y la cantidad de unidades de observación, ya que no necesariamente coinciden.
+- Suelen ser producto de estudios longitudinales (cohortes y experimentales).
+
+**Ejemplo:** una base de datos de seguimiento de pacientes con hipertensión, donde cada paciente puede tener múltiples registros correspondientes a sus controles de presión arterial.
+
+### Datos agregados
+
+Son datos que resumen información correspondiente a un conjunto de unidades de observación, agrupadas según determinados criterios, como territorio, período de tiempo, edad, sexo u otras características.
+
+**Características principales:**
+
+- Cada fila representa un grupo, conjunto o unidad territorial-temporal, y no necesariamente una persona o evento individual.
+- Los valores de las variables suelen ser recuentos, proporciones, tasas, promedios u otros indicadores resumidos.
+- La información puede estar agrupada por jurisdicción, establecimiento, semana epidemiológica, grupo etario, etc.
+- Permiten describir y comparar patrones epidemiológicos entre grupos o territorios.
+- Generalmente no permiten recuperar las características individuales de las unidades que componen cada grupo.
+- Pueden presentar limitaciones para realizar análisis individuales y están sujetos a posibles sesgos de interpretación, como la falacia ecológica.
+- Suelen ser producto de estudios ecológicos.
+
+**Ejemplo:** una base de datos de notificaciones de dengue por departamento y semana epidemiológica, donde cada fila representa el número de casos registrados en una determinada unidad territorial y temporal.
+
 ## Formatos de archivos
 
 Si el proyecto de datos esta vinculado a la recolección propia, es decir a una fuente primaria de información, es recomendable que el/los archivo/s sea alguno de los formatos abiertos de texto plano con separadores. Estos archivos son universales, conocidos como valores separados por coma (csv), que utilizan separadores clásicos como (,) coma, (;) punto y coma, (tab) tabulaciones u otro símbolo a elección (por ejemplo, los archivos de la ENFR tienen la (\|) barra vertical como separador de columnas).
@@ -299,6 +389,7 @@ Si los datos fueron procesados previamente por algun software estadístico puede
 
 También podemos encontrar archivos `.json` (acrónimo de [JavaScript Object Notation](https://es.wikipedia.org/wiki/JSON), 'notación de objeto de JavaScript') que es un formato abierto de texto sencillo o `.xml`(del inglés [e**X**tensible **M**arkup **L**anguage](https://es.wikipedia.org/wiki/Extensible_Markup_Language), traducido como 'Lenguaje de Marcas Extensible').
 
+Actualmente, para situaciones de archivos muy grandes se puede usar el formato **Parquet - Apache Arrow** que optimiza el espacio mediante compresión y apertura perezosa. 
 
 ## Software y herramientas de análisis estadístico
 

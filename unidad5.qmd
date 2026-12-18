@@ -1,0 +1,331 @@
+# Exploración, diagnóstico y depuración de datos
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+source("_comun.R")
+library(tidyverse)
+```
+
+## Introducción al preprocesamiento de datos
+
+El preprocesamiento o preparación de datos es la etapa del flujo analítico que precede al análisis estadístico y modelado propiamente dicho. Su objetivo principal es acondicionar los datos crudos (*raw data*) para convertirlos en un conjunto estructurado, limpio y confiable.
+
+En la práctica del análisis de datos, las tareas de limpieza y diagnóstico suelen requerir entre un **70% y un 80% del tiempo total del proyecto**.
+
+Los datos del mundo real generalmente no llegan listos para el análisis:
+
+- Arriban dispersos en múltiples archivos y formatos incomodísimos.
+- Presentan etiquetas inconsistentes, valores faltantes, respuestas imposibles o participantes que deben ser excluidos.
+- La preparación de datos suele consumir la mayor parte del tiempo de un proyecto de investigación. Los errores cometidos en esta fase se propagan directamente a las conclusiones finales.
+
+
+### Flujo de trabajo estándar:
+
+$$\text{Datos Crudos} \longrightarrow \text{Exploración} \longrightarrow \text{Diagnóstico} \longrightarrow \text{Transformaciones / Depuración} \longrightarrow \text{Datos Limpios}$$
+
+## Nombre de variables
+
+janitor clean_names()
+
+## Exploración y diagnóstico estructural
+
+Antes de aplicar cualquier técnica analítica, es fundamental conocer la **dimensión** y la **estructura** del dataframe:
+
+- **Dimensión:** Definida por el número de observaciones (filas) y el número de variables (columnas).
+- **Estructura:** La forma en que se organizan las variables, sus tipos de datos subyacentes y sus categorías o rangos de valores.
+
+### Verificación y coerción de tipos de datos (R Base)
+
+Es necesario contrastar la estructura importada contra el **diccionario de datos** para asegurar que cada columna posea el tipo de dato correcto.
+
+R base provee funciones de **comprobación** (`is.*()`) y de **coerción** (`as.*()`):
+
+| Tipo de Dato | Comprobación | Coerción |
+| :--- | :--- | :--- |
+| **Character** (texto) | `is.character()` | `as.character()` |
+| **Numeric** (real / continuo) | `is.numeric()` | `as.numeric()` |
+| **Integer** (entero) | `is.integer()` | `as.integer()` |
+| **Double** (doble precisión) | `is.double()` | `as.double()` |
+| **Factor** (categórico con niveles) | `is.factor()` | `as.factor()` |
+| **Logical** (lógico / booleano) | `is.logical()` | `as.logical()` |
+| **NA** (faltante) | `is.na()` | `as.na()` |
+
+**Ejemplo de coerción a factor:**
+
+```{r}
+# Coerción de un vector de texto a factor
+sexo <- c("mujer", "varon", "varon", "mujer", "mujer")
+
+sexo <- as.factor(sexo)
+
+# Verificación del tipo y consulta de niveles
+is.factor(sexo) 
+levels(sexo)    
+```
+
+## Diagnóstico automático con paquetes especializados
+
+Para agilizar la inspección de datasets de gran escala, el ecosistema de R cuenta con librerías diseñadas para realizar diagnósticos automatizados y compatibles con *tidyverse*.
+
+### Paquete `{skimr}`
+
+El paquete `{skimr}` ofrece la función `skim()`, la cual genera un resumen rápido e integral del dataset separado por tipos de variables.
+
+```r
+library(skimr)
+
+# Diagnóstico completo de la tabla de datos
+skim(datos)
+```
+
+#### Características de la salida de `skim()`:
+1. **Resumen general:** Muestra la cantidad total de filas, columnas y la frecuencia de tipos de variables.
+2. **Estadísticas univariadas por tipo:**
+   * **Variables numéricas:** Calcula media, desviación estándar, percentiles ($p_0, p_{25}, p_{50}, p_{75}, p_{100}$) e incluye un mini-histograma gráfico.
+   * **Variables categóricas/lógicas:** Informa conteos de valores faltantes (`n_missing`), tasa de completitud (`complete_rate`) y niveles únicos.
+
+### Paquete `{dlookr}`
+
+El paquete `{dlookr}` proporciona herramientas integrales para la evaluación de la calidad de datos, detección de valores faltantes y valores atípicos (*outliers*). Se autodefine como una *"colección de herramientas que permiten el diagnóstico, la exploración y la transformación de datos"*.
+
+**Diagnóstico de variables con `diagnose()`**
+
+Devuelve una tabla detallada con el tipo de dato, recuento de faltantes, porcentaje de faltantes, recuento de valores únicos y la tasa de unicidad (*unique_rate*):
+
+```r
+library(dlookr)
+library(dplyr)
+
+# Diagnóstico general filtrado para variables con datos faltantes
+diagnose(datos) |>
+  select(!starts_with("unique")) |>
+  filter(missing_count > 0) |>
+  arrange(desc(missing_count))
+```
+
+Con este prefijo `diagnose_` hay un par de funciones según se trate de variables categóricas o numéricas.
+
+`diagnose_category()` filtra y analiza variables tipo caracter, factor y factor ordenado, mostrando información de cada categoría en cada variable (N, frecuencia, proporción y ranking).
+
+`diagnose_numeric()` trabaja con variables numéricas y de fecha, calculando mínimo, primer cuartil, media, mediana, tercer cuartil, máximo, la cantidad de ceros, la cantidad de números negativos y la cantidad de datos atípicos.
+
+Además hay una función específica para los valores atípicos de variables numéricas. `diagnose_outlier()` muestra el conteo y la proporción de estos datos outlier, su media y la media de los datos con y sin tener en cuenta los valores atípicos detectados.
+
+**Detección gráfica de valores atípicos con `plot_outlier()`**
+
+Evalúa y visualiza el impacto de los valores atípicos en variables numéricas mediante diagramas de caja (*boxplots*) e histogramas comparativos (con y sin *outliers*).
+
+```r
+# Visualización de outliers para una variable específica
+datos |>
+  plot_outlier(edad)
+```
+
+**Valores `NA`**
+
+El paquete tiene dos funciones que útiles que trabajan con valores `NA`. `find_na()` encuentra el porcentaje de valores faltantes que contiene cada variable en un dataframe.
+
+```r
+# Visualización de NA en dataframe
+datos |>
+  find_na(rate = T)
+```
+La otra función es `plot_pareto_na()` que grafica un Pareto chart de valores ausentes en el dataset.
+
+
+
+## Detección y manejo de registros duplicados 
+
+La duplicación de registros es uno de los errores más comunes en bases de datos crudas. El paquete **`{janitor}`** facilita su identificación y tratamiento.
+
+### Identificación de duplicados con `get_dupes()`
+
+Permite buscar observaciones duplicadas combinando una o más variables clave (ID, DNI, etc):
+
+```r
+library(janitor)
+
+# Identificar registros duplicados según combinación de variables
+datos |>
+  get_dupes(ID) 
+```
+
+### Estrategias para la depuración de duplicados
+
+#### Opción 1: Conservar el registro deseado mediante filtrado por grupo
+Para mantener únicamente la notificación más antigua dentro de cada grupo duplicado, se combina `group_by()` con `slice_min()`:
+
+```r
+datos_unicos <- datos |>
+  group_by(SEXO, FECHA_NACIMIENTO, ID_PROV_INDEC_RESIDENCIA, ID_DEPTO_INDEC_RESIDENCIA) |>
+  slice_min(FECHA_NOTIFICACION, with_ties = FALSE) |>
+  ungroup()
+```
+
+#### Opción 2: Etiquetar los duplicados conservando la estructura original
+En situaciones donde no se deben eliminar filas de inmediato, se puede asignar un identificador único con `row_number()` y marcar las observaciones duplicadas:
+
+```r
+# 1. Crear un ID de fila
+datos <- datos |>
+  mutate(ID_fila = row_number())
+
+# 2. Extraer los IDs de las filas duplicadas
+ids_duplicados <- datos |>
+  get_dupes(SEXO, FECHA_NACIMIENTO, ID_PROV_INDEC_RESIDENCIA, ID_DEPTO_INDEC_RESIDENCIA) |>
+  pull(ID_fila)
+
+# 3. Marcar con un indicador las observaciones duplicadas
+datos <- datos |>
+  mutate(duplicado_flag = if_else(ID_fila %in% ids_duplicados, "X", NA_character_))
+```
+
+
+## Diagnóstico y gestión de valores faltantes (`NA`)
+
+Los **valores faltantes o perdidos** deben ser inspeccionados y gestionados cuidadosamente.
+
+En principio, sólo vamos a enfocarnos en como podemos utilizar algunas funciones del lenguaje para detectarlos y contabilizarlos. A partir de su identificación decidiremos que hacer con ellos, dependiendo de su cantidad y extensión, es decir, si los valores faltantes son la mayoría de una variable o la mayoría de una observación o bien si representan la falta de respuesta de una pregunta, con lo cual convenga etiquetarlos.
+
+Una manera de abordar esta tarea con R base para una variables es hacer la sumatoria de valores `NA`, usando la función de identificación `is.na()`.
+
+```r
+# Conteo de valores NA en una variable específica
+datos |> 
+  summarise(cantidad_NA = sum(is.na(variable)))
+```
+
+### Manejo avanzado de faltantes con `{naniar}`
+
+El paquete **`{naniar}`** ofrece un conjunto especializado de funciones compatibles con el ecosistema tidyverse para explorar, visualizar y recodificar valores `NA`.
+
+**Resumen con `miss_var_summary()`**
+
+Proporciona un reporte por variable que detalla la cantidad absoluta de faltantes (`n_miss`) y su porcentaje respecto al total (`pct_miss`):
+
+```r
+library(naniar)
+
+miss_var_summary(datos)
+
+```
+Por el lado gráfico, ofrece la función `gg_miss_var()` que representa la información de la tabla anterior pero a través de un gráfico *lollipop* horizontal de tipo **ggplot2**.
+
+```r
+gg_miss_var(datos, 
+            show_pct = T) # muestra valores en porcentajes
+```
+
+
+**Visualización de patrones de coocurrencia con `gg_miss_upset()`**
+
+Permite analizar qué variables comparten valores faltantes de manera simultánea en las mismas observaciones mediante gráficos de intersección (UpSet plot):
+
+```r
+# Visualizar combinaciones frecuentes de NA's excluyendo variables secundarias
+datos |>
+  gg_miss_upset(nsets = 10)  # cantidad de variables incluídas
+```
+
+**Funciones de reemplazo y recodificación**
+
+**Reemplazar valores específicos por `NA` (`replace_with_na()`)**
+
+Utilizado cuando valores numéricos o códigos de error (ej. `"00"`, `-999`, `"Desconocido"`) deben convertirse formalmente en `NA`:
+
+```r
+# Convertir el código "00" a NA en la variable de provincia
+datos <- datos |>
+  replace_with_na(replace = list(id_prov_indec_residencia = "00"))
+```
+
+Similar al `na_if()` visto anteriormente.
+
+**Reemplazar `NA` por etiquetas explícitas (`replace_na_with()`)**
+
+Utilizado dentro de `mutate()` para transformar valores ausentes en categorías descriptivas de análisis:
+
+```r
+# Etiquetar los faltantes de una variable categórica como "Sin dato"
+datos <- datos |>
+  mutate(motivo_consulta = replace_na_with(motivo_consulta, "Sin dato"))
+```
+
+Similar a `replace_na()` de la unidad 5.
+
+
+**Estrategias de eliminación y depuración de datos**
+
+Cuando se decide eliminar las observaciones con valores faltantes, se debe distinguir entre la omisión global y la omisión seleccionada:
+
+**Omisión global con `na.omit()` (R Base)**
+
+La función `na.omit(datos)` elimina *cualquier fila* que contenga al menos un valor `NA` en cualquiera de sus columnas. 
+
+::: {.callout-warning icon="false"}
+## Advertencia
+
+Si una variable secundaria contiene un 100% de valores `NA`, `na.omit()` eliminará el 100% de los registros del dataset.
+:::
+
+**Omisión selectiva con `drop_na()` (`tidyr`)**
+
+Permite descartar observaciones basándose únicamente en variables críticas seleccionadas, preservando el resto de las observaciones:
+
+```r
+library(tidyr)
+
+# Eliminar únicamente las filas donde la variable FIS (Fecha de Inicio de Síntomas) sea NA
+datos_limpios <- datos |>
+  drop_na(FIS)
+```
+
+## Comprobación y validación del procesamiento de datos (*Data checking & validation*)
+
+aborda la **validación formal automatizada** de datos
+
+- **Aserciones de integridad:** Implementación de reglas estrictas para garantizar que los datos transformados cumplan con las restricciones lógicas esperadas (ej. edades entre 18 y 99 años, puntuaciones dentro de los rangos válidos de una escala).
+- **Verificación de puntuación (*Scoring Checks*):** Validación programática para la suma o promedio de ítems de cuestionarios, verificando que la inversión de ítems (*reverse scoring*) y los cálculos de subescalas se hayan ejecutado sin distorsionar el dataset.
+- **Chequeo de respuestas imposibles e inconsistencias cruzadas:** Reglas de validación condicional (ej. si la variable `embarazo == TRUE`, la variable `sexo_biologico` debe ser necesariamente `"Femenino"`).
+- **Librerías especializadas en R:** Uso de paquetes de aserción como `{pointblank}` o `{assertr}` para interrumpir la ejecución del código o generar reportes de auditoría si alguna regla de calidad es violada.
+
+
+### Auditoría automatizada de datos con `{pointblank}`
+
+Si bien en el análisis de datos epidemiológico, la exploración inicial con paquetes como `{skimr}` o `{dlookr}` nos permite comprender la distribución y detectar anomalías visuales,  para garantizar la reproducibilidad y la integridad analítica, es conveniente implementar un enfoque de contratos de datos y aserciones automatizadas.
+
+La auditoría de datos consiste en definir un conjunto de reglas, límites biológicos y consistencias lógicas que el dataset debe cumplir obligatoriamente. Si un registro viola estas reglas, el flujo de trabajo debe alertar o detenerse inmediatamente, evitando que los errores en los datos crudos se propaguen silenciosamente hacia los modelos estadísticos o los reportes oficiales.
+
+
+1. Extracción de Contenidos: Auditoría de Datos con {assertr} y {pointblank}
+Mientras que los paquetes de diagnóstico exploratorio tradicionales como skimr o dlookr permiten inspeccionar libremente la estructura de los datos12, las librerías de auditoría introducen el concepto de aserciones lógicas y validación automatizada de contratos de datos. Esto asegura que las transformaciones no introduzcan errores silenciosos y que los datos cumplan con las reglas de negocio antes y después del procesamiento.A. Paquete {assertr} (Validación en línea dentro de tuberías)El paquete {assertr} está diseñado para integrarse directamente dentro de flujos de trabajo de tidyverse (utilizando el operador pipe |> o %>%). Su objetivo principal es interrumpir la ejecución o emitir advertencias si los datos no cumplen con condiciones estrictas.Sintaxis en tuberías: Permite insertar chequeos lógicos entre pasos de transformación.Funciones principales:verify(): Evalúa expresiones lógicas globales sobre el conjunto de datos (ej. verificar que la columna edad exista y no tenga valores negativos).assert(): Aplica un predicado a una o más columnas individuales (ej. verificar que sexo contenga únicamente las categorías "M", "F", "Otro").insist(): Evalúa desviaciones estadísticas respecto a la distribución general (ej. detectar registros que excedan $n$ desviaciones estándar mediante within_n_sds()).has_all_names(): Confirma que la tabla entrante contenga todas las variables requeridas en el diccionario de datos.B. Paquete {pointblank} (Gobernanza y Reportes de Calidad)El paquete {pointblank} ofrece un marco formal para el monitoreo, auditoría y certificación de la calidad de los datos (Data Quality Assessment).Agente de Validación (create_agent()): Permite construir una batería modular de comprobaciones sobre un dataframe.Funciones de regla comunes:col_vals_between(): Garatiza que los valores numéricos se mantengan dentro de rangos biológicamente o metodológicamente posibles (ej. presión arterial o edad entre 0 y 120).col_vals_in_set(): Verifica que las variables categóricas contengan exclusivamente valores del diccionario.col_vals_not_null(): Asegura que no existan valores NA en variables críticas obligatorias.col_is_date(), col_is_numeric(): Valida la coerción de tipos de datos.Generación de Reportes e Informes: Produce paneles HTML interactivos con semáforos de aprobación/falla, cálculo de tasas de error y resúmenes ejecutivos que pueden adjuntarse a la documentación reproducible del proyecto o Quarto.2. Propuesta de Incorporación al Temario Original de Depuración de DatosEn el plan de depuración original de 10 pasos propuesto en la materia3 y en la Unidad 3: Exploración, diagnóstico y limpieza de datos45, el trabajo se estructura en una secuencia que va desde los datos crudos hasta los datos limpios56.Las librerías de auditoría pueden integrarse de manera estratégica en dos momentos clave del flujo de trabajo:[DATOS CRUDOS]
+      │
+      ▼
+ 1. Importación
+ 2. Exploración (skimr / dlookr)
+ 3. PASO NUEVO: Auditoría de Entrada (assertr) ──► ¿Cumple el contrato inicial? (Si falla, se detiene)
+      │
+      ▼
+ 4. Desduplicación, anonimización y renombrado
+ 5. Transformaciones y depuración (dplyr / tidyr)
+ 6. Manejo de missing (naniar)
+      │
+      ▼
+ 7. PASO NUEVO: Auditoría de Salida (pointblank) ──► Verificación de los 7 Criterios de Calidad
+      │
+      ▼
+[DATOS LIMPIOS / ANALÍTICOS EXPORTADOS]
+Inserción detallada dentro del plan de 10 pasos:Auditoría de Entrada (Sanity Check en el Paso 6 - Diagnóstico):Objetivo: "Fallar rápido" (fail fast). Antes de modificar los datos con dplyr, se ejecuta {assertr} para verificar que el archivo crudo importado mantenga la estructura requerida, las variables clave no sean nulas y los valores numéricos no contengan anomalías estructurales severas.Auditoría de Salida y Certificación (Previo al Paso 10 - Exportación):Objetivo: Verificar y auditar los 7 Criterios de Calidad (Completo, Válido, Preciso, Coherente, Anonimizado, Interpretable y Analizable)7. Antes de guardar los datos analíticos finales6, se aplica un agente de {pointblank} para verificar formalmente que no hayan quedado valores NA no deseados, que los rangos sigan siendo coherentes y que la tabla sea apta para el análisis o publicación.Estructura sugerida para agregar al programa/temario:Unidad 3.B: Auditoría Automatizada y Control de Calidad de Datos1. Introducción a la Auditoría de Datos:Diferencias entre exploración de datos (skimr/dlookr) y comprobación automatizada de contratos de datos.El concepto de "aserciones" (assertions) y el principio de "fallar temprano" (fail-fast).2. Comprobación en línea con {assertr}:Verificación de rangos y valores esperados con verify() y assert().Detección de valores imposibles en tuberías de dplyr.3. Gobernanza y certificación con {pointblank}:Creación de agentes de validación (create_agent()).Definición de reglas formales sobre columnas (col_vals_between(), col_vals_in_set(), col_vals_not_null()).Generación de reportes de calidad e integración en documentos reproducibles (Quarto / R Markdown).
+
+
+
+
+## Resumen de Buenas Prácticas en Limpieza de Datos
+
+1. **Inspección dimensional inicial:** Confirmar filas, columnas y tipos de variables importados frente al diccionario de datos.
+2. **Coerción oportuna:** Convertir cadenas de texto a factores o fechas tempranamente en el flujo de trabajo.
+3. **Control riguroso de duplicados:** Identificar registros repetidos con `janitor::get_dupes()` y definir una regla clara de resolución (`slice_min()`, `slice_max()` o marcado condicional).
+4. **Tratamiento diferencial de `NA`:** Diferenciar entre faltantes informativos (recodificar a `"Sin dato"`) y aleatorios (evaluar omisión selectiva con `drop_na()` o imputación).
+5. **Reproducibilidad:** Mantener todas las transformaciones dentro de scripts ordenados utilizando tuberías (`|>`), sin alterar los archivos de datos crudos originales.

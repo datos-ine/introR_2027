@@ -315,6 +315,18 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tratamiento de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Exploración, diagnóstico y depuración de datos</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -351,7 +363,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#planificación-del-flujo-de-depuración-de-datos" id="toc-planificación-del-flujo-de-depuración-de-datos" class="nav-link" data-scroll-target="#planificación-del-flujo-de-depuración-de-datos"><span class="header-section-number">1.9</span> Planificación del flujo de depuración de datos</a></li>
   <li><a href="#guía-de-estilo-y-buenas-prácticas-de-organización" id="toc-guía-de-estilo-y-buenas-prácticas-de-organización" class="nav-link" data-scroll-target="#guía-de-estilo-y-buenas-prácticas-de-organización"><span class="header-section-number">1.10</span> Guía de estilo y buenas prácticas de organización</a>
   <ul class="collapse">
-  <li><a href="#estructura-de-directorios-de-proyecto" id="toc-estructura-de-directorios-de-proyecto" class="nav-link" data-scroll-target="#estructura-de-directorios-de-proyecto"><span class="header-section-number">1.10.1</span> Estructura de directorios de proyecto</a></li>
+  <li><a href="#estructura-de-proyectos" id="toc-estructura-de-proyectos" class="nav-link" data-scroll-target="#estructura-de-proyectos"><span class="header-section-number">1.10.1</span> Estructura de proyectos</a></li>
   <li><a href="#convención-de-nomenclatura-para-archivos" id="toc-convención-de-nomenclatura-para-archivos" class="nav-link" data-scroll-target="#convención-de-nomenclatura-para-archivos"><span class="header-section-number">1.10.2</span> Convención de nomenclatura para archivos</a></li>
   </ul></li>
   <li><a href="#fases-del-dato-y-criterios-de-calidad" id="toc-fases-del-dato-y-criterios-de-calidad" class="nav-link" data-scroll-target="#fases-del-dato-y-criterios-de-calidad"><span class="header-section-number">1.11</span> Fases del dato y criterios de calidad</a>
@@ -359,10 +371,16 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#las-tres-fases-del-conjunto-de-datos" id="toc-las-tres-fases-del-conjunto-de-datos" class="nav-link" data-scroll-target="#las-tres-fases-del-conjunto-de-datos"><span class="header-section-number">1.11.1</span> Las tres fases del conjunto de datos</a></li>
   <li><a href="#los-7-criterios-de-calidad-de-datos" id="toc-los-7-criterios-de-calidad-de-datos" class="nav-link" data-scroll-target="#los-7-criterios-de-calidad-de-datos"><span class="header-section-number">1.11.2</span> Los 7 criterios de calidad de datos</a></li>
   </ul></li>
-  <li><a href="#formatos-de-archivos" id="toc-formatos-de-archivos" class="nav-link" data-scroll-target="#formatos-de-archivos"><span class="header-section-number">1.12</span> Formatos de archivos</a></li>
-  <li><a href="#software-y-herramientas-de-análisis-estadístico" id="toc-software-y-herramientas-de-análisis-estadístico" class="nav-link" data-scroll-target="#software-y-herramientas-de-análisis-estadístico"><span class="header-section-number">1.13</span> Software y herramientas de análisis estadístico</a>
+  <li><a href="#pensar-los-datos" id="toc-pensar-los-datos" class="nav-link" data-scroll-target="#pensar-los-datos"><span class="header-section-number">1.12</span> Pensar los datos</a>
   <ul class="collapse">
-  <li><a href="#comparativa-técnica" id="toc-comparativa-técnica" class="nav-link" data-scroll-target="#comparativa-técnica"><span class="header-section-number">1.13.1</span> Comparativa técnica:</a></li>
+  <li><a href="#datos-nominales-individuales" id="toc-datos-nominales-individuales" class="nav-link" data-scroll-target="#datos-nominales-individuales"><span class="header-section-number">1.12.1</span> Datos nominales (individuales)</a></li>
+  <li><a href="#datos-longitudinales-repetidos" id="toc-datos-longitudinales-repetidos" class="nav-link" data-scroll-target="#datos-longitudinales-repetidos"><span class="header-section-number">1.12.2</span> Datos longitudinales / repetidos</a></li>
+  <li><a href="#datos-agregados" id="toc-datos-agregados" class="nav-link" data-scroll-target="#datos-agregados"><span class="header-section-number">1.12.3</span> Datos agregados</a></li>
+  </ul></li>
+  <li><a href="#formatos-de-archivos" id="toc-formatos-de-archivos" class="nav-link" data-scroll-target="#formatos-de-archivos"><span class="header-section-number">1.13</span> Formatos de archivos</a></li>
+  <li><a href="#software-y-herramientas-de-análisis-estadístico" id="toc-software-y-herramientas-de-análisis-estadístico" class="nav-link" data-scroll-target="#software-y-herramientas-de-análisis-estadístico"><span class="header-section-number">1.14</span> Software y herramientas de análisis estadístico</a>
+  <ul class="collapse">
+  <li><a href="#comparativa-técnica" id="toc-comparativa-técnica" class="nav-link" data-scroll-target="#comparativa-técnica"><span class="header-section-number">1.14.1</span> Comparativa técnica:</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -435,8 +453,8 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="naturaleza-y-construcción-de-los-datos-en-epidemiología" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="naturaleza-y-construcción-de-los-datos-en-epidemiología"><span class="header-section-number">1.3</span> Naturaleza y construcción de los datos en epidemiología</h2>
-<p>En epidemiología, un dato <strong>no es el fenómeno real en sí</strong>, sino una <strong>representación parcial, operacionalizada y situada</strong> del proceso salud-enfermedad-atención.</p>
-<p>Cualquier conjunto o base de datos es el resultado de una secuencia continua de <strong>decisiones conceptuales, metodológicas, técnicas e institucionales</strong>, que puede representarse esquemáticamente como:</p>
+<p>En epidemiología, un dato no es el fenómeno real en sí, sino una representación parcial, operacionalizada y situada del proceso salud-enfermedad-atención.</p>
+<p>Cualquier conjunto o base de datos es el resultado de una secuencia continua de decisiones conceptuales, metodológicas, técnicas e institucionales, que puede representarse esquemáticamente como:</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -709,8 +727,53 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="guía-de-estilo-y-buenas-prácticas-de-organización" class="level2" data-number="1.10">
 <h2 data-number="1.10" class="anchored" data-anchor-id="guía-de-estilo-y-buenas-prácticas-de-organización"><span class="header-section-number">1.10</span> Guía de estilo y buenas prácticas de organización</h2>
-<section id="estructura-de-directorios-de-proyecto" class="level3" data-number="1.10.1">
-<h3 data-number="1.10.1" class="anchored" data-anchor-id="estructura-de-directorios-de-proyecto"><span class="header-section-number">1.10.1</span> Estructura de directorios de proyecto</h3>
+<section id="estructura-de-proyectos" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="estructura-de-proyectos"><span class="header-section-number">1.10.1</span> Estructura de proyectos</h3>
+<p><strong>Un proyecto = una carpeta</strong></p>
+<p>Todo lo necesario para comprender y reproducir un proyecto debería estar dentro de una sola carpeta. Esta carpeta se puede mover a cualquier lugar de la computadora, comprimir y compartir, o subir a repositorios como GitHub y debe seguir funcionando.</p>
+<p><strong>Archivos según función</strong></p>
+<p>La función de los archivos determina su correcta ubicación, por ejemplo:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 29%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rol</th>
+<th style="text-align: left;">Lo que contiene</th>
+<th style="text-align: left;">¿Se puede regenerar?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Datos sin procesar (brutos)</td>
+<td style="text-align: left;">Datos tal como fueron recolectados o recibidos</td>
+<td style="text-align: left;">No.&nbsp;Debe conservarse</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Código</td>
+<td style="text-align: left;">Scripts que leen, procesan y analizan los datos</td>
+<td style="text-align: left;">No.&nbsp;Importante las copias de seguridad</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Datos procesados</td>
+<td style="text-align: left;">Datos limpios creados por código</td>
+<td style="text-align: left;">Si, volviendo a ejecutar el código.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Salidas</td>
+<td style="text-align: left;">Gráficos, tablas y resultados creados mediante código.</td>
+<td style="text-align: left;">Sí, volviendo a ejecutar el código.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Documentos</td>
+<td style="text-align: left;">Documentación, diccionario de datos, manuscritos, etc</td>
+<td style="text-align: left;">No</td>
+</tr>
+</tbody>
+</table>
 <p>Una estructura clara de carpetas evita la pérdida de archivos y facilita la colaboración. Se recomienda utilizar prefijos numéricos para mantener el orden lógico de las fases:</p>
 <pre><code>nombre_proyecto/
 ├── 01_planificacion/
@@ -786,17 +849,92 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
-<section id="formatos-de-archivos" class="level2" data-number="1.12">
-<h2 data-number="1.12" class="anchored" data-anchor-id="formatos-de-archivos"><span class="header-section-number">1.12</span> Formatos de archivos</h2>
+<section id="pensar-los-datos" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="pensar-los-datos"><span class="header-section-number">1.12</span> Pensar los datos</h2>
+<p>Nuestros datos pueden provenir de diferentes fuentes primarias o secundarias y van a ser registrados en archivos digitales pero antes de proceder con su lectura y proceso debemos tener en claro como se organiza su información.</p>
+<p>Para responder a esto es aconsejable poder responder a los siguientes items:</p>
+<ul>
+<li>¿Cuál es la unidad de análisis? ¿Que registros tengo en cada observación?</li>
+<li>¿Cuales son las variables? ¿Puedo responder a la pregunta de investigación con ellas?</li>
+<li>¿El diseño de la tabla o tablas de datos responde a mi tipo de estudio planteado?</li>
+<li>La muestra que tengo en esos datos, ¿fue obtenida por métodos que garanticen la representativdad de la población objetivo?</li>
+<li>¿Cuál es el identificador de los datos?</li>
+<li>¿Cómo se organiza la información? (nominal, longitudinal, agregada)</li>
+<li>¿Las observaciones son independientes o tienen estructura? (jerárquica, anidada, datos repetidos, etc)</li>
+<li>¿Tengo más de una tabla? ¿Cómo se relacionan? ¿Cuáles son las claves primarias/foráneas?`</li>
+</ul>
+<section id="datos-nominales-individuales" class="level3" data-number="1.12.1">
+<h3 data-number="1.12.1" class="anchored" data-anchor-id="datos-nominales-individuales"><span class="header-section-number">1.12.1</span> Datos nominales (individuales)</h3>
+<p>Son datos en los que cada registro corresponde a una unidad de observación individual, como una persona, paciente, animal, evento o establecimiento.</p>
+<p><strong>Características principales:</strong></p>
+<ul>
+<li>Cada fila de la base de datos representa una unidad de observación.</li>
+<li>Cada columna representa una variable o atributo de esa unidad.</li>
+<li>Permiten identificar y caracterizar individualmente a cada unidad de análisis.</li>
+<li>Pueden incluir identificadores únicos (DNI, número de historia clínica, código de caso, etc.) que permiten vincular registros provenientes de distintas fuentes.</li>
+<li>Permiten realizar análisis a nivel individual</li>
+<li>Requieren especial atención a la confidencialidad, anonimización y protección de datos personales.</li>
+<li>Pueden ser datos individuales sin repetición o datos individuales con eventos repetidos (vigilancia de eventos).</li>
+<li>Suelen ser producto de estudios transversales, casos y controles, registro basal de cohortes, registros de mortalidad, vigilancia, entre otros.</li>
+</ul>
+<p><strong>Ejemplo:</strong> una tabla de datos de casos notificados de dengue, donde cada fila corresponde a una persona notificada y las columnas contienen edad, sexo, fecha de inicio de síntomas, localidad de residencia, resultado de laboratorio, etc. Esta situación permite eventos repetidos que habrá que abordar luego en el análisis.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Aclaración
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cuando la unidad de registro es un evento, una misma persona puede aportar múltiples observaciones. Si bien cada evento constituye un registro independiente desde el punto de vista administrativo, las observaciones pueden presentar dependencia estadística al corresponder a una misma persona. Por ello, es importante conservar identificadores individuales que permitan reconocer registros repetidos y contemplar esta estructura en el diseño del análisis.</p>
+</div>
+</div>
+</section>
+<section id="datos-longitudinales-repetidos" class="level3" data-number="1.12.2">
+<h3 data-number="1.12.2" class="anchored" data-anchor-id="datos-longitudinales-repetidos"><span class="header-section-number">1.12.2</span> Datos longitudinales / repetidos</h3>
+<p>Son datos que contienen múltiples registros correspondientes a una misma unidad de observación, obtenidos en diferentes momentos del tiempo o en distintas instancias de seguimiento.</p>
+<p><strong>Características principales:</strong></p>
+<ul>
+<li>Una misma unidad de observación puede aparecer en varias filas de la base de datos.</li>
+<li>Cada registro representa una medición, consulta, visita, control o evento asociado a esa unidad.</li>
+<li>Requieren un identificador que permita reconocer y vincular los distintos registros de una misma unidad. Cuidado con la confidencialidad, anonimización y protección de datos personales.</li>
+<li>Incorporan una variable temporal (fecha, período, número de visita, etc.) que permite ordenar cronológicamente las observaciones.</li>
+<li>Permiten estudiar cambios, evolución, tendencias y trayectorias individuales a lo largo del tiempo.</li>
+<li>Es importante distinguir entre la cantidad de registros y la cantidad de unidades de observación, ya que no necesariamente coinciden.</li>
+<li>Suelen ser producto de estudios longitudinales (cohortes y experimentales).</li>
+</ul>
+<p><strong>Ejemplo:</strong> una base de datos de seguimiento de pacientes con hipertensión, donde cada paciente puede tener múltiples registros correspondientes a sus controles de presión arterial.</p>
+</section>
+<section id="datos-agregados" class="level3" data-number="1.12.3">
+<h3 data-number="1.12.3" class="anchored" data-anchor-id="datos-agregados"><span class="header-section-number">1.12.3</span> Datos agregados</h3>
+<p>Son datos que resumen información correspondiente a un conjunto de unidades de observación, agrupadas según determinados criterios, como territorio, período de tiempo, edad, sexo u otras características.</p>
+<p><strong>Características principales:</strong></p>
+<ul>
+<li>Cada fila representa un grupo, conjunto o unidad territorial-temporal, y no necesariamente una persona o evento individual.</li>
+<li>Los valores de las variables suelen ser recuentos, proporciones, tasas, promedios u otros indicadores resumidos.</li>
+<li>La información puede estar agrupada por jurisdicción, establecimiento, semana epidemiológica, grupo etario, etc.</li>
+<li>Permiten describir y comparar patrones epidemiológicos entre grupos o territorios.</li>
+<li>Generalmente no permiten recuperar las características individuales de las unidades que componen cada grupo.</li>
+<li>Pueden presentar limitaciones para realizar análisis individuales y están sujetos a posibles sesgos de interpretación, como la falacia ecológica.</li>
+<li>Suelen ser producto de estudios ecológicos.</li>
+</ul>
+<p><strong>Ejemplo:</strong> una base de datos de notificaciones de dengue por departamento y semana epidemiológica, donde cada fila representa el número de casos registrados en una determinada unidad territorial y temporal.</p>
+</section>
+</section>
+<section id="formatos-de-archivos" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="formatos-de-archivos"><span class="header-section-number">1.13</span> Formatos de archivos</h2>
 <p>Si el proyecto de datos esta vinculado a la recolección propia, es decir a una fuente primaria de información, es recomendable que el/los archivo/s sea alguno de los formatos abiertos de texto plano con separadores. Estos archivos son universales, conocidos como valores separados por coma (csv), que utilizan separadores clásicos como (,) coma, (;) punto y coma, (tab) tabulaciones u otro símbolo a elección (por ejemplo, los archivos de la ENFR tienen la (|) barra vertical como separador de columnas).</p>
 <p>Las extensiones de estos archivos generalmente son <code>.csv</code> o <code>.txt</code>, o alguna otra pero el contenido siempre es texto plano que puede leerse desde cualquier <em>block de notas</em>.</p>
 <p>En el caso que los datos provengan de una fuente secundaria es posible que el formato de los archivos sea de de un tipo específico que tendrá relación con el software donde se hizo la carga de datos o bien en el formato que los responsables de la recolección eligieron para compartir la información.</p>
 <p>Habitualmente los archivos <code>.xls</code> / <code>.xlsx</code> (Microsoft Excel), <code>.dbf</code> (database), <code>.accdb</code> (Microsoft Access) son usados en archivos creados dentro de proyectos sencillos donde las planillas de calculo o programa de bases de datos se pueden correr en computadoras personales.</p>
 <p>Si los datos fueron procesados previamente por algun software estadístico puede que los archivos compartidos tengan formato <code>.sas7bdat</code> (SAS), <code>.sav</code> (SPSS), <code>dta</code> (Stata) o <code>.RData</code> (R).</p>
 <p>También podemos encontrar archivos <code>.json</code> (acrónimo de <a href="https://es.wikipedia.org/wiki/JSON">JavaScript Object Notation</a>, ‘notación de objeto de JavaScript’) que es un formato abierto de texto sencillo o <code>.xml</code>(del inglés <a href="https://es.wikipedia.org/wiki/Extensible_Markup_Language">e<strong>X</strong>tensible <strong>M</strong>arkup <strong>L</strong>anguage</a>, traducido como ‘Lenguaje de Marcas Extensible’).</p>
+<p>Actualmente, para situaciones de archivos muy grandes se puede usar el formato <strong>Parquet - Apache Arrow</strong> que optimiza el espacio mediante compresión y apertura perezosa.</p>
 </section>
-<section id="software-y-herramientas-de-análisis-estadístico" class="level2" data-number="1.13">
-<h2 data-number="1.13" class="anchored" data-anchor-id="software-y-herramientas-de-análisis-estadístico"><span class="header-section-number">1.13</span> Software y herramientas de análisis estadístico</h2>
+<section id="software-y-herramientas-de-análisis-estadístico" class="level2" data-number="1.14">
+<h2 data-number="1.14" class="anchored" data-anchor-id="software-y-herramientas-de-análisis-estadístico"><span class="header-section-number">1.14</span> Software y herramientas de análisis estadístico</h2>
 <p>Los entornos de software para análisis de datos epidemiológicos se dividen según su arquitectura de interfaz:</p>
 <pre><code>                  ┌─────────────────────────────────────────┐
                   │ Softwares y paquetes de análisis        │
@@ -813,8 +951,8 @@ ul.task-list li input[type="checkbox"] {
 │ • Statgraphics        │                             │ • SAS                 │
 └───────────────────────┘                             │ • Lenguaje Julia      │
                                                       └───────────────────────┘</code></pre>
-<section id="comparativa-técnica" class="level3" data-number="1.13.1">
-<h3 data-number="1.13.1" class="anchored" data-anchor-id="comparativa-técnica"><span class="header-section-number">1.13.1</span> Comparativa técnica:</h3>
+<section id="comparativa-técnica" class="level3" data-number="1.14.1">
+<h3 data-number="1.14.1" class="anchored" data-anchor-id="comparativa-técnica"><span class="header-section-number">1.14.1</span> Comparativa técnica:</h3>
 <ul>
 <li><strong>Entornos GUI (Gráficos):</strong> Presentan una curva de aprendizaje rápida basada en menús y ventanas, pero son propensos a errores no auditables y limitan la automatización y reproducibilidad.<br>
 </li>

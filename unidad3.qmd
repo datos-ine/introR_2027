@@ -2,7 +2,10 @@
 
 ```{r}
 #| echo: false
+#| message: false
+#| warning: false
 source("_comun.R")
+library(tidyverse)
 ```
 
 ## Introducción a `{dplyr}` y la gramática de manipulación de datos
@@ -382,6 +385,37 @@ Reduce múltiples valores de una columna a un único resumen estadístico.
 - `n_distinct()` conteo de valores únicos
 - `first()` primer valor del vector 
 - `last()` último valor del vector
+
+Algunas funciones de agregación pueden devolver más de un resultado. Por ejemplo, la función de R base `quantile()` calcula los cuantiles especificados de una distribución de valores numéricos.
+
+```{r}
+valores <- c(12, 17, 26, 34, 59, 75)
+
+quantile(valores, probs = c(0.25, 0.50, 0.75))
+```
+Calculamos simultáneamente los cuartiles 1, 2 (la mediana) y 3ero. de la distribución de valores.
+
+Si en lugar de un vector tenemos una variable y decidimos usar `summarise()` para hacer el resumen, la ejecución va a fallar y devolvernos un error.
+
+```r
+Error in `summarise()`:
+ℹ In argument: `x = quantile(valores, probs = probs = c(0.25, 0.50, 0.75)`.
+Caused by error:
+! `x` must be size 1, not 3.
+ℹ To return more or less than 1 row per group, use `reframe()`
+```
+La función `summarise()` espera que las funciones resumen devuelvan un solo valor y no más de uno. El error además sugiere el uso de otra función similar de nombre `reframe()`.
+
+`reframe()` es una herramienta más general y versátil que no tiene requisitos sobre el número de filas devueltas por grupo. Es muy similar a `summarise()`, con dos grandes diferencias:
+
+- puede devolver un número arbitrario de filas por grupo.
+- siempre devuelve un dataframe sin agrupar, mientras que `summarise()` puede hacerlo  agrupado, según el escenario. 
+
+```{r}
+#| eval: false
+datos |> 
+  reframe(..., .by = NULL)
+```
 
 
 ### Agrupamiento temporal con el argumento `.by`

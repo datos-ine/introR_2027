@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Tratamiento de datos – Introducción al lenguaje R para epidemiología</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./unidad5.html" rel="next">
+<link href="./unidad3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-44d8acc2f2dd0426d4ae8040f0068d01.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f8f3fddcc003e4169e5012dd9ae66a21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./unidad4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tratamiento de datos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introducción al lenguaje R para epidemiología</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/datos-ine/introR_2027/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bienvenidxs!</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Gestión de datos en epidemiología e investigación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción al lenguaje R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tratamiento de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./unidad5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Exploración, diagnóstico y depuración de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#variables-numéricas" id="toc-variables-numéricas" class="nav-link active" data-scroll-target="#variables-numéricas"><span class="header-section-number">4.1</span> Variables numéricas</a>
+  <ul class="collapse">
+  <li><a href="#redondeos" id="toc-redondeos" class="nav-link" data-scroll-target="#redondeos"><span class="header-section-number">4.1.1</span> Redondeos</a></li>
+  </ul></li>
+  <li><a href="#variables-de-tiempo" id="toc-variables-de-tiempo" class="nav-link" data-scroll-target="#variables-de-tiempo"><span class="header-section-number">4.2</span> Variables de tiempo</a>
+  <ul class="collapse">
+  <li><a href="#lectura-de-fechas" id="toc-lectura-de-fechas" class="nav-link" data-scroll-target="#lectura-de-fechas"><span class="header-section-number">4.2.1</span> Lectura de fechas</a></li>
+  <li><a href="#extracción-y-manipulación-de-componentes" id="toc-extracción-y-manipulación-de-componentes" class="nav-link" data-scroll-target="#extracción-y-manipulación-de-componentes"><span class="header-section-number">4.2.2</span> Extracción y manipulación de componentes</a></li>
+  <li><a href="#calendario-epidemiológico-epiweek-y-epiyear" id="toc-calendario-epidemiológico-epiweek-y-epiyear" class="nav-link" data-scroll-target="#calendario-epidemiológico-epiweek-y-epiyear"><span class="header-section-number">4.2.3</span> Calendario epidemiológico (<code>epiweek</code> y <code>epiyear</code>)</a></li>
+  <li><a href="#aritmética-de-fechas-las-4-estructuras-de-tiempo" id="toc-aritmética-de-fechas-las-4-estructuras-de-tiempo" class="nav-link" data-scroll-target="#aritmética-de-fechas-las-4-estructuras-de-tiempo"><span class="header-section-number">4.2.4</span> Aritmética de fechas: Las 4 estructuras de tiempo</a></li>
+  <li><a href="#redondeo-de-fechas" id="toc-redondeo-de-fechas" class="nav-link" data-scroll-target="#redondeo-de-fechas"><span class="header-section-number">4.2.5</span> Redondeo de fechas</a></li>
+  </ul></li>
+  <li><a href="#manipulación-de-cadenas-de-texto" id="toc-manipulación-de-cadenas-de-texto" class="nav-link" data-scroll-target="#manipulación-de-cadenas-de-texto"><span class="header-section-number">4.3</span> Manipulación de cadenas de texto</a>
+  <ul class="collapse">
+  <li><a href="#inspección-y-manipulación-básica" id="toc-inspección-y-manipulación-básica" class="nav-link" data-scroll-target="#inspección-y-manipulación-básica"><span class="header-section-number">4.3.1</span> Inspección y manipulación básica</a></li>
+  <li><a href="#extracción-de-datos-de-cadenas-de-texto" id="toc-extracción-de-datos-de-cadenas-de-texto" class="nav-link" data-scroll-target="#extracción-de-datos-de-cadenas-de-texto"><span class="header-section-number">4.3.2</span> Extracción de datos de cadenas de texto</a></li>
+  <li><a href="#expresiones-regulares-regex-y-búsqueda-de-patrones" id="toc-expresiones-regulares-regex-y-búsqueda-de-patrones" class="nav-link" data-scroll-target="#expresiones-regulares-regex-y-búsqueda-de-patrones"><span class="header-section-number">4.3.3</span> Expresiones regulares (Regex) y búsqueda de patrones</a></li>
+  </ul></li>
+  <li><a href="#variables-categóricas-y-factores-forcats" id="toc-variables-categóricas-y-factores-forcats" class="nav-link" data-scroll-target="#variables-categóricas-y-factores-forcats"><span class="header-section-number">4.4</span> Variables categóricas y factores (<code>{forcats}</code>)</a>
+  <ul class="collapse">
+  <li><a href="#conversión-y-visualización-de-niveles" id="toc-conversión-y-visualización-de-niveles" class="nav-link" data-scroll-target="#conversión-y-visualización-de-niveles"><span class="header-section-number">4.4.1</span> Conversión y visualización de niveles</a></li>
+  <li><a href="#recodificación-de-niveles-fct_recode" id="toc-recodificación-de-niveles-fct_recode" class="nav-link" data-scroll-target="#recodificación-de-niveles-fct_recode"><span class="header-section-number">4.4.2</span> Recodificación de niveles (<code>fct_recode</code>)</a></li>
+  <li><a href="#reordenamiento-de-niveles-fct_relevel-y-fct_rev" id="toc-reordenamiento-de-niveles-fct_relevel-y-fct_rev" class="nav-link" data-scroll-target="#reordenamiento-de-niveles-fct_relevel-y-fct_rev"><span class="header-section-number">4.4.3</span> Reordenamiento de niveles (<code>fct_relevel</code> y <code>fct_rev</code>)</a></li>
+  <li><a href="#agrupamiento-y-manejo-de-categorías-minoritarias-fct_other-y-fct_expand" id="toc-agrupamiento-y-manejo-de-categorías-minoritarias-fct_other-y-fct_expand" class="nav-link" data-scroll-target="#agrupamiento-y-manejo-de-categorías-minoritarias-fct_other-y-fct_expand"><span class="header-section-number">4.4.4</span> Agrupamiento y manejo de categorías minoritarias (<code>fct_other</code> y <code>fct_expand</code>)</a></li>
+  </ul></li>
+  <li><a href="#valores-ausentes-o-perdidos" id="toc-valores-ausentes-o-perdidos" class="nav-link" data-scroll-target="#valores-ausentes-o-perdidos"><span class="header-section-number">4.5</span> Valores ausentes o perdidos</a>
+  <ul class="collapse">
+  <li><a href="#na-explícitos-que-representan-valores-conocidos" id="toc-na-explícitos-que-representan-valores-conocidos" class="nav-link" data-scroll-target="#na-explícitos-que-representan-valores-conocidos"><span class="header-section-number">4.5.1</span> <code>NA</code> explícitos que representan valores conocidos</a></li>
+  <li><a href="#valores-faltantes-implicitos" id="toc-valores-faltantes-implicitos" class="nav-link" data-scroll-target="#valores-faltantes-implicitos"><span class="header-section-number">4.5.2</span> Valores faltantes implicitos</a></li>
+  <li><a href="#por-qué-importan-los-datos-faltantes" id="toc-por-qué-importan-los-datos-faltantes" class="nav-link" data-scroll-target="#por-qué-importan-los-datos-faltantes"><span class="header-section-number">4.5.3</span> ¿Por qué importan los datos faltantes?</a></li>
+  </ul></li>
+  <li><a href="#contexto-para-la-toma-de-decisiones" id="toc-contexto-para-la-toma-de-decisiones" class="nav-link" data-scroll-target="#contexto-para-la-toma-de-decisiones"><span class="header-section-number">4.6</span> Contexto para la toma de decisiones</a></li>
+  <li><a href="#mecanismos-de-ausencia" id="toc-mecanismos-de-ausencia" class="nav-link" data-scroll-target="#mecanismos-de-ausencia"><span class="header-section-number">4.7</span> Mecanismos de ausencia</a></li>
+  <li><a href="#los-na-también-son-información" id="toc-los-na-también-son-información" class="nav-link" data-scroll-target="#los-na-también-son-información"><span class="header-section-number">4.8</span> Los NA también son información</a></li>
+  <li><a href="#el-error-más-común-eliminar-filas-con-al-menos-un-na" id="toc-el-error-más-común-eliminar-filas-con-al-menos-un-na" class="nav-link" data-scroll-target="#el-error-más-común-eliminar-filas-con-al-menos-un-na"><span class="header-section-number">4.9</span> El error más común: eliminar filas con al menos un NA</a></li>
+  <li><a href="#limitaciones-de-la-imputación-simple" id="toc-limitaciones-de-la-imputación-simple" class="nav-link" data-scroll-target="#limitaciones-de-la-imputación-simple"><span class="header-section-number">4.10</span> Limitaciones de la imputación simple</a></li>
+  <li><a href="#métodos-avanzados" id="toc-métodos-avanzados" class="nav-link" data-scroll-target="#métodos-avanzados"><span class="header-section-number">4.11</span> Métodos avanzados</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tratamiento de datos</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="variables-numéricas" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="variables-numéricas"><span class="header-section-number">4.1</span> Variables numéricas</h2>
+<p>En epidemiología, trabajar con variables numéricas exige distinguir no solo entre variables continuas (como edad exacta en años, peso, talla, presión arterial o concentración de biomarcadores) y variables discretas (como número de consultas, días de internación, contactos identificados o recuento de lesiones), sino también cómo se representan internamente en el software estadístico.</p>
+<p>En R, los valores numéricos suelen almacenarse principalmente como dobles (double / numeric, con decimales o punto flotante) o enteros (integer, números enteros exactos sin parte fraccionaria). Esta distinción importa por dos razones prácticas en el análisis de datos:</p>
+<p><strong>Precisión y aritmética</strong>: Las variables continuas y ciertas tasas o indicadores calculados dependen de la precisión decimal; las operaciones repetidas o la presentación en tablas y reportes requieren criterios claros de redondeo sin perder precisión en los pasos intermedios.</p>
+<p><strong>Semántica epidemiológica</strong>: Que una variable sea discreta (por ejemplo, número de casos en un conglomerado o días de estancia) no siempre significa que deba tratarse igual que una variable continua en resúmenes o modelos, ni que deba redondearse de la misma manera. A su vez, muchas variables que en la tabla de datos figuran como numéricas —como códigos de clasificación, categorías numéricas (1, 2, 3) o indicadores binarios (0/1)— en realidad representan categorías o factores, y conviene diferenciarlas antes de aplicar transformaciones numéricas.</p>
+<p>El lenguaje diferencia estos dos tipos de variables numéricas:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fl">4.5</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(x)  <span class="co"># clase numeric</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "numeric"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">4</span>L   <span class="co"># la L indica que definimos a ese valor como entero</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(y)  <span class="co"># clase integer</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "integer"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="redondeos" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="redondeos"><span class="header-section-number">4.1.1</span> Redondeos</h3>
+<p>Usamos <code>round()</code> para redondear un número a entero:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">581.674</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 582</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Podemos controlar la precisión del redondeo con el segundo argumento, <code>digits</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">581.674</span>, <span class="at">digits =</span> <span class="dv">2</span>)  <span class="co"># 2 dígitos</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 581.67</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">581.674</span>, <span class="at">digits =</span> <span class="dv">1</span>)  <span class="co"># 1 dígito</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 581.7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>round()</code> se combina con <code>floor()</code>, que siempre redondea hacia abajo, y <code>ceiling()</code>, que siempre redondea hacia arriba:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">floor</span>(<span class="fl">581.674</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 581</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling</span>(<span class="fl">581.674</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 582</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="variables-de-tiempo" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="variables-de-tiempo"><span class="header-section-number">4.2</span> Variables de tiempo</h2>
+<p>En los análisis de datos y estudios epidemiológicos, los eventos se registran a lo largo del tiempo. Las variables de fecha y hora resultan fundamentales, pero su manipulación suele ser compleja debido a la diversidad de formatos de entrada, los cambios de zonas horarias y la irregularidad de las unidades de tiempo (años bisiestos, meses de distinta duración, horarios de verano).</p>
+<p>El paquete <strong><code>{lubridate}</code></strong> (parte del ecosistema `{tidyverse}) simplifica la lectura, extracción, manipulación y cálculo numérico sobre variables fecha-hora.</p>
+<section id="lectura-de-fechas" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="lectura-de-fechas"><span class="header-section-number">4.2.1</span> Lectura de fechas</h3>
+<p><code>{lubridate}</code> proporciona una familia de funciones intuitivas que parsean (analizan) vectores de caracteres y los convierten al formato estándar de fecha (<code>Date</code>) o fecha-hora (<code>POSIXct</code>). El nombre de la función corresponde al orden de aparición del año (<strong>y</strong>), mes (<strong>m</strong>) y día (<strong>d</strong>) en el texto crudo:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Orden en el texto original</th>
+<th style="text-align: left;">Función</th>
+<th style="text-align: left;">Ejemplo de entrada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Año, Mes, Día</td>
+<td style="text-align: left;"><code>ymd()</code></td>
+<td style="text-align: left;"><code>"2024-05-15"</code>, <code>"2024/05/15"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Día, Mes, Año</td>
+<td style="text-align: left;"><code>dmy()</code></td>
+<td style="text-align: left;"><code>"15-05-2024"</code>, <code>"15/05/24"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mes, Día, Año</td>
+<td style="text-align: left;"><code>mdy()</code></td>
+<td style="text-align: left;"><code>"05-15-2024"</code> (formato USA)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Año, Día, Mes</td>
+<td style="text-align: left;"><code>ydm()</code></td>
+<td style="text-align: left;"><code>"2024-15-05"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hora y Minuto</td>
+<td style="text-align: left;"><code>hm()</code></td>
+<td style="text-align: left;"><code>"14:30"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hora, Minuto y Segundo</td>
+<td style="text-align: left;"><code>hms()</code></td>
+<td style="text-align: left;"><code>"14:30:45"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Año, Mes, Día, Hora, Minuto y Segundo</td>
+<td style="text-align: left;"><code>ymd_hms()</code></td>
+<td style="text-align: left;"><code>"2024-05-15 14:30:45"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Conversión de texto a fecha</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>fecha1 <span class="ot">&lt;-</span> <span class="fu">dmy</span>(<span class="st">"15-05-2024"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>fecha2 <span class="ot">&lt;-</span> <span class="fu">mdy</span>(<span class="st">"05-15-2024"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Lectura de fecha y hora completa (objeto POSIXct)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>fecha_hora <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-05-15 14:30:00"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="extracción-y-manipulación-de-componentes" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="extracción-y-manipulación-de-componentes"><span class="header-section-number">4.2.2</span> Extracción y manipulación de componentes</h3>
+<p>Una vez que un objeto se reconoce como fecha o fecha-hora, es posible acceder o modificar individualmente cada uno de sus componentes mediante funciones dedicadas:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Componente</th>
+<th style="text-align: left;">Función</th>
+<th style="text-align: left;">Descripción / Retorno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Año</strong></td>
+<td style="text-align: left;"><code>year()</code></td>
+<td style="text-align: left;">Año numérico de 4 dígitos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mes</strong></td>
+<td style="text-align: left;"><code>month()</code></td>
+<td style="text-align: left;">Número del mes (1 a 12) o nombre (<code>label = TRUE</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Semana</strong></td>
+<td style="text-align: left;"><code>week()</code></td>
+<td style="text-align: left;">Número de semana del año (1 a 52/53)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Día del mes</strong></td>
+<td style="text-align: left;"><code>mday()</code></td>
+<td style="text-align: left;">Día del mes (1 a 31)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Día del año</strong></td>
+<td style="text-align: left;"><code>yday()</code></td>
+<td style="text-align: left;">Día juliano / acumulado (1 a 365/366)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Día de la semana</strong></td>
+<td style="text-align: left;"><code>wday()</code></td>
+<td style="text-align: left;">Día de la semana numérico o etiquetado</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Hora / Minuto / Segundo</strong></td>
+<td style="text-align: left;"><code>hour()</code>, <code>minute()</code>, <code>second()</code></td>
+<td style="text-align: left;">Valores numéricos del tiempo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Huso Horario</strong></td>
+<td style="text-align: left;"><code>tz()</code></td>
+<td style="text-align: left;">Zona horaria asociada</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fecha y hora actual del sistema</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ahora <span class="ot">&lt;-</span> <span class="fu">now</span>()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Extracción de partes específicas</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">year</span>(ahora)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2026</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">month</span>(ahora, <span class="at">label =</span> <span class="cn">TRUE</span>, <span class="at">abbr =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] diciembre</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 12 Levels: enero &lt; febrero &lt; marzo &lt; abril &lt; mayo &lt; junio &lt; ... &lt; diciembre</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">wday</span>(ahora, <span class="at">label =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] vie\\.</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7 Levels: dom\\. &lt; lun\\. &lt; mar\\. &lt; mié\\. &lt; jue\\. &lt; ... &lt; sáb\\.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="calendario-epidemiológico-epiweek-y-epiyear" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="calendario-epidemiológico-epiweek-y-epiyear"><span class="header-section-number">4.2.3</span> Calendario epidemiológico (<code>epiweek</code> y <code>epiyear</code>)</h3>
+<p>En epidemiología, las semanas de notificación no siempre coinciden exactamente con el inicio del año calendario. <code>{lubridate}</code> incluye las funciones:</p>
+<ul>
+<li><code>epiweek()</code>: Retorna el número de semana epidemiológica estandarizada (definida por la CDC/OMS).</li>
+<li><code>epiyear()</code>: Retorna el año epidemiológico correspondiente, evitando discordancias en los días de frontera entre diciembre y enero.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fecha_limite <span class="ot">&lt;-</span> <span class="fu">dmy</span>(<span class="st">"01-01-2022"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">epiweek</span>(fecha_limite) <span class="co"># Retorna 52 (semana 52 del año epidemiológico anterior)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 52</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">year</span>(fecha_limite)    <span class="co"># Retorna 2022</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2022</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">epiyear</span>(fecha_limite) <span class="co"># Retorna 2021 (corrige el desfase de año)</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2021</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="aritmética-de-fechas-las-4-estructuras-de-tiempo" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="aritmética-de-fechas-las-4-estructuras-de-tiempo"><span class="header-section-number">4.2.4</span> Aritmética de fechas: Las 4 estructuras de tiempo</h3>
+<p>La medición del tiempo involucra unidades <strong>exactas</strong> (segundos invariables) y unidades <strong>relativas</strong> (meses de 28 a 31 días, años bisiestos). <code>{lubridate}</code> aborda esta complejidad definiendo cuatro clases de objetos interrelacionadas:</p>
+<ol type="1">
+<li><strong>Instantes (<code>instant</code>):</strong> Un momento exacto en el tiempo. Cualquier objeto <code>Date</code> o <code>POSIXct</code> es un instante. Comprobables con <code>is.instant()</code>.</li>
+<li><strong>Intervalos (<code>interval</code>):</strong> Un lapso de tiempo definido entre dos instantes específicos (fecha de inicio y fecha de fin). Se crean con el operador <code>%--%</code> o <code>interval()</code>. Tienen longitud y posición en el tiempo.</li>
+<li><strong>Duraciones (<code>duration</code>):</strong> Lapsos medidos en <strong>segundos exactos</strong>. No dependen del calendario. Sus funciones inician con la letra <code>d</code> (<code>ddays()</code>, <code>dhours()</code>, <code>dweeks()</code>, <code>dyears()</code>).</li>
+<li><strong>Períodos (<code>period</code>):</strong> Lapsos medidos en <strong>unidades del calendario humano</strong> (días, meses, años). Aceptan variaciones astronómicas y se adaptan a la fecha donde se aplican (<code>days()</code>, <code>months()</code>, <code>years()</code>).</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Definición de instantes</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>inicio <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2023-01-01 12:00:00"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fin    <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-01-01 12:00:00"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Creación de intervalo</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>lapso <span class="ot">&lt;-</span> inicio <span class="sc">%--%</span> fin</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">int_start</span>(lapso) <span class="co"># Fecha de inicio</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2023-01-01 12:00:00 UTC"</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">int_end</span>(lapso)   <span class="co"># Fecha de fin</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2024-01-01 12:00:00 UTC"</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Duración (medición exacta en segundos)</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>duracion_10d <span class="ot">&lt;-</span> <span class="fu">ddays</span>(<span class="dv">10</span>) <span class="co"># 864,000 segundos exactos</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>inicio <span class="sc">+</span> duracion_10d     <span class="co"># "2023-01-11 12:00:00 UTC"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2023-01-11 12:00:00 UTC"</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Período (unidad relativa de calendario)</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>periodo_2m <span class="ot">&lt;-</span> <span class="fu">months</span>(<span class="dv">2</span>)   <span class="co"># 2 meses calendarios</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>inicio <span class="sc">+</span> periodo_2m       <span class="co"># "2023-03-01 12:00:00 UTC"</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2023-03-01 12:00:00 UTC"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Operaciones y división modular con tiempo</strong></p>
+<p>Podemos calcular lapsos exactos o transcurridos (por ejemplo, la edad de un paciente) dividiendo un intervalo por una duración o período. La división entera <code>%/%</code> resulta de gran utilidad para obtener unidades completas transcurridas:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nacimiento <span class="ot">&lt;-</span> <span class="fu">ymd</span>(<span class="st">"1985-06-20"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>hoy <span class="ot">&lt;-</span> <span class="fu">today</span>()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Intervalo transcurrido</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>edad_intervalo <span class="ot">&lt;-</span> <span class="fu">interval</span>(nacimiento, hoy)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Edad exacta en años de calendario (división modular)</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>edad_intervalo <span class="sc">%/%</span> <span class="fu">years</span>(<span class="dv">1</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 41</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="redondeo-de-fechas" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="redondeo-de-fechas"><span class="header-section-number">4.2.5</span> Redondeo de fechas</h3>
+<p>Al igual que las variables numéricas, las fechas se pueden redondear a una unidad de tiempo específica (día, semana, mes, año) mediante tres funciones principales:</p>
+<ul>
+<li><code>round_date()</code>: Redondea al valor temporal más cercano.</li>
+<li><code>floor_date()</code>: Redondea hacia abajo (inicio del período). Muy útil para agrupar casos por mes o semana epidemiológica en gráficos y tablas.</li>
+<li><code>ceiling_date()</code>: Redondea hacia arriba (fin del período).</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fecha_evaluar <span class="ot">&lt;-</span> <span class="fu">ymd_hms</span>(<span class="st">"2024-05-18 16:45:10"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">floor_date</span>(fecha_evaluar, <span class="at">unit =</span> <span class="st">"month"</span>) <span class="co"># Retorna "2024-05-01 UTC"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2024-05-01 UTC"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling_date</span>(fecha_evaluar, <span class="at">unit =</span> <span class="st">"month"</span>) <span class="co"># Retorna "2024-06-01 UTC"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "2024-06-01 UTC"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="manipulación-de-cadenas-de-texto" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="manipulación-de-cadenas-de-texto"><span class="header-section-number">4.3</span> Manipulación de cadenas de texto</h2>
+<p>Las variables de caracteres (<em>strings</em>) suelen contener inconsistencias, espacios sobrantes, erratas o combinaciones de texto e identificadores. El paquete <strong><code>{stringr}</code></strong> estandariza el trabajo con cadenas de texto mediante funciones consistentes cuyos nombres comienzan siempre con el prefijo <code>str_</code>.</p>
+<section id="inspección-y-manipulación-básica" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="inspección-y-manipulación-básica"><span class="header-section-number">4.3.1</span> Inspección y manipulación básica</h3>
+<ul>
+<li><strong>Longitud de cadena (<code>str_length</code>):</strong> Cuenta la cantidad de caracteres contenidos en cada elemento (equivalente a <code>nchar()</code> de R base).</li>
+<li><strong>Extracción y modificación de subcadenas (<code>str_sub</code>):</strong> Accede o reemplaza caracteres en función de su posición indexada (inclusiva). Admite índices positivos (desde la izquierda) y negativos (desde la derecha).</li>
+<li><strong>Conversión de mayúsculas y minúsculas:</strong> <code>str_to_upper()</code> (mayúsculas), <code>str_to_lower()</code> (minúsculas), <code>str_to_title()</code> (título) y <code>str_to_sentence()</code> (oración).</li>
+<li><strong>Limpieza de espacios (<code>str_trim</code> y <code>str_squish</code>):</strong> <code>str_trim()</code> elimina espacios en blanco en los extremos (argumento <code>side = "both"</code>, <code>"left"</code> o <code>"right"</code>). <code>str_squish()</code> remueve espacios redundantes interiores.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>texto <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"  Curso de R "</span>, <span class="st">"epidemiología "</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Medir longitud</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str_length</span>(texto)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 13 14</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraer caracteres desde la posición 1 a la 5</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">str_sub</span>(texto, <span class="dv">1</span>, <span class="dv">5</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "  Cur" "epide"</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir a mayúsculas y limpiar espacios extremos</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>texto <span class="sc">|&gt;</span> </span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">str_trim</span>(<span class="at">side =</span> <span class="st">"both"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">str_to_upper</span>()</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "CURSO DE R"    "EPIDEMIOLOGÍA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="extracción-de-datos-de-cadenas-de-texto" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="extracción-de-datos-de-cadenas-de-texto"><span class="header-section-number">4.3.2</span> Extracción de datos de cadenas de texto</h3>
+<p>agregar de tidyr</p>
+<ul>
+<li><code>separate_longer_delim(col, delim)</code></li>
+<li><code>separate_longer_position(col, width)</code></li>
+<li><code>separate_wider_delim(col, delim, names)</code></li>
+<li><code>separate_wider_position(col, widths)</code></li>
+</ul>
+</section>
+<section id="expresiones-regulares-regex-y-búsqueda-de-patrones" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="expresiones-regulares-regex-y-búsqueda-de-patrones"><span class="header-section-number">4.3.3</span> Expresiones regulares (Regex) y búsqueda de patrones</h3>
+<p>Una <strong>expresión regular</strong> (Regex) es una secuencia de caracteres especiales que define un patrón de búsqueda textual. Las funciones principales de <code>{stringr}</code> para patrones son:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Función</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: left;">Retorno / Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>str_detect()</code></td>
+<td style="text-align: left;">Evalúa si el patrón existe en la cadena</td>
+<td style="text-align: left;">Vector lógico (<code>TRUE</code> / <code>FALSE</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>str_extract()</code> / <code>str_extract_all()</code></td>
+<td style="text-align: left;">Extrae la coincidencia del patrón</td>
+<td style="text-align: left;">Texto de la coincidencia (o <code>NA</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>str_replace()</code> / <code>str_replace_all()</code></td>
+<td style="text-align: left;">Reemplaza la coincidencia por un nuevo texto</td>
+<td style="text-align: left;">Cadena modificada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>str_count()</code></td>
+<td style="text-align: left;">Cuenta la frecuencia de apariciones del patrón</td>
+<td style="text-align: left;">Número entero</td>
+</tr>
+</tbody>
+</table>
+<section id="metacaracteres-habituales-en-regex" class="level4" data-number="4.3.3.1">
+<h4 data-number="4.3.3.1" class="anchored" data-anchor-id="metacaracteres-habituales-en-regex"><span class="header-section-number">4.3.3.1</span> Metacaracteres habituales en Regex:</h4>
+<ul>
+<li><code>^</code>: Inicio de la cadena.</li>
+<li><code>$</code>: Fin de la cadena.</li>
+<li><code>[ ]</code>: Conjunto o rango de caracteres posibles (ej. <code>[0-9]</code>, <code>[a-z]</code>).</li>
+<li><code>?</code>: Coincidencia opcional (0 o 1 ocurrencia).</li>
+<li><code>+</code>: Una o más ocurrencias.</li>
+<li><code>*</code>: Cero o más ocurrencias.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo con códigos CIE-10 de Hepatitis B</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>codigos_cie10 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"B16"</span>, <span class="st">"B160"</span>, <span class="st">"B169"</span>, <span class="st">"B170"</span>, <span class="st">"B181"</span>, <span class="st">"Z00"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtrar códigos que comienzan con B16, B17 o B18</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>codigos_cie10[<span class="fu">str_detect</span>(codigos_cie10, <span class="st">"^B1[6-8][0-9]?$"</span>)]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "B16"  "B160" "B169" "B170" "B181"</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Reemplazar el prefijo "B" por "CIE_B_"</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">str_replace</span>(codigos_cie10, <span class="st">"^B"</span>, <span class="st">"CIE_B_"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "CIE_B_16"  "CIE_B_160" "CIE_B_169" "CIE_B_170" "CIE_B_181" "Z00"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+<section id="variables-categóricas-y-factores-forcats" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="variables-categóricas-y-factores-forcats"><span class="header-section-number">4.4</span> Variables categóricas y factores (<code>{forcats}</code>)</h2>
+<p>En R, las variables cualitativas o categóricas se representan idealmente como <strong>factores</strong> (<code>factor</code>). Un factor almacena valores enteros internos mapeados a etiquetas de texto llamadas <strong>niveles</strong> (<em>levels</em>), que representan los diferentes valores cerrados que puede tomar esa variable.</p>
+<p>El paquete <strong><code>{forcats}</code></strong> ofrece un conjunto de herramientas especializadas (todas con prefijo <code>fct_</code>) para recodificar, reordenar y agrupar niveles de factores de manera eficiente.</p>
+<section id="conversión-y-visualización-de-niveles" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="conversión-y-visualización-de-niveles"><span class="header-section-number">4.4.1</span> Conversión y visualización de niveles</h3>
+<p>Para transformar una variable de tipo carácter a factor se utiliza <code>as_factor()</code> (o la función base <code>factor()</code>). Los niveles se pueden consultar con la función <code>levels()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dataset hipotético</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pacientes <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">enfermedad =</span> <span class="fu">c</span>(<span class="st">"Si"</span>, <span class="st">"Si"</span>, <span class="st">"No"</span>, <span class="st">"Si"</span>, <span class="st">"No"</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sexo =</span> <span class="fu">c</span>(<span class="st">"Varon"</span>, <span class="st">"Mujer"</span>, <span class="st">"Masculino"</span>, <span class="st">"Femenino"</span>, <span class="st">"Varon"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Coerción a factor</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>pacientes <span class="ot">&lt;-</span> pacientes <span class="sc">|&gt;</span> </span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sexo =</span> <span class="fu">as_factor</span>(sexo))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(pacientes<span class="sc">$</span>sexo) <span class="co"># Retorna: "Varon" "Mujer" "Masculino" "Femenino"</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Varon"     "Mujer"     "Masculino" "Femenino"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="recodificación-de-niveles-fct_recode" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="recodificación-de-niveles-fct_recode"><span class="header-section-number">4.4.2</span> Recodificación de niveles (<code>fct_recode</code>)</h3>
+<p>Cuando los datos provienen de múltiples fuentes, es común encontrar etiquetas heterogéneas para un mismo concepto (ej. <code>"Masculino"</code> y <code>"Varon"</code>). Con <code>fct_recode()</code> se unifican las categorías:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pacientes <span class="ot">&lt;-</span> pacientes <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sexo =</span> <span class="fu">fct_recode</span>(sexo,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Varon"</span> <span class="ot">=</span> <span class="st">"Masculino"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Mujer"</span> <span class="ot">=</span> <span class="st">"Femenino"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(pacientes<span class="sc">$</span>sexo) <span class="co"># Retorna: "Varon" "Mujer"</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Varon" "Mujer"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="reordenamiento-de-niveles-fct_relevel-y-fct_rev" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="reordenamiento-de-niveles-fct_relevel-y-fct_rev"><span class="header-section-number">4.4.3</span> Reordenamiento de niveles (<code>fct_relevel</code> y <code>fct_rev</code>)</h3>
+<p>El orden por defecto de los niveles en R es alfanumérico. Sin embargo, en el análisis epidemiológico y en la construcción de tablas de contingencia, o en variables ordinales, se requiere un ordenamiento específico:</p>
+<ul>
+<li><strong><code>fct_relevel()</code>:</strong> Modifica manualmente la posición de uno o más niveles (por ejemplo, definir la categoría expuesta o el grupo de referencia).</li>
+<li><strong><code>fct_rev()</code>:</strong> Invierte el orden existente de los niveles.</li>
+<li><strong><code>fct_infreq()</code>:</strong> Reordena los niveles según la frecuencia de observaciones (de mayor a menor).</li>
+<li><strong><code>fct_reorder()</code>:</strong> Reordena los niveles en función de los valores de una variable numérica secundaria.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir "Si" como el primer nivel de referencia para la variable Enfermedad</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>pacientes <span class="ot">&lt;-</span> pacientes <span class="sc">|&gt;</span> </span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">enfermedad =</span> <span class="fu">fct_relevel</span>(enfermedad, <span class="st">"Si"</span>))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(pacientes<span class="sc">$</span>enfermedad)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Si" "No"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Reordenar niveles ordinales de estado de salud</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>salud <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mala"</span>, <span class="st">"Buena"</span>, <span class="st">"Muy mala"</span>, <span class="st">"Regular"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>salud_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(salud)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(salud_factor)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Buena"    "Mala"     "Muy mala" "Regular"</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>salud_ordenada <span class="ot">&lt;-</span> <span class="fu">fct_relevel</span>(salud_factor, <span class="st">"Muy mala"</span>, <span class="st">"Mala"</span>, <span class="st">"Regular"</span>, <span class="st">"Buena"</span>)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(salud_ordenada)</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Muy mala" "Mala"     "Regular"  "Buena"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="agrupamiento-y-manejo-de-categorías-minoritarias-fct_other-y-fct_expand" class="level3" data-number="4.4.4">
+<h3 data-number="4.4.4" class="anchored" data-anchor-id="agrupamiento-y-manejo-de-categorías-minoritarias-fct_other-y-fct_expand"><span class="header-section-number">4.4.4</span> Agrupamiento y manejo de categorías minoritarias (<code>fct_other</code> y <code>fct_expand</code>)</h3>
+<ul>
+<li><strong>Agrupar categorías de baja frecuencia (<code>fct_other</code>):</strong> Permite colapsar múltiples niveles secundarios en una única categoría sintética (ej. <code>"Otras"</code>), manteniendo solo las categorías principales (<code>keep =</code>) o excluyendo categorías específicas (<code>drop =</code>).</li>
+<li><strong>Expansión de niveles (<code>fct_expand</code>):</strong> Agrega niveles potenciales al factor que aún no cuentan con observaciones registradas en la base actual.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ciudades <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mar del Plata"</span>, <span class="st">"Mar del Plata"</span>, <span class="st">"Batan"</span>, <span class="st">"Miramar"</span>, <span class="st">"Santa Clara"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>factor_ciudades <span class="ot">&lt;-</span> <span class="fu">factor</span>(ciudades)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(factor_ciudades)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Batan"         "Mar del Plata" "Miramar"       "Santa Clara"</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Mantener "Mar del Plata" y agrupar las demás en "Otras"</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>ciudades_agrupadas <span class="ot">&lt;-</span> <span class="fu">fct_other</span>(factor_ciudades, <span class="at">keep =</span> <span class="st">"Mar del Plata"</span>, <span class="at">other_level =</span> <span class="st">"Otras"</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(ciudades_agrupadas)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Mar del Plata" "Otras"</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Agregar nuevos niveles posibles para futuras cargas</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>ciudades_expandidas <span class="ot">&lt;-</span> <span class="fu">fct_expand</span>(ciudades_agrupadas, <span class="st">"CABA"</span>, <span class="st">"La Plata"</span>)</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(ciudades_expandidas)</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Mar del Plata" "Otras"         "CABA"          "La Plata"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="valores-ausentes-o-perdidos" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="valores-ausentes-o-perdidos"><span class="header-section-number">4.5</span> Valores ausentes o perdidos</h2>
+<p>En el lenguaje R, los datos ausentes se representan con un valor especial: <code>NA</code> (del inglés Not Available). Un <code>NA</code> no es un número, ni un caracter, ni una celda vacía: es una marca que indica que en esa posición debería haber un dato, pero no lo tenemos. Puede ser que la persona no respondió una pregunta o esta sea condicional a una respuesta anterior, que el resultado de laboratorio no se cargó o que el valor nunca se midió.</p>
+<p>Técnicamente, <code>NA</code> es una constante lógica que R adapta al tipo de dato del vector que lo contiene. Por eso podemos tener <code>NA</code> dentro de un vector de cualquier tipo (numérico, de fecha o de factores:</p>
+<p>Es importante distinguir <code>NA</code> de otros valores que a veces se confunden con él. No es lo mismo que 0 (que es un dato real), que un texto vacío “” ni que la palabra “NA” escrita como texto. Tampoco es lo mismo que otros terminos reservados por el lenguaje como <code>NaN</code> (Not a Number), que surge de operaciones matemáticas indefinidas como 0/0, ni que <code>NULL</code>, que representa la ausencia de un objeto y no la ausencia de un dato dentro de un vector.</p>
+<p><strong>El <code>NA</code> es “pegajoso”</strong></p>
+<p>La lógica detrás de <code>NA</code> representa un valor desconocido, y cualquier operación con un valor desconocido da como resultado algo también desconocido. Si no sabemos cuánto vale x, no podemos saber cuánto vale x + 10:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cn">NA</span> <span class="sc">+</span> <span class="dv">10</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NA</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>valores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">51</span>, <span class="cn">NA</span>, <span class="dv">28</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(valores)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Este comportamiento suele llamarse efecto pegajoso (o “contagioso”) del <code>NA</code>. Basta con que haya un solo valor ausente en un vector para que el resultado de la operación sea <code>NA</code>. Aunque tengamos 9.999 edades registradas y falte una sola, R no va a calcular el promedio <em>“con lo que hay”</em>, porque no puede asumir por nosotros qué hacer con el dato faltante.</p>
+<p>Esto no es un error de R, sino una decisión de diseño que busca que los datos ausentes nunca pasen inadvertidos. Si el resultado fuera un número, podríamos no darnos cuenta de que el cálculo se hizo sobre una parte de los datos.</p>
+<p><strong>El argumento na.rm</strong></p>
+<p>Todas las funciones de resumen (<code>mean()</code>, <code>sum()</code>, <code>median()</code>, <code>quantile()</code>, entre otras) tienen un argumento llamado <code>na.rm</code> (<em>NA remove</em>). Por defecto vale <code>FALSE</code>, y por eso devuelven <code>NA</code> si encuentran algún valor ausente. Al activarlo con <code>na.rm = TRUE</code>, le indicamos a la función que excluya los <code>NA</code> antes de calcular.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(valores, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 37.66667</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Conviene tener presente que activar <code>na.rm = TRUE</code> es una decisión analítica, no un trámite para <em>“hacer que funcione”</em>. Al hacerlo estamos asumiendo que podemos trabajar solo con los casos que tienen dato (lo que se conoce como análisis de casos completos), y eso puede o no ser razonable según por qué faltan los datos, cuantos son los que faltan y no caer en un probable sesgo de selección. Por eso, antes de silenciar los <code>NA</code>, es buena práctica preguntarse cuántos son y por qué están ausentes, algo que veremos en las próximas unidades.</p>
+<section id="na-explícitos-que-representan-valores-conocidos" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="na-explícitos-que-representan-valores-conocidos"><span class="header-section-number">4.5.1</span> <code>NA</code> explícitos que representan valores conocidos</h3>
+<p>Cuando el valor <code>NA</code> es conocido por nosotros debemos modificarlo incorporando la etiqeta o valor correspondiente.</p>
+<p>Para el caso de ser numérico y valer 0, por ejemplo, aplicamos la función <code>coalesce()</code>para reemplazarlo.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>valores</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 34 51 NA 28</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">coalesce</span>(valores, <span class="dv">0</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 34 51  0 28</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Si el tipo de datos es otro el paquete <code>{tidyr}</code> tiene la función <code>replace_na()</code> que permite reemplazar <code>NA</code>s por valores específicos.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="cn">NA</span>), </span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">y =</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="cn">NA</span>, <span class="st">"b"</span>))</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>datos</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y    </span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1 a    </span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2 &lt;NA&gt; </span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    NA b</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="co"># dentro de un mutate()</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">y =</span> <span class="fu">replace_na</span>(y, <span class="st">"S/D"</span>)) </span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y    </span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1 a    </span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2 S/D  </span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    NA b</span></span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a><span class="co"># directamente listando los cambios</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>datos <span class="sc">|&gt;</span> </span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">replace_na</span>(<span class="fu">list</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="st">"S/D"</span>))</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       x y    </span></span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;</span></span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     1 a    </span></span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     2 S/D  </span></span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     0 b</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A veces nos encontraremos con el problema opuesto, donde un valor concreto representa en realidad un valor faltante. Esto suele ocurrir con datos generados por otros softwares que no disponen de una forma adecuada de representar valores faltantes, por lo que suelen usar un valor especial como 999. Si es posible, conviene gestionar esto al leer los datos usando el argumento <code>na</code> de la familia de funciones de lectura de <code>{readr}</code>, como por ejemplo <code>read_csv2(path, na = "999")</code>. Otra forma es mediante <code>na_if()</code> de <code>{dplyr}</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">17</span>, <span class="dv">999</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">na_if</span>(x, <span class="dv">999</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  1  7 10 17 NA</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>También se pueden usar las funciones <code>replace_values()</code> y <code>replace_when()</code> vistas en la unidad anterior y otras que mostraremos mas adelante.</p>
+</section>
+<section id="valores-faltantes-implicitos" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="valores-faltantes-implicitos"><span class="header-section-number">4.5.2</span> Valores faltantes implicitos</h3>
+<p>Hasta ahora hemos hablado de valores ausentes que faltan explícitamente, es decir, que se muestran como <code>NA</code> en los datos. Pero los valores faltantes también pueden faltar implícitamente, si una fila completa de datos simplemente no está presente. Ilustremos la diferencia con datos resumidos de vigilancia epidemiológica:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>vigilancia <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">aepi  =</span> <span class="fu">c</span>(<span class="dv">2025</span>, <span class="dv">2025</span>, <span class="dv">2025</span>, <span class="dv">2025</span>, <span class="dv">2026</span>, <span class="dv">2026</span>, <span class="dv">2026</span>),</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sepi   =</span> <span class="fu">c</span>(   <span class="dv">1</span>,    <span class="dv">2</span>,    <span class="dv">3</span>,    <span class="dv">4</span>,    <span class="dv">2</span>,    <span class="dv">3</span>,    <span class="dv">4</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">casos =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">8</span>,   <span class="dv">21</span>, <span class="cn">NA</span>, <span class="dv">9</span>, <span class="dv">12</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>vigilancia</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 7 × 3</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    aepi  sepi casos</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  2025     1    10</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2025     2     5</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  2025     3     8</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  2025     4    21</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  2026     2    NA</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  2026     3     9</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more row</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Esta tabla de datos tiene dos observaciones ausentes. El conteo de casos de la semana epidemiológica 2 de 2026 falta explícitamente, ya que su valor es <code>NA</code>. Los casos de la semana 1 de 2026 faltan implícitamente, porque simplemente no aparece en el conjunto de datos.</p>
+<p>Si necesitamos que estas ausencias implícitas se conviertan en explicitas podemos utilizar la función <code>complete()</code> de <code>{tidyr}</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>vigilancia <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">complete</span>(aepi, sepi)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 8 × 3</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    aepi  sepi casos</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1  2025     1    10</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2  2025     2     5</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3  2025     3     8</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4  2025     4    21</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5  2026     1    NA</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6  2026     2    NA</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 2 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="por-qué-importan-los-datos-faltantes" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="por-qué-importan-los-datos-faltantes"><span class="header-section-number">4.5.3</span> ¿Por qué importan los datos faltantes?</h3>
+<p>Cuando trabajamos con datos reales, los valores faltantes, son más que un inconveniente técnico y lo que hagamos con ellos representan decisiones analíticas con consecuencias concretas sobre la validez de las estimaciones. Ignorarlos o tratarlos de forma descuidada puede introducir sesgo de selección, alterar la representatividad de la muestra e implicar supuestos implícitos sobre el proceso que generó los datos.</p>
+<p>Por eso, antes de continuar con el análisis, modelar o graficar, es indispensable entender qué está pasando con estas “ausencias”. Tratar los <code>NA</code> no es simplemente “rellenar huecos” u omitirlos sino preguntarse qué dicen esos huecos sobre el proceso que produjo los datos, es decir, si existe un mecanismo de ausencia subyacente.</p>
+</section>
+</section>
+<section id="contexto-para-la-toma-de-decisiones" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="contexto-para-la-toma-de-decisiones"><span class="header-section-number">4.6</span> Contexto para la toma de decisiones</h2>
+<p>Antes de definir cómo proceder frente a valores ausentes, es necesario contextualizar cada caso y preguntarse por qué esa información no está presente en la tabla de datos.</p>
+<p>Un dato aislado rara vez es interpretable por sí mismo, su sentido suele estar anclado en el proceso de recolección y registro. En este punto, los metadatos asociados a la tabla de datos (por ejemplo, el diccionario de datos) resultan fundamentales, ya que permiten evaluar si la ausencia responde a errores de medición o carga —lo que podría justificar su corrección o exclusión, siempre debidamente documentada— o si, por el contrario, es inherente al fenómeno en estudio, en cuyo caso eliminarla implicaría perder información relevante.</p>
+<p>La mejor solución para el manejo de datos ausentes es prevenir su aparición. Esto supone fortalecer los procesos de recolección y carga de datos, minimizando la pérdida de información desde el origen.</p>
+<p>Sin embargo, en la práctica, con frecuencia no es posible recuperar los datos faltantes. En esos escenarios, nuestro rol como analista consiste en procesar la información disponible y explicitar de manera transparente qué decisiones se adoptaron frente a los valores ausentes y bajo que supuestos.</p>
+</section>
+<section id="mecanismos-de-ausencia" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="mecanismos-de-ausencia"><span class="header-section-number">4.7</span> Mecanismos de ausencia</h2>
+<p>Técnicamente se reconocen tres tipos de mecanismo, con implicancias muy distintas para el análisis:</p>
+<p><strong>MCAR — Missing Completely at Random</strong> (ausencia completamente aleatoria)</p>
+<p>La probabilidad de que un dato falte no depende ni de las variables observadas ni del valor ausente en sí. El mecanismo es independiente de todo lo demás. Bajo MCAR, eliminar casos con datos faltantes no introduce sesgo en las estimaciones (medias, coeficientes de regresión, etc.), aunque sí reduce el tamaño muestral y la potencia estadística. En la práctica, asumir MCAR es cómodo pero raramente justificado con datos reales.</p>
+<p><strong>MAR — Missing at Random</strong> (ausencia dependiente de lo observado)</p>
+<p>La ausencia depende de las variables observadas, pero no del valor que falta, una vez que se condiciona en esas variables. En este caso, ignorar el patrón de ausencia y eliminar filas puede introducir sesgo, ya que la estructura de covariables estará desbalanceada entre los casos observados y los ausentes.</p>
+<p>Supongamos, por ejemplo, que tenemos la variable <em>nivel de colesterol</em> con valores faltantes y la edad de la persona que está completa. Existe un escenario posible de mecanismo que puede explicarse en que las personas más jóvenes tienen menos probabilidad de hacerse un análisis y ello explica los NA en colesterol.</p>
+<p>Entonces en MAR, los datos no están simplemente “faltando al azar” en sentido coloquial, sino “al azar condicionalmente a lo observado”.</p>
+<p><strong>MNAR — Missing Not at Random</strong> (ausencia dependiente del valor faltante)</p>
+<p>La ausencia depende del propio valor no observado. Es el caso más problemático: no se resuelve con técnicas estándar de imputación. Requiere modelos explícitos del mecanismo de no respuesta, análisis de sensibilidad o información externa.</p>
+<p>Un ejemplo para esta situación la tenemos en suponer un estudio poblacional sobre el consumo de alcohol y que parte de los participantes no responda a la pregunta. Es plausible que las personas con consumos más altos tengan mayor probabilidad de no responder (por estigma, deseabilidad social o temor a consecuencias).</p>
+</section>
+<section id="los-na-también-son-información" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="los-na-también-son-información"><span class="header-section-number">4.8</span> Los NA también son información</h2>
+<p>El patrón de ausencia puede ser en sí mismo predictivo. En epidemiología, por ejemplo, el hecho de que un dato no esté registrado rara vez es fortuito y suele ser una señal sistemática asociada a características del paciente, del sistema de registro o del contexto clínico. Crear un indicador binario de “dato faltante” puede capturar mecanismos de comportamiento relevantes como la no respuesta, el abandono o la ocultación deliberada:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">edad_na =</span> <span class="fu">is.na</span>(edad))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Este indicador (<code>TRUE</code> / <code>FALSE</code>) no reemplaza la imputación, pero puede ser útil como variable adicional en modelos o para explorar el mecanismo de ausencia.</p>
+</section>
+<section id="el-error-más-común-eliminar-filas-con-al-menos-un-na" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="el-error-más-común-eliminar-filas-con-al-menos-un-na"><span class="header-section-number">4.9</span> El error más común: eliminar filas con al menos un NA</h2>
+<p>La eliminación masiva de observaciones con datos ausentes es una forma de sesgo de selección.</p>
+<p>Cuando una tabla tiene muchos <code>NA</code>, eliminar todas las filas incompletas equivale a redefinir silenciosamente la población de estudio: ya no se trabaja con <em>“todos los individuos”</em>, sino con <em>“los individuos con datos completos”</em>.</p>
+<p>Si la completitud de los datos está asociada a variables relevantes, la muestra resultante deja de representar a la población objetivo, y el modelo puede ajustarse a una subpoblación diferente.</p>
+<p>Las consecuencias concretas son: alteración de la composición de la muestra, distorsión de las asociaciones estimadas y sesgo en medidas de interés como OR o RR.</p>
+<p>Por ejemplo, si los pacientes más graves tienen mayor cantidad de datos ausentes y se los elimina del análisis, se subestima el riesgo real en la población.</p>
+</section>
+<section id="limitaciones-de-la-imputación-simple" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="limitaciones-de-la-imputación-simple"><span class="header-section-number">4.10</span> Limitaciones de la imputación simple</h2>
+<p>Un método frecuente consiste en reemplazar los <code>NA</code> por un valor resumen de la distribución (media o mediana). Sin embargo, la imputación con la media no es “gratuita” sino que modifica la estructura de los datos de manera que reduce artificialmente la variabilidad, debilita las correlaciones entre variables, sesga los coeficientes estimados y genera intervalos de confianza artificialmente estrechos.</p>
+<p>En definitiva, se introducen observaciones deterministas que nunca existieron.</p>
+</section>
+<section id="métodos-avanzados" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="métodos-avanzados"><span class="header-section-number">4.11</span> Métodos avanzados</h2>
+<p>La imputación avanzada es un campo extenso que excede los objetivos de esta cursada, pero mencionaremos su existencia. Las técnicas más utilizadas son:</p>
+<ul>
+<li><p>Imputación múltiple (paquetes de R mice, Amelia): genera varias versiones del conjunto de datos con distintas imputaciones plausibles y combina los resultados mediante reglas estadísticas formales, produciendo estimaciones que incorporan la incertidumbre sobre los valores faltantes.</p></li>
+<li><p>Modelos bayesianos: permiten incorporar esa incertidumbre de forma natural dentro del propio modelo de análisis.</p></li>
+<li><p>Machine learning: algunos algoritmos (como los basados en árboles -random forest-) manejan NA de forma nativa o mediante imputación por proximidad entre observaciones similares.</p></li>
+</ul>
+<p>Estos métodos no eliminan la necesidad de reflexionar sobre el mecanismo de ausencia (lo hacen más explícito) y, en algunos casos, permiten modelarlo directamente. Ninguno de ellos es una solución automática y todos requieren decisiones informadas sobre el contexto y los datos.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/datos-ine\.github\.io\/introR_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./unidad3.html" class="pagination-link" aria-label="Procesamiento y manipulación de datos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Procesamiento y manipulación de datos</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./unidad5.html" class="pagination-link" aria-label="Exploración, diagnóstico y depuración de datos">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Exploración, diagnóstico y depuración de datos</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Introducción al lenguaje R para epidemiología fue escrito por Christian Ballejo - INE Çetinkaya-Rundel, and Garrett Grolemund.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Este libro fue generado por <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
